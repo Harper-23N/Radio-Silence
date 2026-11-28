@@ -140,4 +140,38 @@ My tests (26 Nov 2026)
   (site type on waterdata.usgs.gov: RV reservoir), correctly excluded by the filter.
 - census_pull.py written; caching works.
 
-CHANGELOG_addition_28nov.md
+## Post-registration additions (declared 28 Nov 2026)
+Added AFTER prereg.md was written, BEFORE any test-flood outage result was seen:
+- non-coastal mark count rule        (date added: 11/26/2026)
+- 31-day window cutoff               (date added: 11/26/2026)
+- NOAA window definition: A STN event's NOAA window = the earliest start to the latest end of all Flood and Flash Flood records that (a) lie inside the event's lower-48 box and (b) begin between the STN start date and the STN end date (or 30 days after the start if there is no end date), plus 1 day each side. If no records match, the event is dropped.   (date added: 11/26/2026)
+
+## 28 Nov 2026 - note on prereg.md
+The 26 Nov entries above (non-coastal mark count, NOAA window for STN events, 31-day cutoff)
+changed or added to rules in prereg.md. prereg.md itself was not edited. Each was set on
+26 Nov 2026 before any test-flood outage data was viewed.
+
+Thu Nov 26 02:14:40 2026 -0600 Pre-register flood-selection from git log --format="%ad %s" -- prereg.md
+
+
+
+2026-11-28 — Fixes after an AI-assisted review (Claude, Anthropic; code below is AI-written)
+
+Rule code put under version control
+
+code/gd_gaps.py now holds BOTH the 21 Nov estimated-value fix (whole-word 'ESTIMATED' / 'e') and gap rule v2 (rules 7-8, logbook 22 Nov). Before this, GitHub had the fix without v2 and my working copy had v2 without the fix. Results do not change: v1 output is identical, and the v1/v2 census converted codes to pilot style first.
+code/test_gd_gaps.py: v2 tests added (h15, h14, h10, Hunt, new-API codes) plus a test that documents a known v2 blind spot: a gauge that goes silent for good AT its highest reading, with no inserted crest, is not dark under rule 7. v2 stays frozen; this goes in Limitations.
+
+Live feed (gd_fetch.iem_hads)
+
+Bug: it took the first non-empty stage (HG...) column in EACH row, so stations sending two stage channels were mixed into one series. Now ONE column is used for the whole record (most-filled, or --column), and the CSV gets a stage_col column. Live files pulled before today must be re-pulled.
+
+DarkWatch
+
+Bug: sites with two or more gage-height time series flipped between them from poll to poll (08101340, 08104590, 08167200, 08168770). New log data/darkwatch_log_v2.csv has one row per time series (time_series_id column). data/darkwatch_log.csv (21-28 Nov) is kept unchanged; its values for those 4 sites are not usable.
+Requests are now retried on HTTP 429/5xx and network errors (3 polls were lost to 429 on 27 Nov).
+
+Hour 46
+
+code/census_archive.py: v1 and v2 on every flood in events.csv, site types from the pull log, window ends from _pull_summary.json (test) or the pilot census (dev), ignores _replaced folders, prints no test-flood rates.
+code/check_hour46.py: checks which rule an existing census file used.
