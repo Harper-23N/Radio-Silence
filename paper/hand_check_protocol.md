@@ -32,6 +32,7 @@ No archive gap: Bad stretch must be at least 60 minutes for SILENT or IMPLAUSIBL
 - Failure only before or after the rise or crest: Not a failure, I'm only labelling what happened during the rise or crest, the other problem will be noted.
 - Silent at the highest reading, with no inserted crest: if the live feed was also silent for 60 min or more and the river was rising when it stopped, real_failure:SILENT. I will write true crest unknown.
 - More than one failure type: first match in section 3 order. The others that match will be named in the reason.
+- 11/29 change after viewing began (no labels change because of this): Archive values marked ESTIMATED don't count as measured readings. I'll note them in the reason if a case has them and continue with using the live feed to judge failures.
 
 ## 5. Unsure cases and recording
 - Evidence needed for maintenance or ice: needs USGS qualifier, station note or published notice covering that time. A gap alone is not enough.

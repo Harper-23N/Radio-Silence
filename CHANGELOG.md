@@ -205,3 +205,5 @@ Open protocol issues (no rule changes made for these)
 - Rise start was hard to judge on some tidal, flat or spiky gauges.
 
 Cases rechecked: c001-c025 were all labeled or reviewed after the first 11/29 protocol rules. Lone-reading script lines for c002, c003, c008 and c015 checked on 11/29; no label or reason changes.
+
+11/29: Checked saved archive qualifiers for c001–c031 after labeling had begun (check suggested by Claude). EQUIP on c002 and c031, FLOOD on c008; no ice or maintenance qualifiers; no label changes. Station notes and notices not checked.
