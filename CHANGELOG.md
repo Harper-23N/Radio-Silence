@@ -187,3 +187,5 @@ Known limitation: on a gauge that normally reports every 30 min or less often, o
 Bug: the gap list only showed gaps with archive readings on both sides. When the archive stopped and never came back, it listed no gap and no live coverage for it. Now both are listed.
 Added: times of the highest live readings, and a list of readings that meet the lone-reading rule.
 The script does not edit the label sheet. Coverage on the "live inside archive gap" lines is still calculated for each gap separately; LONE lines give it for the whole break.
+
+Cases rechecked after the 11/29 rule and script changes: [1-25]
