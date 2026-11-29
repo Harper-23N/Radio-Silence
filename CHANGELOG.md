@@ -204,4 +204,4 @@ Open protocol issues (no rule changes made for these)
 - WRONG_HIGH: does not say how to measure the 60 minutes (c020).
 - Rise start was hard to judge on some tidal, flat or spiky gauges.
 
-Cases rechecked: c001-c025 were all labeled or reviewed after the first 11/29 protocol rules. Lone-reading script lines still to confirm for c002, c003, c008 and c015.
+Cases rechecked: c001-c025 were all labeled or reviewed after the first 11/29 protocol rules. Lone-reading script lines for c002, c003, c008 and c015 checked on 11/29; no label or reason changes.
