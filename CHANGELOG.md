@@ -175,3 +175,15 @@ Hour 46
 
 code/census_archive.py: v1 and v2 on every flood in events.csv, site types from the pull log, window ends from _pull_summary.json (test) or the pilot census (dev), ignores _replaced folders, prints no test-flood rates.
 code/check_hour46.py: checks which rule an existing census file used.
+
+## 11/29/2026 Hand-Check clarifications and plot script fixes assisted by AI.
+
+Protocol (paper/hand_check_protocol.md)
+
+Changed after viewing had begun, prompted by c004. Rules suggested by Claude. Added a lone-reading rule (20 min break, 60 min whole break) and a judged-stretch rule for archive-gap cases (ends at crest time or end of gap; for UNDER_READ, live readings up to 60 min after the crest count, within the gap). Original wording left unchanged. Commits 6d866d8 and 4018ddc. For hand labelling only; does not change which cases the census calls dark.
+
+Known limitation: on a gauge that normally reports every 30 min or less often, ordinary readings can meet the lone-reading definition.
+
+Bug: the gap list only showed gaps with archive readings on both sides. When the archive stopped and never came back, it listed no gap and no live coverage for it. Now both are listed.
+Added: times of the highest live readings, and a list of readings that meet the lone-reading rule.
+The script does not edit the label sheet. Coverage on the "live inside archive gap" lines is still calculated for each gap separately; LONE lines give it for the whole break.
