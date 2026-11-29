@@ -1,6 +1,6 @@
 case,group,event,site,nwsli,label,unsure,reason
 c001,dark,2021_ida,03033289,,unclear,,No live values (no NWS ID). Archive gap 8/30 00:00 to 06:30 UTC (390 min); last reading before it 4.20 ft while rising; next reading 4.43 ft (archive crest) at 06:30.
-c002,dark,2017_irma,02262900,BCTF1,real_failure:FROZEN,,"Archive gap 9/11 12:00 to 9/13 13:45 UTC except one 14.83 ft crest reading at 9/12 05:00. Live stayed at 13.43–13.44 ft from the gap's start to the crest (about 17 h), at least 1.39 ft below it."
+c002,dark,2017_irma,02262900,BCTF1,real_failure:FROZEN,,"Archive gap 9/11 12:00 to 9/13 13:45 UTC except one 14.83 ft crest reading at 9/12 05:00. Live stayed at 13.43–13.44 ft from the gap's start to the crest (about 17 h), at least 1.39 ft below it. USGS EQUIP qualifier on the 9/12 05:00 reading and on the 9/13 13:45 reading after the gap."
 c003,dark,2021_ida,01403570,STBN4,data_removed_other,,"Archive gap 9/1 23:45 to 9/2 03:00 UTC except one 10.48 ft crest reading at 01:45. Live reported every 15 min through the crest, rising from 8.20 to 8.85 ft, 1.63 ft below it."
 c004,dark,2021_ida,01389765,MOLN4,real_failure:UNDER_READ,?,"Archive continuous to 9/2 01:35 UTC (13.07 ft), then only one reading, 14.70 ft at 02:00. Live fell from 12.63 ft (01:40) to 7.23 ft (01:45) and read 5.71 ft at 02:00, 8.99 ft below the crest. Highest live reading in the gap, 12.63 ft, is only 0.07 ft past the UNDER_READ cutoff."
 c005,dark,2022_december_2023_january_ca_flood,11147098,,unclear,,No live values (no NWS ID). Archive gap 1/9 18:30 to 1/10 21:45 UTC (1635 min); last reading before it 21.50 ft while rising; true crest unknown.
@@ -24,31 +24,31 @@ c022,dark,2021_ida,03382100,CRRI2,no_failure,?,"Archive gap 8/31 00:15–01:30 U
 c023,dark,2018_florence,02100500,RMSN7,real_failure:SILENT,,"On the rise, live silent from about 9/17 07:30 UTC through the 30.43 ft crest at 17:00; archive missing 07:30–15:56, then patchy, with river rising from about 25.6 ft. After the crest, not counted: live spikes up to 2680 ft starting 19:35."
 c024,dark,2021_ida,03437370,HLWK2,no_failure,?,"All listed archive gaps were before the final climb to the 8.00 ft crest on 9/4 01:00 UTC, so not counted; live kept reporting through the long 8/28–8/31 gap, spiky, at 6.29–8.00 ft. No live gap of 60 min or more on the final climb."
 c025,dark,2022_ian,02135200,PDBS1,real_failure:SILENT,,"Live silent 9/30 06:15 to 10/1 06:30 UTC (1455 min) through the final climb and the 12.57 ft crest at 9/30 23:45, while the archive kept reporting. Not counted: low live spike on 10/5, after the crest."
-c026,dark,2024_debby,0214265808,TORN7,,,
-c027,dark,2022_ian,03466208,LIMT1,,,
-c028,dark,2021_ida,01402500,MITN4,,,
-c029,dark,2018_june_july_ia_flood,06601200,DCTN1,,,
-c030,dark,2021_ida,01400010,SBRN4,,,
-c031,dark,2021_ida,01379530,CHMN4,,,
-c032,dark,2022_ian,02295520,,,,
-c033,dark,2021_ida,01653600,PSCM2,,,
-c034,dark,2017_irma,251355080312800,,,,
-c035,dark,2018_june_july_ia_flood,05470500,AMWI4,,,
-c036,dark,2022_ian,02295440,PWAF1,,,
-c037,dark,2024_debby,02173495,SUNS1,,,
-c038,dark,2018_florence,02056000,NIAV2,,,
-c039,dark,2022_ian,313838081233701,,,,
-c040,dark,2018_florence,0212467451,GCKN7,,,
-c041,dark,2017_irma,02235200,CASF1,,,
-c042,dark,2018_florence,02089000,GLDN7,,,
-c043,dark,2021_ida,02441390,CBUM6,,,
-c044,dark,2017_irma,02232155,,,,
-c045,dark,2022_december_2023_january_ca_flood,11140000,GARC1,,,
-c046,dark,2024_debby,04213075,GRDP1,,,
-c047,dark,2024_debby,02105769,CPFN7,,,
-c048,dark,2018_florence,02130910,HTSS1,,,
-c049,dark,2017_irma,02233484,ECNF1,,,
-c050,dark,2022_ian,02294290,SDEF1,,,
+c026,dark,2024_debby,0214265808,TORN7,real_failure:SILENT,,"Live silent 8/8 14:10–15:30 UTC (80 min), spanning the 11.80 ft crest at 14:45; archive also missing except the crest reading. Live read 11.56 ft before and 11.49 ft after."
+c027,dark,2022_ian,03466208,LIMT1,no_failure,,"Before the final climb to the 3.02 ft crest on 10/1, not counted: both feeds were silent 9/26 21:00–22:15 UTC (75 min) at about 3.0 ft. No live gap of 60 min or more on the final climb; live silence on 10/4 was after the crest."
+c028,dark,2021_ida,01402500,MITN4,real_failure:FROZEN,,"Archive gap 9/2 11:30–17:50 UTC except one 22.35 ft crest reading at 17:13. Live stayed at 21.60–21.65 ft from 14:15 to 17:00, at least 0.70 ft below the crest; earlier it dropped from 21.71 to 19.81 ft at 12:00. Later gaps were after the crest."
+c029,dark,2018_june_july_ia_flood,06601200,DCTN1,data_removed_other,,"On the rise, archive gaps 6/26 20:15–21:45 and 6/27 08:00–09:00 UTC; live stayed usable at about 31.5–31.8 ft except one 0.00 ft spike at 08:15, vs 31.82 ft crest. After the crest, not counted: repeated 0.00 ft live readings starting 09:45."
+c030,dark,2021_ida,01400010,SBRN4,real_failure:SILENT,,Live stopped after 9/2 04:00 UTC at 16.58 ft while rising and never returned; archive also missing 04:00–14:24 except one 20.20 ft crest reading at 09:00. Live had 0% coverage to the crest.
+c031,dark,2021_ida,01379530,CHMN4,unclear,,No live values (saved live file had none in the window). Archive gap 9/2 02:25 to 9/3 13:50 UTC except one 20.11 ft crest reading at 03:55; last reading before the gap about 17.76 ft while rising.
+c032,dark,2022_ian,02295520,,unclear,,No live values (no NWS ID). Archive gap 9/29 00:00 to 9/30 22:45 UTC except one 62.19 ft crest reading at 9/29 22:00; last reading before the gap 59.52 ft while rising.
+c033,dark,2021_ida,01653600,PSCM2,no_failure,,"Feeds appear to match on the 9/1 climb to the 3.92 ft crest at 9/2 03:45 UTC, with no gap of 60 min or more in either. Before the rise, not counted: both feeds were silent 8/28 01:00 to 8/30 14:45 (3705 min)."
+c034,dark,2017_irma,251355080312800,,unclear,,"No live values (no NWS ID). Archive has repeated gaps and a long break from about 9/9 to 9/22, about −0.2 ft before and 0.4 ft after; highest archive value 0.67 ft on 9/29, but any peak during the break is unknown."
+c035,dark,2018_june_july_ia_flood,05470500,AMWI4,data_removed_other,?,"Before the 6.89 ft crest (07:45 UTC, 6/21), live kept reporting through archive gaps 02:00–03:30 and 06:30–08:15 but was erratic, 5.57–8.66 ft (at most 1.77 ft above the crest). After the crest, not counted: live spikes up to 39.37 ft, off the chart from 11:00."
+c036,dark,2022_ian,02295440,PWAF1,real_failure:SILENT,,"Both feeds stopped after 9/29 07:00 UTC while rising (live 61.79 ft); archive's only later reading was the 63.54 ft crest at 9/30 01:30, and neither feed returned. Live had 0% coverage to the crest."
+c037,dark,2024_debby,02173495,SUNS1,no_failure,?,"Long archive gap ended 8/11 17:30 UTC, before the final climb from the dip between two peaks to the 4.90 ft crest, so not counted; before that, live stayed flat at 0.50 ft through 17:15 and read 0.66 ft at 17:30. If both peaks are one climb, it starts at the gap's end."
+c038,dark,2018_florence,02056000,NIAV2,no_failure,,"Feeds appear to match on the final climb to the 13.15 ft crest on 9/17 21:30 UTC, with no archive or live gap of 60 min or more. All nearby listed archive gaps were before the rise (last ended 9/14 21:15) or after the crest."
+c039,dark,2022_ian,313838081233701,,unclear,,"No live values (no NWS ID). Archive shows repeated tide-like peaks with gaps between them, with no plotted values below about 3.2 ft; highest archive value 5.27 ft at 19:12 UTC on 9/29. Cause of the gaps unknown."
+c040,dark,2018_florence,0212467451,GCKN7,real_failure:UNDER_READ,?,"Archive gap after 9/16 11:35 UTC except a lone 10.40 ft crest reading at 15:15. Live kept reporting but peaked at 5.33 ft (11:40), 5.07 ft below the crest; longest span within 0.25 ft was 60 min. Label depends on the lone reading."
+c041,dark,2017_irma,02235200,CASF1,real_failure:FROZEN,?,"Archive gap after 9/11 02:45 UTC except a lone 9.01 ft crest reading at 9/12 10:15, with no archive readings after it. Live stayed at 6.66–6.67 ft up to the crest, at least 2.34 ft below it (about 99% coverage); UNDER_READ also matches. Rise path unknown."
+c042,dark,2018_florence,02089000,GLDN7,real_failure:FROZEN,,"Archive gap 9/18 00:00–17:45 UTC on the rise. Live stayed at 26.02–26.04 ft throughout, at least 1.56 ft below the 27.60 ft crest at 20:30; both feeds then read about 27.6 ft after the gap."
+c043,dark,2021_ida,02441390,CBUM6,unclear,,"No live values (saved live file had none in the window). Archive mostly hourly on the rise; values 8/31 15:00–22:00 UTC are ESTIMATED (not counted as measured), with measured readings of 47.02 ft at 14:00 and 49.98 ft at 23:00. Highest archive value 50.15 ft at 9/1 02:00 UTC."
+c044,dark,2017_irma,02232155,,unclear,,"No live values (no NWS ID). On the rise, archive gaps 9/10 01:45–05:15 UTC and 9/10 21:00 to 9/12 13:00, except a lone 28.41 ft crest reading at 9/11 08:45. USGS EQUIP qualifier on the 9/10 20:15–21:00 readings (all 25.3 ft) and on the crest reading."
+c045,dark,2022_december_2023_january_ca_flood,11140000,GARC1,data_removed_other,?,"On the 1/10 rise, archive breaks 02:15–03:15 and 05:00–06:15 UTC, each with only a lone reading inside. Live kept reporting at 15.46–16.12 ft and 16.40–16.94 ft. At the 06:30 crest, live read 17.78 ft vs archive 16.54 ft (+1.24 ft)."
+c046,dark,2024_debby,04213075,GRDP1,no_failure,,"Feeds appear to match on the climb to the 2.39 ft crest on 8/17, with no archive or live gap of 60 min or more. Archive gaps on 8/14 (before the rise) and 8/21 (after the crest) not counted."
+c047,dark,2024_debby,02105769,CPFN7,real_failure:SILENT,,"Both feeds silent on the final rise, 8/9 15:45–17:00 UTC (75 min); live had 0% coverage during the archive gap. Water was about 20.5 ft on both sides of it; the 23.92 ft crest came 8/13 07:15 UTC. Live gap on 8/2 was before the rise."
+c048,dark,2018_florence,02130910,HTSS1,real_failure:IMPLAUSIBLE,,"On the rise, archive gaps 9/17 16:45–19:00 UTC and 20:45 to the 9/18 00:00 crest (13.47 ft). Impossible live values in 10/11 and 20/22 readings (many 0.03 ft; range -324.86 to 585.05 ft). UNDER_READ also matches first gap (peak 11.03 ft). ESTIMATED archive values at 23:35 and 23:45 not counted as measured."
+c049,dark,2017_irma,02233484,ECNF1,real_failure:FROZEN,,"Archive gap 9/11 05:15–17:45 UTC on the rise. Live stayed at 23.87–23.88 ft throughout (about 98% coverage), at least 5.86 ft below the 29.74 ft crest on 9/12 13:00; UNDER_READ also matches. Archive gap on 9/22 was after the crest."
+c050,dark,2022_ian,02294290,SDEF1,data_removed_other,,"Archive gap 9/30 16:15 to 10/3 15:45 UTC on the rise. Live stayed at 14.69 ft (about 100% coverage), 0.02 ft below the 14.71 ft crest. One live spike to 18.39 ft on 9/29 03:15, outside the gap, noted and not counted."
 c051,dark,2022_ian,03212500,PTVK2,,,
 c052,dark,2024_debby,01608500,SPRW2,,,
 c053,dark,2018_florence,02091000,NAHN7,,,
