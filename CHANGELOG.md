@@ -207,3 +207,5 @@ Open protocol issues (no rule changes made for these)
 Cases rechecked: c001-c025 were all labeled or reviewed after the first 11/29 protocol rules. Lone-reading script lines for c002, c003, c008 and c015 checked on 11/29; no label or reason changes.
 
 11/29: Checked saved archive qualifiers for c001–c031 after labeling had begun (check suggested by Claude). EQUIP on c002 and c031, FLOOD on c008; no ice or maintenance qualifiers; no label changes. Station notes and notices not checked.
+
+11/29 change after viewing began: A fixed live-archive offset (c054, 110.30 ft) counts as IMPLAUSIBLE even though the two feeds change together. The protocol has no rule for height-reference differences. Rule unchanged; flagged with ?. (proposed by Claude, prompted by viewing c054, may change precision).
