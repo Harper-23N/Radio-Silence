@@ -188,4 +188,20 @@ Bug: the gap list only showed gaps with archive readings on both sides. When the
 Added: times of the highest live readings, and a list of readings that meet the lone-reading rule.
 The script does not edit the label sheet. Coverage on the "live inside archive gap" lines is still calculated for each gap separately; LONE lines give it for the whole break.
 
-Cases rechecked after the 11/29 rule and script changes: [1-25]
+Plot scripts (AI-written, Claude)
+
+The bug fix and additions above are in code/plot_hand_check.py. Added code/zoom_all.py, which zooms around every archive gap for a range of cases (6 h either side; if the archive never comes back, 6 h either side of where it stops). It does not edit the label sheet.
+
+AI help with labels c001-c025
+
+Claude checked these cases against the protocol. My first label or idea changed after its input on c004, c014, c017, c022 and c025. Claude's analysis also produced the c020 label, and it worked out c025. It drafted most reason lines. These are AI-assisted labels, not independent hand labels.
+
+Open protocol issues (no rule changes made for these)
+
+- Lone-reading rule: does not say how to treat overlapping breaks from nearby lone readings (c016).
+- IMPLAUSIBLE: "pre-flood level" is not defined, and the -0.5 ft cutoff may not suit gauges that normally read below zero (c009).
+- UNDER_READ: a gap ending well before the crest could count as under-read only because the river had not peaked yet.
+- WRONG_HIGH: does not say how to measure the 60 minutes (c020).
+- Rise start was hard to judge on some tidal, flat or spiky gauges.
+
+Cases rechecked: c001-c025 were all labeled or reviewed after the first 11/29 protocol rules. Lone-reading script lines still to confirm for c002, c003, c008 and c015.
