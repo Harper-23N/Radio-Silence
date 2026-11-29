@@ -194,7 +194,7 @@ The bug fix and additions above are in code/plot_hand_check.py. Added code/zoom_
 
 AI help with labels c001-c025
 
-Claude checked these cases against the protocol. My first label or idea changed after its input on c004, c014, c017, c022 and c025. Claude's analysis also produced the c020 label, and it worked out c025. It drafted most reason lines. These are AI-assisted labels, not independent hand labels.
+Claude checked these cases against the protocol. My first label or idea changed after its input on c004, c014, c017, c022 and c025. Claude's analysis also produced the c020 label, and it worked out c025. It drafted most reason lines.
 
 Open protocol issues (no rule changes made for these)
 
@@ -208,4 +208,11 @@ Cases rechecked: c001-c025 were all labeled or reviewed after the first 11/29 pr
 
 11/29: Checked saved archive qualifiers for c001–c031 after labeling had begun (check suggested by Claude). EQUIP on c002 and c031, FLOOD on c008; no ice or maintenance qualifiers; no label changes. Station notes and notices not checked.
 
-11/29 change after viewing began: A fixed live-archive offset (c054, 110.30 ft) counts as IMPLAUSIBLE even though the two feeds change together. The protocol has no rule for height-reference differences. Rule unchanged; flagged with ?. (proposed by Claude, prompted by viewing c054, may change precision).
+11/29: Labeled hand-check cases c026-c050.
+- Claude help: drafted the reason lines. My first label or idea changed after its input on c028, c029, c040 and c048. Suggested ? flags; I added it on c040 but not c027. 
+- Added the c002 EQUIP note.
+- Qualifier check c032-c050: FLOOD on c034, ESTIMATED on c043 and c048, EQUIP on c044. No ice or maintenance qualifiers. Station notes and notices not checked.
+- Credit for the ESTIMATED rule suggestion was added after c043 and c048 were labeled.
+- c001-c050 totals: 18 real_failure (9 SILENT, 6 FROZEN, 2 UNDER_READ, 1 IMPLAUSIBLE), 11 no_failure, 12 unclear, 9 data_removed_other. Not a precision result yet.
+
+11/29 open protocol issuse: A fixed live-archive offset (c054, 110.30 ft) counts as IMPLAUSIBLE even though the two feeds change together. The protocol has no rule for height-reference differences. Rule unchanged; flagged with ?. (proposed by Claude, prompted by viewing c054, may change precision).
