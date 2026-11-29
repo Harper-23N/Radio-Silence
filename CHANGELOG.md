@@ -215,6 +215,8 @@ Cases rechecked: c001-c025 were all labeled or reviewed after the first 11/29 pr
 - Credit for the ESTIMATED rule suggestion was added after c043 and c048 were labeled.
 - c001-c050 totals: 18 real_failure (9 SILENT, 6 FROZEN, 2 UNDER_READ, 1 IMPLAUSIBLE), 11 no_failure, 12 unclear, 9 data_removed_other. Not a precision result yet.
 
-11/29 open protocol issuse: A fixed live-archive offset (c054, 110.30 ft) counts as IMPLAUSIBLE even though the two feeds change together. The protocol has no rule for height-reference differences. Rule unchanged; flagged with ?. (proposed by Claude, prompted by viewing c054, may change precision).
+11/29 open protocol issue: A fixed live-archive offset (c054, 110.30 ft) counts as IMPLAUSIBLE even though the two feeds change together. The protocol has no rule for height-reference differences. Rule unchanged; flagged with ?. (proposed by Claude, prompted by viewing c054, may change precision).
 
 11/29 open protocol issue: "most of the stretch" for IMPLAUSIBLE doesn't say whether to measure by time or by number of readings (noticed on c058). Measured c058 by time and flagged it with ?. Rule wording unchanged.
+
+11/29 open protocol issue: FROZEN can match a flat stretch that may be real river behavior, when a long archive gap begins before the final climb (noticed on c059). Kept FROZEN under the written rule and flagged with ?. Rule unchanged. Issue pointed out by Claude.
