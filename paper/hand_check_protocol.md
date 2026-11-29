@@ -45,3 +45,8 @@ No archive gap: Bad stretch must be at least 60 minutes for SILENT or IMPLAUSIBL
 - Precision: real_failure among dark cases. data_removed_other cases will also be reported, since the archive gap is real in those.
 - A healthy case counts as a miss when it's labelled real_failure.
 - Unclear: reported as a count. I give each rate three ways, excluding these, counting them all as failures, counting none as failures.
+
+## November 29, 2026 Revision, prompted by review of c004
+- Lone reading rule: Lone reading is one archive reading with a break of at least 20 minutes before it, and either at least 20 minues before the next reading or no later readings. If the whole break around it is 60 minutes or more, it's treated as a gap. The lone value still counts toward the crest.
+
+- Judged streth: last archive reading before the gap and ends at crest time, or when the gap ends if that's earlier. Live readings at the same time as that last archive reading aren't inside the gap. For UNDER_READ speicfically, live readings are counted up to 60 minutes after the crest, without going past the gap's end, to allow for timing differences.
