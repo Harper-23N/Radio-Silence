@@ -1,0 +1,9 @@
+statistic,version,k,n,pct,ci_low,ci_high
+dark,main: unclear left out,43,78,55.1,44.1,65.7
+dark,high: unclear = failure,65,100,65.0,55.3,73.6
+dark,low: unclear = not failure,43,100,43.0,33.7,52.8
+dark,"main, '?' cases also left out",26,48,54.2,40.3,67.4
+healthy,main: unclear left out,8,44,18.2,9.5,32.0
+healthy,high: unclear = failure,14,50,28.0,17.5,41.7
+healthy,low: unclear = not failure,8,50,16.0,8.3,28.5
+healthy,"main, '?' cases also left out",5,37,13.5,5.9,28.0
