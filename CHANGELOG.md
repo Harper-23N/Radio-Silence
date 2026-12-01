@@ -220,3 +220,44 @@ Cases rechecked: c001-c025 were all labeled or reviewed after the first 11/29 pr
 11/29 open protocol issue: "most of the stretch" for IMPLAUSIBLE doesn't say whether to measure by time or by number of readings (noticed on c058). Measured c058 by time and flagged it with ?. Rule wording unchanged.
 
 11/29 open protocol issue: FROZEN can match a flat stretch that may be real river behavior, when a long archive gap begins before the final climb (noticed on c059). Kept FROZEN under the written rule and flagged with ?. Rule unchanged. Issue pointed out by Claude.
+
+11/29 c066: FROZEN doesn't say how to treat live and archive both flat with a small offset. Labeled no_failure ?. Rule unchanged. Issue raised by Claude after viewing; may affect results.
+
+11/29 c067: a long flat archive gap overlapped only the first 15 min of the climb and met FROZEN despite a likely flat river. Labeled real_failure:FROZEN ?. Rule unchanged. Issue raised by Claude after viewing; may affect precision.
+
+11/29, after viewing c072: the lone-reading rule doesn't apply to regular reporting intervals; the 60-min gap rule still applies. Suggested by Claude; may affect results. Recheck earlier cases.
+
+11/29: Screened labeled cases for >10% of archive readings spaced 30–60 min apart (command from Claude). Only c043 listed; remains unclear (no live values). The 60-min rule's handling of normal hourly spacing remains open.
+
+11/29 open protocol issue: FROZEN can match a slow drift that stays within 0.25 ft for 1.5 h (noticed on c091). Kept FROZEN under the written rule and flagged with ?. Rule unchanged. Issue pointed out by Claude.
+
+11/30, after viewing began: for gap length alone, "close to a cutoff" means exactly 60 min. Other reasons for ? are unchanged. I questioned the ? on 75-min gaps, and Claude agreed. Labels unchanged by this clarification.
+
+11/30, raised after viewing began: some short live-feed gaps occur at matching or overlapping times across gauges, suggesting a possible shared transmission or data-record problem. Cause unverified; protocol and labels unchanged. Pattern identified by Claude; may affect the miss rate.
+
+11/30: c110 (after viewing began)
+- Coverage problem: live readings often arrive at uneven intervals (such as 3 and 27 min, or 5 and 25 min). The script's 5-min median likely understates coverage. For the 1/3 gap it showed 25%; Claude's rough estimate using the average interval (about 14.5 min) was about 73%. I did not use the 25% for this label.
+- Used a one-off plot with --gap-min 59 instead of the protocol's 20, because most of the live line was unreadable.
+- UNDER_READ: the literal wording could match because the river had not peaked yet. [I did not apply it because live appeared to track the archive.] This was already an open issue; protocol wording unchanged.
+- Flagged for the rise start, the exactly 60-min gap and the UNDER_READ wording.
+- Claude identified the coverage problem
+
+11/30: c125 (after viewing began)
+- Used a one-off zoomed plot with --gap-min 59 instead of the protocol's 20, to make the live line readable on the climb.
+- Live reads somewhat low partway up (about 1.5 ft at most, judged from the plot) but peaks at 36.27 ft vs the archive's 36.28 ft. I counted no failure.
+- The live readings table was not included in the review; the check relied on the plot and gap list.
+- No protocol wording changed.
+
+11/30: c127 (after viewing began)
+- Label: no_failure ?
+- Both feeds normally report every 30 min. Read literally, the lone-reading rule counts that normal spacing as gaps. I did not treat it as gaps; same open issue as c072. [Rule wording unchanged.]
+- Used one-off plots with --gap-min 59 instead of the protocol's 20 because the normal plot was unreadable.
+
+11/30: c135, hourly gauge (after viewing began)
+- Label: real_failure:SILENT ?.
+- Normal 60-min spacing was not treated as gaps. This is an interpretation; the hand protocol does not address hourly gauges.
+- Live has a 120-min gap on the climb (9/1 03:00–05:00 UTC).
+- The automatic rule needs both 60 min and 3.5 × the median interval (210 min here). The hand protocol has no multiplier, so I didn't apply it.
+- Flagged because only one expected hourly reading appears to be missing, so no_failure is also arguable.
+- Used a one-off plot with --gap-min 61.
+- Checked all 150 cases for mostly or partly hourly reporting (more than 10% of spacings): only c043, c135 and c138. c043 is unaffected (no live values). Handle c138 the same way as c135.

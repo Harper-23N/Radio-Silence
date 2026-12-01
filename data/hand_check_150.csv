@@ -99,53 +99,53 @@ c097,dark,2017_irma,02302010,HRZF1,real_failure:FROZEN,,"Archive gap 9/11 16:45 
 c098,dark,2017_irma,02199000,(none),unclear,,No live values (no NWS ID). No archive gap visible on the rise or crest; the listed 9/07 23:15 to 9/08 00:30 UTC gap is well before them. Archive crest 8.22 ft at 9/11 18:15 UTC. Water level appears tidal.
 c099,dark,2024_july_nm_flood_ruidoso_post_fire,08387700,(none),unclear,,"No live values (no NWS ID). No archive gap on the rise or crest; the only listed gap, 7/20 05:40–12:30 UTC, is well before them. Archive crest 11.42 ft at 7/29 19:30 UTC."
 c100,dark,2022_ian,02298554,MYTF1,real_failure:FROZEN,,"Archive break 9/29 04:30 to 9/30 21:45 UTC (2475 min); lone reading 18.72 ft at 9/29 20:30 is the crest. From the gap start to the crest time, live stayed 15.93–15.94 ft (about 98% coverage), at least 2.78 ft below the crest. Also meets UNDER_READ."
-c101,healthy,2021_ida,02448000,MCNM6,,,
-c102,healthy,2018_florence,0208062765,HFXN7,,,
-c103,healthy,2024_june_ia_flood,06483290,RAPI4,,,
-c104,healthy,2021_ida,02469525,NANA1,,,
-c105,healthy,2024_june_ia_flood,06606600,CRRI4,,,
-c106,healthy,2021_ida,01446995,ESTN4,,,
-c107,healthy,2024_debby,02103000,MANN7,,,
-c108,healthy,2025_june_tx_flash_flood_noaa_part_b,08178565,SNPT2,,,
-c109,healthy,2018_florence,02105500,,,,
-c110,healthy,2022_december_2023_january_ca_flood,11152500,SPRC1,,,
-c111,healthy,2021_ida,01642190,FRMM2,,,
-c112,healthy,2024_debby,02083500,TARN7,,,
-c113,healthy,2024_june_ia_flood,06485910,BSJS2,,,
-c114,healthy,2024_debby,02126000,NRWN7,,,
-c115,healthy,2018_florence,02085070,,,,
-c116,healthy,2018_florence,02075500,PCEV2,,,
-c117,healthy,2025_june_tx_flash_flood_noaa_part_b,08181800,ELMT2,,,
-c118,healthy,2024_debby,02081942,SPHN7,,,
-c119,healthy,2025_june_tx_flash_flood_noaa_part_b,08181480,LKST2,,,
-c120,healthy,2018_florence,02069000,PNHN7,,,
-c121,healthy,2024_debby,02096500,HAWN7,,,
-c122,healthy,2018_florence,0212378405,PDTN7,,,
-c123,healthy,2025_june_tx_flash_flood_noaa_part_b,08181445,,,,
-c124,healthy,2023_december_east_coast_cyclone,01047150,MDSM1,,,
-c125,healthy,2022_december_2023_january_ca_flood,11148900,NBYC1,,,
-c126,healthy,2018_florence,0212433550,IBFN7,,,
-c127,healthy,2018_florence,02131010,PRVS1,,,
-c128,healthy,2018_florence,02130000,CHES1,,,
-c129,healthy,2024_debby,02147403,FCHS1,,,
-c130,healthy,2018_florence,02071000,WENN7,,,
-c131,healthy,2021_ida,01402540,WETN4,,,
-c132,healthy,2024_debby,02051190,SOHV2,,,
-c133,healthy,2021_ida,02481510,LNDM6,,,
-c134,healthy,2025_june_tx_flash_flood_noaa_part_b,08181725,SVBT2,,,
-c135,healthy,2021_ida,02448500,NOXA1,,,
-c136,healthy,2021_ida,01473800,,,,
-c137,healthy,2024_june_ia_flood,06485950,SXCI4,,,
-c138,healthy,2021_ida,02470050,LRYA1,,,
-c139,healthy,2021_ida,01400500,MNVN4,,,
-c140,healthy,2024_debby,02148000,CMDS1,,,
-c141,healthy,2018_florence,02105544,,,,
-c142,healthy,2018_florence,02076000,SBNV2,,,
-c143,healthy,2024_debby,0212433550,IBFN7,,,
-c144,healthy,2018_florence,02081000,SCON7,,,
-c145,healthy,2018_florence,0212880025,PDWN7,,,
-c146,healthy,2017_irma,02315500,WSPF1,,,
-c147,healthy,2018_florence,02108566,BGWN7,,,
-c148,healthy,2018_florence,02126375,PWRN7,,,
-c149,healthy,2024_debby,02171500,PVLS1,,,
-c150,healthy,2018_florence,02129000,RCKN7,,,
+c101,healthy,2021_ida,02448000,MCNM6,no_failure,,"Feeds appear to match on the 8/30 climb to the 32.51 ft crest (9/1 17:00 UTC), with no listed gap of 60 min or more on the rise. A 75-min live gap on 8/27 was before it."
+c102,healthy,2018_florence,0208062765,HFXN7,real_failure:SILENT,,"On the climb, live had a 75-min gap (9/24 12:15–13:30 UTC) while the archive had no listed gap. Feeds otherwise appear to match. The highest archive value, 41.75 ft (10/1 00:00 UTC), is the last reading and the river was still rising, so the true crest is unknown."
+c103,healthy,2024_june_ia_flood,06483290,RAPI4,real_failure:SILENT,,"On the climb to the 28.65 ft crest (6/22 08:30 UTC), live had a 75-min gap (6/21 00:15–01:30 UTC) while the archive had no listed gap. Feeds otherwise appear to match. A 6/19 live gap (before the steep climb) and one on 6/24 (after the crest) not counted."
+c104,healthy,2021_ida,02469525,NANA1,real_failure:SILENT,,"On the climb to the 52.97 ft crest (9/4 07:00 UTC), live had a 75-min gap (9/1 10:30–11:45 UTC) while the archive had no listed gap. Feeds otherwise appear to match in the plotted window."
+c105,healthy,2024_june_ia_flood,06606600,CRRI4,real_failure:SILENT,,"On the climb to the 30.92 ft crest (6/25 00:15 UTC), live had a 75-min gap (6/22 04:00–05:15 UTC) while the archive had no listed gap. Feeds otherwise appear to match. Not counted: archive gap 6/25 00:30–05:15, after the crest, with live still reporting."
+c106,healthy,2021_ida,01446995,ESTN4,real_failure:SILENT,?,"On the climb to the 25.73 ft crest (9/2 18:15 UTC), counted from the low after the slightly falling 8/31 flat section, live had a 75-min gap (9/1 03:30–04:45 UTC) while the archive had no listed gap. Flagged: starting at the later sharp rise would put the gap before the climb. The 8/27 gap was before it."
+c107,healthy,2024_debby,02103000,MANN7,no_failure,,"Feeds appear to match on the climb to the 27.71 ft crest (8/10 11:45 UTC), with no listed gap of 60 min or more on the rise. Live gaps on 8/2 (before the climb) and 8/27 (after the crest) not counted."
+c108,healthy,2025_june_tx_flash_flood_noaa_part_b,08178565,SNPT2,no_failure,,"Feeds appear to match on the 6/12 climb to the 25.10 ft crest (11:45 UTC), with no listed gap of 60 min or more on the rise. A 75-min live gap on 6/10 (21:15–22:30 UTC) was before it."
+c109,healthy,2018_florence,02105500,,unclear,,No live values (no NWS ID). Archive has no listed gap of 60 min or more and rises to the 38.66 ft crest (9/20 10:00 UTC).
+c110,healthy,2022_december_2023_january_ca_flood,11152500,SPRC1,data_removed_other,,"On the climb from about 1/1 to the 24.63 ft crest (1/13 17:15 UTC), archive had a 60-min gap on 1/3 (16:30–17:30 UTC) while live kept reporting at 8.02–8.05 ft; feeds otherwise appear to match. Script's 25% coverage not used because uneven reporting intervals distort it. Literal UNDER_READ not applied: river had not peaked. Flagged for rise start, 60-min gap and that wording."
+c111,healthy,2021_ida,01642190,FRMM2,no_failure,,"Feeds otherwise appear to match on the climb to the 25.86 ft crest (9/2 16:15 UTC), with no listed gap of 60 min or more on the rise. Brief live spikes above the archive around the evening of 9/1 and midnight 9/2 local noted, not counted. An 8/27 live gap was before the climb."
+c112,healthy,2024_debby,02083500,TARN7,no_failure,,"Feeds appear to match on the climb to the 25.42 ft crest (8/15 02:45 UTC), with no listed gap of 60 min or more. Live high was 25.32 ft, 0.10 ft below it."
+c113,healthy,2024_june_ia_flood,06485910,BSJS2,no_failure,,"Feeds appear to match on the climb to the 44.50 ft crest (6/24 05:45 UTC), with no listed gap of 60 min or more. Live also peaked at 44.50 ft."
+c114,healthy,2024_debby,02126000,NRWN7,no_failure,,"Feeds appear to match on the 8/8 climb to the 29.30 ft crest (8/9 01:15 UTC), with no listed gap of 60 min or more. Live also peaked at 29.30 ft."
+c115,healthy,2018_florence,02085070,,unclear,,No live values (no NWS ID). Archive has no listed gap of 60 min or more and rises to the 23.06 ft crest (9/17 14:15 UTC).
+c116,healthy,2018_florence,02075500,PCEV2,no_failure,,"Feeds appear to match on the climb to the 25.74 ft crest (9/19 12:15 UTC), with no listed gap of 60 min or more. Live also peaked at 25.74 ft."
+c117,healthy,2025_june_tx_flash_flood_noaa_part_b,08181800,ELMT2,no_failure,,"Feeds appear to match on the 6/12 climb to the 42.65 ft crest (6/13 08:45 UTC), with no listed gap of 60 min or more. Live high was 42.63 ft, 0.02 ft below it."
+c118,healthy,2024_debby,02081942,SPHN7,no_failure,,"Feeds appear to match on the climb to the 22.81 ft crest (8/11 12:45 UTC), with no listed gap of 60 min or more on the rise. A 135-min live gap on 8/2 (14:15–16:30 UTC) was before it. Live also peaked at 22.81 ft."
+c119,healthy,2025_june_tx_flash_flood_noaa_part_b,08181480,LKST2,no_failure,,"Feeds appear to match on the 6/12 climb to the 22.96 ft crest (16:15 UTC), with no listed gap of 60 min or more; live also peaked at 22.96 ft. Not counted: after the crest, live separated and read well above the archive, by about 3 ft or more for much of the fall."
+c120,healthy,2018_florence,02069000,PNHN7,no_failure,,"Feeds appear to match on the climb to the 24.91 ft crest (9/17 17:45 UTC), with no listed gap of 60 min or more on the rise. A 75-min live gap on 9/24 was after the crest. Live also peaked at 24.91 ft."
+c121,healthy,2024_debby,02096500,HAWN7,no_failure,,"Feeds appear to match on the 8/8 climb to the 22.32 ft crest (8/9 08:15 UTC), with no listed gap of 60 min or more. Live also peaked at 22.32 ft."
+c122,healthy,2018_florence,0212378405,PDTN7,no_failure,,"Feeds appear to match on the 9/16 climb to the 28.08 ft crest (9/17 05:30 UTC), with no listed gap of 60 min or more on the rise. A 75-min live gap on 9/24 was after the crest. Live also peaked at 28.08 ft."
+c123,healthy,2025_june_tx_flash_flood_noaa_part_b,08181445,,unclear,,No live values (no NWS ID). Archive has no listed gap of 60 min or more and rises to the 25.05 ft crest (6/12 11:00 UTC).
+c124,healthy,2023_december_east_coast_cyclone,01047150,MDSM1,no_failure,,"Feeds appear to match on the 12/18 climb to the 26.69 ft crest (12/19 14:45 UTC), with no listed gap of 60 min or more. Live also peaked at 26.69 ft. Not counted: a brief live spike to about 16.5 ft early on 12/23, after the crest."
+c125,healthy,2022_december_2023_january_ca_flood,11148900,NBYC1,no_failure,,"Live appears to track the archive on the 1/9 climb to the 36.28 ft crest (18:15 UTC), with no listed gap of 60 min or more. Live reads somewhat low partway up (about 1.5 ft at most from the plot) but peaks at 36.27 ft."
+c126,healthy,2018_florence,0212433550,IBFN7,no_failure,,"Feeds appear to match on the climb to the 23.21 ft crest (9/17 09:00 UTC), with no listed gap of 60 min or more on the rise. A 75-min live gap on 9/24 was after the crest. Live high was 23.20 ft."
+c127,healthy,2018_florence,02131010,PRVS1,no_failure,?,"Feeds appear to match on the climb to the 36.96 ft crest (9/21 20:00 UTC); live also peaked at 36.96 ft. Both normally reported every 30 min, with no listed gap of 60 min or more on the rise. Normal spacing not treated as lone-reading gaps, though the rule's literal wording would count it. A 90-min live gap on 9/24 was after the crest."
+c128,healthy,2018_florence,02130000,CHES1,real_failure:FROZEN,?,"Archive missing until 9/17 17:45. Live froze at 40.40–40.50 ft (9/17 08:30–17:40), at least 6.08 ft below the 46.58 ft crest (9/18 07:15 UTC). Also: 8.55–8.80 ft flat 9/13–9/14, then 97 readings below −0.5 ft through 9/15; flagged for IMPLAUSIBLE if judged separately."
+c129,healthy,2024_debby,02147403,FCHS1,no_failure,,Feeds appear to match through the climb to the 27.89 ft crest (8/10 00:20 UTC); no listed gaps. Live also peaked at 27.89 ft.
+c130,healthy,2018_florence,02071000,WENN7,no_failure,,Feeds match through the climb to the 24.88 ft crest (9/18 05:00 UTC); no listed gaps. Live also peaked at 24.88 ft.
+c131,healthy,2021_ida,01402540,WETN4,no_failure,,Feeds match on the climb to the 23.75 ft crest (9/2 15:00 UTC); no listed gaps. Live also peaked at 23.75 ft.
+c132,healthy,2024_debby,02051190,SOHV2,no_failure,,"Feeds match on the climb to the 28.79 ft crest (8/9 14:45 UTC), with no gaps. Live also peaked at 28.79 ft."
+c133,healthy,2021_ida,02481510,LNDM6,no_failure,,"Feeds appear to match on the climb to the 27.06 ft crest (8/31 16:00 UTC), with no listed gap of 60 min or more on the rise. A 75-min live gap on 8/27 (UTC) was before it."
+c134,healthy,2025_june_tx_flash_flood_noaa_part_b,08181725,SVBT2,no_failure,,"Feeds appear to match on the 6/12 climb to the 39.97 ft crest (6/13 12:15 UTC); no listed gaps. Live peaked at 40.03 ft, 0.06 ft higher."
+c135,healthy,2021_ida,02448500,NOXA1,real_failure:SILENT,?,"Hourly gauge; hand protocol has no interval multiplier, and normal spacing was not treated as gaps. On the climb to the 33.82 ft crest (9/1 12:00 UTC), live had a 120-min gap (9/1 03:00–05:00 UTC), with no longer-than-normal archive gap. Flagged: protocol doesn't address hourly spacing. An 8/27 live gap was before the climb."
+c136,healthy,2021_ida,01473800,,unclear,,No live values (no NWS ID). Archive has no listed gap of 60 min or more and rises to the 42.69 ft crest (9/2 12:15 UTC).
+c137,healthy,2024_june_ia_flood,06485950,SXCI4,no_failure,,"Feeds appear to match on the climb to the 44.90 ft crest (6/24 03:30 UTC); no listed gaps. Live peaked at 44.98 ft, 0.08 ft higher."
+c138,healthy,2021_ida,02470050,LRYA1,data_removed_other,?,"Hourly gauge. On the climb, archive had two 120-min gaps (8/31 23:00–9/1 01:00 and 9/1 23:00–9/2 01:00 UTC); live reported inside both (17.88 and 22.79 ft). Archive's highest, 26.49 ft (9/5 00:00 UTC), is its last reading while rising; true crest unknown. Literal UNDER_READ not applied. Flagged for hourly spacing, 50% coverage and that wording."
+c139,healthy,2021_ida,01400500,MNVN4,no_failure,,Feeds appear to match on the climb to the 27.66 ft crest (9/2 13:15 UTC); no listed gaps. Live also peaked at 27.66 ft.
+c140,healthy,2024_debby,02148000,CMDS1,no_failure,,Feeds appear to match on the climb to the 30.30 ft crest (8/10 11:15 UTC); no listed gaps. Live also peaked at 30.30 ft.
+c141,healthy,2018_florence,02105544,,unclear,,"No live values (no NWS ID). Archive covers 9/12 00:45–9/27 15:45 UTC, with no listed gap of 60 min or more inside that span, and reaches the 42.07 ft crest (9/21 06:00 UTC). Its early and late missing periods are before the climb and after the crest."
+c142,healthy,2018_florence,02076000,SBNV2,data_removed_other,,"On the climb to the 27.06 ft crest (9/20 00:15 UTC), a lone archive reading at 9/15 23:00 made a 60-min break (22:30–23:30). Live reported inside it at 10.27–10.47 ft. Literal UNDER_READ not applied: river had not peaked. Flagged for the 60-min gap and that wording. Live gaps on 9/20 and 9/24 were after the crest."
+c143,healthy,2024_debby,0212433550,IBFN7,no_failure,,"Feeds appear to match on the 8/8 climb to the 24.26 ft crest (8/9 04:30 UTC), with no listed gap of 60 min or more on the rise. An 8/2 live gap was before it. Also noted: a live spike to about 12.5 ft around 8/24, after the crest."
+c144,healthy,2018_florence,02081000,SCON7,real_failure:SILENT,,"On the climb, live had a 75-min gap (9/20 16:00–17:15 UTC) with no listed archive gap. Archive's highest, 28.05 ft (first at 9/30 23:00 UTC), held to its last reading at 10/1 00:00; true crest unknown."
+c145,healthy,2018_florence,0212880025,PDWN7,unclear,,No live values: a repeat Iowa State request for PDWN7 on 11/30 returned no rows (exit code 0). Archive has no gap of 60 min or more between its readings and peaks at 32.50 ft (9/17 23:30 UTC).
+c146,healthy,2017_irma,02315500,WSPF1,no_failure,,"Feeds appear to match on the climb to the 76.49 ft crest (9/13 04:45 UTC); no listed gaps. Live also peaked at 76.49 ft. Also noted: from about 9/19, after the crest, live read roughly 1 ft low."
+c147,healthy,2018_florence,02108566,BGWN7,no_failure,,Feeds appear to match on the climb to the 25.58 ft crest (9/19 16:30 UTC); no listed gaps. Live also peaked at 25.58 ft.
+c148,healthy,2018_florence,02126375,PWRN7,no_failure,,"Feeds match on the climb to the 35.54 ft crest (9/17 09:00 UTC), with no gaps. Not counted: two live readings near −97 ft on 9/7, brief bad values at 16:30–16:45 on 9/17 after the crest, and later gaps."
+c149,healthy,2024_debby,02171500,PVLS1,no_failure,,Feeds appear to match on the climb to the 22.30 ft crest (8/10 18:45 UTC); no listed gaps. Live also peaked at 22.30 ft.
+c150,healthy,2018_florence,02129000,RCKN7,no_failure,,"Feeds appear to match on the climb to the 24.38 ft crest (9/18 02:00 UTC), with no listed gap of 60 min or more on the rise. A 75-min live gap on 9/20 was after the crest. Live peaked at 24.35 ft."
