@@ -1,0 +1,16 @@
+c059  2024_june_ia_flood  06482020
+  archive: 2024-06-23 01:00 -> 2024-06-23 17:30 UTC (990 min)
+  archive: 2024-06-23 17:30 -> 2024-06-24 17:15 UTC (1425 min)
+  archive: 2024-06-24 19:00 -> 2024-06-24 20:00 UTC (60 min)
+  archive: 2024-06-26 02:00 -> 2024-06-26 16:30 UTC (870 min)
+  archive: 2024-06-27 00:30 -> 2024-06-27 14:30 UTC (840 min)
+  archive: first reading 2024-06-17 00:00, last reading 2024-07-04 00:00 UTC
+  live   : 2024-06-20 06:30 -> 2024-06-20 07:45 UTC (75 min)
+  live   : first reading 2024-06-17 00:00, last reading 2024-07-03 23:45 UTC
+  live inside archive gap starting 2024-06-23 01:00: 65 readings, about 98% coverage, 13.16 to 20.13 ft (highest at 2024-06-23 17:15)
+  live inside archive gap starting 2024-06-23 17:30: 95 readings, about 100% coverage, 13.63 to 20.17 ft (highest at 2024-06-23 17:45)
+  live inside archive gap starting 2024-06-24 19:00: 3 readings, about 75% coverage, 5.02 to 18.04 ft (highest at 2024-06-24 19:45)
+  live inside archive gap starting 2024-06-26 02:00: 57 readings, about 98% coverage, 5.67 to 17.19 ft (highest at 2024-06-26 02:15)
+  live inside archive gap starting 2024-06-27 00:30: 55 readings, about 98% coverage, 5.36 to 16.53 ft (highest at 2024-06-27 00:45)
+  live   : range 5.02 to 20.19 ft (highest at 2024-06-23 17:30 UTC); archive max 22.62 ft
+  LONE reading 2024-06-23 17:30 (22.62 ft): whole break 06-23 01:00 -> 06-24 17:15 (2415 min); live inside: 161 readings, about 100% coverage, 13.16 to 20.19 ft

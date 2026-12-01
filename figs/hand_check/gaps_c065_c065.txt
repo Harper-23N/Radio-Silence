@@ -1,0 +1,7 @@
+c065  2022_december_2023_january_ca_flood  11150500
+  archive: 2023-01-10 12:45 -> 2023-01-10 20:15 UTC (450 min)
+  archive: first reading 2022-12-26 00:00, last reading 2023-01-19 00:00 UTC
+  live   : 2023-01-17 10:30 -> 2023-01-17 11:45 UTC (75 min)
+  live   : first reading 2022-12-26 00:00, last reading 2023-01-18 23:45 UTC
+  live inside archive gap starting 2023-01-10 12:45: 29 readings, about 97% coverage, 10.73 to 15.15 ft (highest at 2023-01-10 13:45)
+  live   : range 0.00 to 19.88 ft (highest at 2023-01-10 11:30 UTC); archive max 19.64 ft

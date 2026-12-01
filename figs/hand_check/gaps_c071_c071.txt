@@ -1,0 +1,19 @@
+c071  2018_florence  01626850
+  archive: 2018-09-17 17:00 -> 2018-09-18 13:10 UTC (1210 min)
+  archive: 2018-09-18 14:02 -> 2018-09-18 15:05 UTC (63 min)
+  archive: 2018-09-18 15:05 -> 2018-09-20 13:24 UTC (2779 min)
+  archive: 2018-09-20 13:24 -> 2018-09-20 18:25 UTC (301 min)
+  archive: first reading 2018-09-06 00:00, last reading 2018-09-20 18:26 UTC
+  archive: NO readings after 2018-09-20 18:26 until the window ends 2018-10-01 00:00 UTC
+  live   : first reading 2018-09-06 00:00, last reading 2018-09-17 18:45 UTC
+  live inside archive gap starting 2018-09-17 17:00: 7 readings, about 9% coverage, 12.99 to 13.54 ft (highest at 2018-09-17 18:30)
+  live inside archive gap starting 2018-09-18 14:02: 0 readings, 0% coverage
+  live inside archive gap starting 2018-09-18 15:05: 0 readings, 0% coverage
+  live inside archive gap starting 2018-09-20 13:24: 0 readings, 0% coverage
+  live inside archive gap starting 2018-09-20 18:26: 0 readings, 0% coverage
+  live   : range 2.48 to 13.54 ft (highest at 2018-09-17 18:30 UTC); archive max 12.97 ft
+  LONE reading 2018-09-17 17:00 (12.97 ft): whole break 09-17 16:15 -> 09-18 13:10 (1255 min); live inside: 10 readings, about 12% coverage, 12.82 to 13.54 ft
+  LONE reading 2018-09-18 13:10 (10.28 ft): whole break 09-17 17:00 -> 09-18 14:02 (1262 min); live inside: 7 readings, about 8% coverage, 12.99 to 13.54 ft
+  LONE reading 2018-09-18 14:02 (10.17 ft): whole break 09-18 13:10 -> 09-18 15:05 (115 min); live inside: 0 readings
+  LONE reading 2018-09-18 15:05 (10.01 ft): whole break 09-18 14:02 -> 09-20 13:24 (2842 min); live inside: 0 readings
+  LONE reading 2018-09-20 13:24 (6.07 ft): whole break 09-18 15:05 -> 09-20 18:25 (3080 min); live inside: 0 readings

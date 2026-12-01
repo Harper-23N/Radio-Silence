@@ -264,3 +264,74 @@ Cases rechecked: c001-c025 were all labeled or reviewed after the first 11/29 pr
 - Checked all 150 cases for mostly or partly hourly reporting (more than 10% of spacings): only c043, c135 and c138. c043 is unaffected (no live values). Handle c138 the same way as c135.
 
 11/30: Completed the earlier-case check for the c072 lone-reading change (c001–c071, cases with LONE lines; check run by Claude after all cases were labeled). Test for regular spacing: at least three consecutive equal intervals of 30 min or more. Matches in c013, c016, c034, c038, c043 and c053; no label changes. A few readings in c004, c036, c041 and c043 could not be tested this way. Updated the c016 reason to remove a gap caused by regular spacing.
+
+## 11/30/2026: Are the errors in the rule systematic?
+
+Decision: No change to the automatic rule. All 150 cases are from the test floods, none from the development floods. Prereg.md says that changes are never made after seeing a test result.
+Patterns found (limitations, not rule changes):
+- 7 of the 8 healthy misses are 75- or 120-min live-only gaps. The rule looks only at the archive, so it cannot see them. At about a 90-min cutoff, 6 of those 8 would not count, so the miss rate depends on the 60-min cutoff.
+- The 8 misses cluster: 3 in Ida, 3 in Florence, 2 in the June 2024 Iowa flood. Some overlap in time, so the confidence interval is probably too narrow.
+- The hand protocol uses a fixed 60-min gap. The automatic rule also needs 3.5 × the median interval, so hourly gauges (c135, c138) are handled differently.
+- Precision differs by event (Florence 11/14, Ida 7/19). The 19 dark no_failure labels were gaps off the rise, the 22 unclear labels had no usable live data, and 16 were data_removed_other.
+Any variant (readings-based gap length, a 90-min cutoff) is exploratory and will be tested on development floods only.
+
+12/1/2026, after viewing began: c155 labeled real_failure:UNDER_READ ? .
+Literal UNDER_READ (live peak 88.76 ft vs the 93.03 ft crest) matches only in the 9/17
+12:15-17:30 UTC archive gap, 28 h before the crest. I applied it because live
+clearly departed from the archive's path (dip to 73.64 ft, about 13 ft low, more than
+2 ft low for about 3 h by straight-line interpolation between the archive's edge
+values); live tracked the archive around the crest. In c110 and c142 I did not apply it
+(river had not peaked); c138 was flagged for the same reason. The UNDER_READ wording still has no "before the peak" rule;
+protocol unchanged.
+
+## 12/1/2026:(AI-assisted: Claude, Anthropic)
+
+Decision: no change to the automatic rule (see 11/30 entry). The patterns found
+are reported as limitations.
+
+Recheck of no_failure labels (script written by Claude; I ran it)
+- code/recheck_no_failure.py lists live-only gaps of 60 min or more on the climb for
+  every no_failure label (52 cases). I rechecked these because the c072 lone-reading
+  change and the live-only misses among the healthy gauges meant no_failure could
+  hide a live-only gap.
+- Result: 36 cases clean, 16 with gaps. 6 needed a look: c022, c027, c033, c080, c082, c089.
+  No label changed. Added '?' and notes to c022 (8/27 live gap, before the climb),
+  c033 (crest may fall inside the gap, can't tell from the plot) and c080 (climb start
+  is ambiguous; if it starts at the 9/23 low, the 9/24 live gap would be on it and the
+  label would be real_failure:SILENT ?). c027, c082 and c089: no gap on the climb on the plot
+  c027 was hard to tell; kept as no_failure.
+- Script limits: it only knows single dates in the reason, so it keeps flagging c080
+  (the reason gives the range 9/9-9/26). It only looks for live-only gaps, not other
+  failure types.
+
+Population mismatch and extension (found by Claude)
+- Problem: the 100 sampled dark gauges include small rises (only 20 of the 273 dark
+  gauges have a rise of 20 ft or more; 11 of those were sampled), but the 50 healthy
+  gauges are all big rises. Comparing precision to the miss rate mixes populations.
+  prereg.md limits gauges to a rise of 20 ft or more; the guide's Hour 50 draw took dark
+  gauges of any rise. This is an inconsistency between the two, logged as a deviation.
+- Action: I labeled the 9 dark gauges with a rise of 20 ft or more that were not in
+  the draw (c151-c159, group dark_ext; code/add_dark_ext.py, written by Claude).
+  Together with the 11 sampled ones that is all 20.
+- Disclosure: I chose this after I had seen the rise-size pattern and the 100
+  labels, so I labeled c151-c159 knowing the pattern. They were not part of the random
+  draw and are reported separately. No rule change.
+
+Totals after labeling (c001-c159)
+- Sampled dark (100): 43 real_failure (22 SILENT, 15 FROZEN, 3 UNDER_READ, 3 IMPLAUSIBLE),
+  19 no_failure, 16 data_removed_other, 22 unclear.
+- Healthy (50): 8 real_failure (7 SILENT, 1 FROZEN), 33 no_failure, 3 data_removed_other, 6 unclear.
+- dark_ext (9): 5 SILENT, 2 FROZEN, 2 UNDER_READ.
+
+Error rates (code/precision_miss_ci.py, written by Claude; Wilson intervals checked against statsmodels)
+- Precision, 100 sampled dark, unclear left out: 43/78 = 55.1% [44.1, 65.7]
+- Precision, all 20 dark gauges with rise >= 20 ft, unclear left out: 18/19 = 94.7% [75.4, 99.1]
+- Miss rate, 50 healthy, unclear left out: 8/44 = 18.2% [9.5, 32.0]
+- unclear counted as a failure / as not a failure: see data/precision_miss_ci.csv.
+- code/error_rates.py (Hour 57) gives the same sampled-dark and healthy numbers but stops
+  on dark_ext rows. Canonical script from now on: code/precision_miss_ci.py..
+- Precision is much lower over all rises than for rises of 20 ft or more, so the 55%
+  mostly reflects small rises. The 20-gauge figure is the one comparable to the miss rate.
+
+11/30 note added 12/1 to the 11/30 entry above: the 8/27 Ida live gaps are the same time (about 01:15-02:45 UTC)
+on c022, c089, c111 and c157. c101, c133 and the Florence 9/24 gaps are not verified.

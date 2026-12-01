@@ -1,0 +1,29 @@
+c068  2021_ida  01407290
+  archive: 2021-08-26 13:20 -> 2021-08-26 14:30 UTC (70 min)
+  archive: 2021-08-28 13:20 -> 2021-08-28 14:20 UTC (60 min)
+  archive: 2021-08-28 14:20 -> 2021-08-28 15:20 UTC (60 min)
+  archive: 2021-08-28 16:20 -> 2021-08-28 17:20 UTC (60 min)
+  archive: 2021-08-28 17:20 -> 2021-08-28 18:20 UTC (60 min)
+  archive: 2021-08-28 19:20 -> 2021-08-28 20:20 UTC (60 min)
+  archive: first reading 2021-08-26 00:00, last reading 2021-09-05 00:00 UTC
+  live   : 2021-08-26 13:20 -> 2021-08-26 14:30 UTC (70 min)
+  live   : 2021-08-27 01:20 -> 2021-08-27 02:25 UTC (65 min)
+  live   : 2021-08-28 13:20 -> 2021-08-28 16:15 UTC (175 min)
+  live   : 2021-08-28 16:20 -> 2021-08-28 17:20 UTC (60 min)
+  live   : 2021-08-28 17:20 -> 2021-08-28 18:20 UTC (60 min)
+  live   : 2021-08-28 19:20 -> 2021-08-28 20:20 UTC (60 min)
+  live   : 2021-08-28 20:20 -> 2021-08-28 22:10 UTC (110 min)
+  live   : 2021-08-30 19:20 -> 2021-08-30 20:45 UTC (85 min)
+  live   : first reading 2021-08-26 00:00, last reading 2021-09-04 23:55 UTC
+  live inside archive gap starting 2021-08-26 13:20: 0 readings, 0% coverage
+  live inside archive gap starting 2021-08-28 13:20: 0 readings, 0% coverage
+  live inside archive gap starting 2021-08-28 14:20: 0 readings, 0% coverage
+  live inside archive gap starting 2021-08-28 16:20: 0 readings, 0% coverage
+  live inside archive gap starting 2021-08-28 17:20: 0 readings, 0% coverage
+  live inside archive gap starting 2021-08-28 19:20: 0 readings, 0% coverage
+  live   : range 9.77 to 18.91 ft (highest at 2021-09-02 02:55 UTC); archive max 18.91 ft
+  LONE reading 2021-08-28 14:20 (9.79 ft): whole break 08-28 13:20 -> 08-28 15:20 (120 min); live inside: 0 readings
+  LONE reading 2021-08-28 15:20 (9.80 ft): whole break 08-28 14:20 -> 08-28 16:15 (115 min); live inside: 0 readings
+  LONE reading 2021-08-28 17:20 (9.82 ft): whole break 08-28 16:20 -> 08-28 18:20 (120 min); live inside: 1 readings, about 4% coverage, 9.82 to 9.82 ft
+  LONE reading 2021-08-28 18:20 (9.94 ft): whole break 08-28 17:20 -> 08-28 19:15 (115 min); live inside: 1 readings, about 4% coverage, 9.94 to 9.94 ft
+  LONE reading 2021-08-28 20:20 (10.50 ft): whole break 08-28 19:20 -> 08-28 21:15 (115 min); live inside: 1 readings, about 4% coverage, 10.50 to 10.50 ft

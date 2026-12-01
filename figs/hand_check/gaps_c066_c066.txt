@@ -1,0 +1,7 @@
+c066  2018_florence  02072500
+  archive: 2018-09-17 07:15 -> 2018-09-17 13:15 UTC (360 min)
+  archive: first reading 2018-09-06 00:00, last reading 2018-10-01 00:00 UTC
+  live   : 2018-09-24 12:15 -> 2018-09-24 13:30 UTC (75 min)
+  live   : first reading 2018-09-06 00:00, last reading 2018-09-30 23:45 UTC
+  live inside archive gap starting 2018-09-17 07:15: 23 readings, about 96% coverage, 4.08 to 4.08 ft (highest at 2018-09-17 07:30)
+  live   : range 1.46 to 5.58 ft (highest at 2018-09-23 10:00 UTC); archive max 5.58 ft

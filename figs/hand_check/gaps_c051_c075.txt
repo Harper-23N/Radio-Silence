@@ -1,0 +1,852 @@
+c051  2022_ian  03212500
+  archive: 2022-09-24 16:30 -> 2022-09-24 18:00 UTC (90 min)
+  archive: 2022-09-24 18:00 -> 2022-09-24 19:15 UTC (75 min)
+  archive: 2022-09-25 19:45 -> 2022-09-25 20:45 UTC (60 min)
+  archive: 2022-09-26 18:15 -> 2022-09-26 19:15 UTC (60 min)
+  archive: 2022-09-29 15:15 -> 2022-09-29 17:15 UTC (120 min)
+  archive: 2022-09-29 17:15 -> 2022-09-29 18:45 UTC (90 min)
+  archive: 2022-09-29 19:30 -> 2022-09-29 22:15 UTC (165 min)
+  archive: 2022-09-30 16:15 -> 2022-09-30 18:00 UTC (105 min)
+  archive: 2022-10-03 15:30 -> 2022-10-03 16:30 UTC (60 min)
+  archive: 2022-10-03 16:30 -> 2022-10-03 18:30 UTC (120 min)
+  archive: 2022-10-08 18:00 -> 2022-10-08 19:00 UTC (60 min)
+  archive: first reading 2022-09-23 00:00, last reading 2022-10-10 00:00 UTC
+  live   : first reading 2022-09-23 00:00, last reading 2022-10-09 23:45 UTC
+  live inside archive gap starting 2022-09-24 16:30: 5 readings, about 83% coverage, 2.66 to 2.71 ft (highest at 2022-09-24 17:15)
+  live inside archive gap starting 2022-09-24 18:00: 4 readings, about 80% coverage, 2.65 to 2.71 ft (highest at 2022-09-24 18:45)
+  live inside archive gap starting 2022-09-25 19:45: 3 readings, about 75% coverage, 2.61 to 2.66 ft (highest at 2022-09-25 20:30)
+  live inside archive gap starting 2022-09-26 18:15: 3 readings, about 75% coverage, 2.59 to 2.61 ft (highest at 2022-09-26 18:45)
+  live inside archive gap starting 2022-09-29 15:15: 7 readings, about 88% coverage, 2.52 to 2.58 ft (highest at 2022-09-29 15:30)
+  live inside archive gap starting 2022-09-29 17:15: 5 readings, about 83% coverage, 2.53 to 2.56 ft (highest at 2022-09-29 18:00)
+  live inside archive gap starting 2022-09-29 19:30: 10 readings, about 91% coverage, 2.53 to 2.57 ft (highest at 2022-09-29 20:00)
+  live inside archive gap starting 2022-09-30 16:15: 6 readings, about 86% coverage, 2.51 to 2.55 ft (highest at 2022-09-30 16:30)
+  live inside archive gap starting 2022-10-03 15:30: 3 readings, about 75% coverage, 3.55 to 3.59 ft (highest at 2022-10-03 16:15)
+  live inside archive gap starting 2022-10-03 16:30: 7 readings, about 88% coverage, 3.51 to 3.59 ft (highest at 2022-10-03 17:45)
+  live inside archive gap starting 2022-10-08 18:00: 3 readings, about 75% coverage, 2.55 to 2.59 ft (highest at 2022-10-08 18:15)
+  live   : range 2.51 to 3.67 ft (highest at 2022-10-03 19:45 UTC); archive max 3.67 ft
+  LONE reading 2022-09-24 16:30 (2.73 ft): whole break 09-24 15:45 -> 09-24 18:00 (135 min); live inside: 8 readings, about 89% coverage, 2.66 to 2.74 ft
+  LONE reading 2022-09-24 18:00 (2.72 ft): whole break 09-24 16:30 -> 09-24 19:15 (165 min); live inside: 10 readings, about 91% coverage, 2.65 to 2.73 ft
+  LONE reading 2022-09-25 19:45 (2.69 ft): whole break 09-25 19:15 -> 09-25 20:45 (90 min); live inside: 5 readings, about 83% coverage, 2.61 to 2.70 ft
+  LONE reading 2022-09-26 14:45 (2.63 ft): whole break 09-26 14:15 -> 09-26 15:15 (60 min); live inside: 3 readings, about 75% coverage, 2.58 to 2.64 ft
+  LONE reading 2022-09-26 16:45 (2.62 ft): whole break 09-26 16:00 -> 09-26 17:15 (75 min); live inside: 4 readings, about 80% coverage, 2.58 to 2.63 ft
+  LONE reading 2022-09-26 18:15 (2.62 ft): whole break 09-26 17:30 -> 09-26 19:15 (105 min); live inside: 6 readings, about 86% coverage, 2.56 to 2.63 ft
+  LONE reading 2022-09-27 17:45 (2.66 ft): whole break 09-27 17:00 -> 09-27 18:15 (75 min); live inside: 4 readings, about 80% coverage, 2.61 to 2.67 ft
+  LONE reading 2022-09-28 18:00 (2.66 ft): whole break 09-28 17:15 -> 09-28 18:30 (75 min); live inside: 4 readings, about 80% coverage, 2.63 to 2.67 ft
+  LONE reading 2022-09-28 18:30 (2.66 ft): whole break 09-28 18:00 -> 09-28 19:00 (60 min); live inside: 3 readings, about 75% coverage, 2.64 to 2.67 ft
+  LONE reading 2022-09-29 17:15 (2.58 ft): whole break 09-29 15:15 -> 09-29 18:45 (210 min); live inside: 13 readings, about 93% coverage, 2.52 to 2.59 ft
+  LONE reading 2022-09-29 18:45 (2.57 ft): whole break 09-29 17:15 -> 09-29 19:15 (120 min); live inside: 7 readings, about 88% coverage, 2.53 to 2.58 ft
+  LONE reading 2022-09-29 22:15 (2.56 ft): whole break 09-29 19:30 -> 09-29 23:00 (210 min); live inside: 13 readings, about 93% coverage, 2.53 to 2.57 ft
+  LONE reading 2022-09-30 05:45 (2.55 ft): whole break 09-30 05:15 -> 09-30 06:15 (60 min); live inside: 3 readings, about 75% coverage, 2.55 to 2.56 ft
+  LONE reading 2022-09-30 18:00 (2.56 ft): whole break 09-30 16:15 -> 09-30 18:45 (150 min); live inside: 9 readings, about 90% coverage, 2.51 to 2.57 ft
+  LONE reading 2022-09-30 18:45 (2.55 ft): whole break 09-30 18:00 -> 09-30 19:15 (75 min); live inside: 4 readings, about 80% coverage, 2.53 to 2.56 ft
+  LONE reading 2022-10-03 15:30 (3.61 ft): whole break 10-03 15:00 -> 10-03 16:30 (90 min); live inside: 5 readings, about 83% coverage, 3.55 to 3.61 ft
+  LONE reading 2022-10-03 16:30 (3.62 ft): whole break 10-03 15:30 -> 10-03 18:30 (180 min); live inside: 11 readings, about 92% coverage, 3.51 to 3.62 ft
+  LONE reading 2022-10-07 20:00 (2.81 ft): whole break 10-07 19:15 -> 10-07 20:30 (75 min); live inside: 4 readings, about 80% coverage, 2.75 to 2.81 ft
+  LONE reading 2022-10-08 20:00 (2.61 ft): whole break 10-08 19:30 -> 10-08 20:30 (60 min); live inside: 3 readings, about 75% coverage, 2.56 to 2.61 ft
+c052  2024_debby  01608500
+  archive: 2024-08-10 08:45 -> 2024-08-10 10:45 UTC (120 min)
+  archive: first reading 2024-08-01 00:00, last reading 2024-09-02 00:00 UTC
+  live   : 2024-08-23 18:30 -> 2024-08-23 19:45 UTC (75 min)
+  live   : 2024-08-27 15:30 -> 2024-08-27 16:45 UTC (75 min)
+  live   : first reading 2024-08-01 00:00, last reading 2024-09-01 23:45 UTC
+  live inside archive gap starting 2024-08-10 08:45: 7 readings, about 88% coverage, 2.31 to 2.31 ft (highest at 2024-08-10 09:00)
+  live   : range 0.71 to 5.83 ft (highest at 2024-08-10 11:45 UTC); archive max 5.83 ft
+c053  2018_florence  02091000
+  archive: 2018-09-14 15:45 -> 2018-09-14 16:45 UTC (60 min)
+  archive: 2018-09-14 16:45 -> 2018-09-14 17:45 UTC (60 min)
+  archive: 2018-09-14 17:45 -> 2018-09-14 18:45 UTC (60 min)
+  archive: 2018-09-14 18:45 -> 2018-09-14 19:45 UTC (60 min)
+  archive: 2018-09-14 19:45 -> 2018-09-14 21:45 UTC (120 min)
+  archive: 2018-09-14 21:45 -> 2018-09-14 23:45 UTC (120 min)
+  archive: 2018-09-14 23:45 -> 2018-09-15 01:45 UTC (120 min)
+  archive: 2018-09-20 23:45 -> 2018-09-21 01:00 UTC (75 min)
+  archive: 2018-09-21 01:00 -> 2018-09-21 03:00 UTC (120 min)
+  archive: 2018-09-21 03:00 -> 2018-09-21 05:00 UTC (120 min)
+  archive: 2018-09-21 05:00 -> 2018-09-21 07:00 UTC (120 min)
+  archive: 2018-09-21 07:00 -> 2018-09-21 09:00 UTC (120 min)
+  archive: 2018-09-21 09:00 -> 2018-09-21 11:00 UTC (120 min)
+  archive: 2018-09-21 11:00 -> 2018-09-21 13:00 UTC (120 min)
+  archive: 2018-09-24 17:45 -> 2018-09-24 19:00 UTC (75 min)
+  archive: 2018-09-24 19:00 -> 2018-09-24 21:00 UTC (120 min)
+  archive: 2018-09-24 21:00 -> 2018-09-24 23:00 UTC (120 min)
+  archive: 2018-09-24 23:00 -> 2018-09-25 01:00 UTC (120 min)
+  archive: 2018-09-25 01:00 -> 2018-09-25 03:00 UTC (120 min)
+  archive: 2018-09-25 03:00 -> 2018-09-25 05:00 UTC (120 min)
+  archive: 2018-09-25 05:00 -> 2018-09-25 07:00 UTC (120 min)
+  archive: 2018-09-25 07:00 -> 2018-09-25 09:00 UTC (120 min)
+  archive: 2018-09-25 09:00 -> 2018-09-25 11:00 UTC (120 min)
+  archive: 2018-09-25 11:00 -> 2018-09-25 13:00 UTC (120 min)
+  archive: 2018-09-25 13:00 -> 2018-09-25 14:00 UTC (60 min)
+  archive: first reading 2018-09-06 00:00, last reading 2018-10-01 00:00 UTC
+  live   : 2018-09-14 15:45 -> 2018-09-15 02:00 UTC (615 min)
+  live   : 2018-09-20 23:45 -> 2018-09-21 00:45 UTC (60 min)
+  live   : 2018-09-21 00:45 -> 2018-09-21 13:15 UTC (750 min)
+  live   : 2018-09-24 17:45 -> 2018-09-25 14:00 UTC (1215 min)
+  live   : first reading 2018-09-06 00:00, last reading 2018-09-30 23:45 UTC
+  live inside archive gap starting 2018-09-14 15:45: 0 readings, 0% coverage
+  live inside archive gap starting 2018-09-14 16:45: 0 readings, 0% coverage
+  live inside archive gap starting 2018-09-14 17:45: 0 readings, 0% coverage
+  live inside archive gap starting 2018-09-14 18:45: 0 readings, 0% coverage
+  live inside archive gap starting 2018-09-14 19:45: 0 readings, 0% coverage
+  live inside archive gap starting 2018-09-14 21:45: 0 readings, 0% coverage
+  live inside archive gap starting 2018-09-14 23:45: 0 readings, 0% coverage
+  live inside archive gap starting 2018-09-20 23:45: 1 readings, about 20% coverage, 8.00 to 8.00 ft (highest at 2018-09-21 00:45)
+  live inside archive gap starting 2018-09-21 01:00: 0 readings, 0% coverage
+  live inside archive gap starting 2018-09-21 03:00: 0 readings, 0% coverage
+  live inside archive gap starting 2018-09-21 05:00: 0 readings, 0% coverage
+  live inside archive gap starting 2018-09-21 07:00: 0 readings, 0% coverage
+  live inside archive gap starting 2018-09-21 09:00: 0 readings, 0% coverage
+  live inside archive gap starting 2018-09-21 11:00: 0 readings, 0% coverage
+  live inside archive gap starting 2018-09-24 17:45: 0 readings, 0% coverage
+  live inside archive gap starting 2018-09-24 19:00: 0 readings, 0% coverage
+  live inside archive gap starting 2018-09-24 21:00: 0 readings, 0% coverage
+  live inside archive gap starting 2018-09-24 23:00: 0 readings, 0% coverage
+  live inside archive gap starting 2018-09-25 01:00: 0 readings, 0% coverage
+  live inside archive gap starting 2018-09-25 03:00: 0 readings, 0% coverage
+  live inside archive gap starting 2018-09-25 05:00: 0 readings, 0% coverage
+  live inside archive gap starting 2018-09-25 07:00: 0 readings, 0% coverage
+  live inside archive gap starting 2018-09-25 09:00: 0 readings, 0% coverage
+  live inside archive gap starting 2018-09-25 11:00: 0 readings, 0% coverage
+  live inside archive gap starting 2018-09-25 13:00: 0 readings, 0% coverage
+  live   : range 2.40 to 14.52 ft (highest at 2018-09-15 08:30 UTC); archive max 14.52 ft
+  LONE reading 2018-09-14 16:45 (8.48 ft): whole break 09-14 15:45 -> 09-14 17:45 (120 min); live inside: 0 readings
+  LONE reading 2018-09-14 17:45 (8.93 ft): whole break 09-14 16:45 -> 09-14 18:45 (120 min); live inside: 0 readings
+  LONE reading 2018-09-14 18:45 (9.37 ft): whole break 09-14 17:45 -> 09-14 19:45 (120 min); live inside: 0 readings
+  LONE reading 2018-09-14 19:45 (9.83 ft): whole break 09-14 18:45 -> 09-14 21:45 (180 min); live inside: 0 readings
+  LONE reading 2018-09-14 21:45 (10.74 ft): whole break 09-14 19:45 -> 09-14 23:45 (240 min); live inside: 0 readings
+  LONE reading 2018-09-14 23:45 (11.49 ft): whole break 09-14 21:45 -> 09-15 01:45 (240 min); live inside: 0 readings
+  LONE reading 2018-09-21 01:00 (8.30 ft): whole break 09-20 23:45 -> 09-21 03:00 (195 min); live inside: 1 readings, about 8% coverage, 8.00 to 8.00 ft
+  LONE reading 2018-09-21 03:00 (8.03 ft): whole break 09-21 01:00 -> 09-21 05:00 (240 min); live inside: 0 readings
+  LONE reading 2018-09-21 05:00 (7.71 ft): whole break 09-21 03:00 -> 09-21 07:00 (240 min); live inside: 0 readings
+  LONE reading 2018-09-21 07:00 (7.27 ft): whole break 09-21 05:00 -> 09-21 09:00 (240 min); live inside: 0 readings
+  LONE reading 2018-09-21 09:00 (6.73 ft): whole break 09-21 07:00 -> 09-21 11:00 (240 min); live inside: 0 readings
+  LONE reading 2018-09-21 11:00 (6.24 ft): whole break 09-21 09:00 -> 09-21 13:00 (240 min); live inside: 0 readings
+  LONE reading 2018-09-24 19:00 (4.15 ft): whole break 09-24 17:45 -> 09-24 21:00 (195 min); live inside: 0 readings
+  LONE reading 2018-09-24 21:00 (4.14 ft): whole break 09-24 19:00 -> 09-24 23:00 (240 min); live inside: 0 readings
+  LONE reading 2018-09-24 23:00 (4.13 ft): whole break 09-24 21:00 -> 09-25 01:00 (240 min); live inside: 0 readings
+  LONE reading 2018-09-25 01:00 (4.12 ft): whole break 09-24 23:00 -> 09-25 03:00 (240 min); live inside: 0 readings
+  LONE reading 2018-09-25 03:00 (4.11 ft): whole break 09-25 01:00 -> 09-25 05:00 (240 min); live inside: 0 readings
+  LONE reading 2018-09-25 05:00 (4.11 ft): whole break 09-25 03:00 -> 09-25 07:00 (240 min); live inside: 0 readings
+  LONE reading 2018-09-25 07:00 (4.10 ft): whole break 09-25 05:00 -> 09-25 09:00 (240 min); live inside: 0 readings
+  LONE reading 2018-09-25 09:00 (4.10 ft): whole break 09-25 07:00 -> 09-25 11:00 (240 min); live inside: 0 readings
+  LONE reading 2018-09-25 11:00 (4.09 ft): whole break 09-25 09:00 -> 09-25 13:00 (240 min); live inside: 0 readings
+  LONE reading 2018-09-25 13:00 (4.08 ft): whole break 09-25 11:00 -> 09-25 14:00 (180 min); live inside: 0 readings
+c054  2021_ida  02317755
+  archive: 2021-08-28 19:15 -> 2021-08-28 20:15 UTC (60 min)
+  archive: first reading 2021-08-26 00:00, last reading 2021-09-05 00:00 UTC
+  live   : 2021-08-27 01:30 -> 2021-08-27 02:45 UTC (75 min)
+  live   : first reading 2021-08-26 00:00, last reading 2021-09-04 23:45 UTC
+  live inside archive gap starting 2021-08-28 19:15: 3 readings, about 75% coverage, 120.04 to 120.11 ft (highest at 2021-08-28 20:00)
+  live   : range 119.19 to 122.39 ft (highest at 2021-09-04 23:30 UTC); archive max 12.10 ft
+  off chart: 956 reading(s) above the chart, first 121.15 ft at 2021-08-26 00:00 UTC
+c055  2018_florence  02091500
+  archive: 2018-09-15 07:00 -> 2018-09-15 22:45 UTC (945 min)
+  archive: 2018-09-16 12:30 -> 2018-09-16 14:30 UTC (120 min)
+  archive: 2018-09-22 17:00 -> 2018-09-22 21:15 UTC (255 min)
+  archive: 2018-09-24 06:45 -> 2018-09-24 19:15 UTC (750 min)
+  archive: first reading 2018-09-06 00:00, last reading 2018-10-01 00:00 UTC
+  live   : 2018-09-20 16:00 -> 2018-09-20 17:15 UTC (75 min)
+  live   : 2018-09-22 17:00 -> 2018-09-22 21:15 UTC (255 min)
+  live   : first reading 2018-09-06 00:00, last reading 2018-09-30 23:45 UTC
+  live inside archive gap starting 2018-09-15 07:00: 97 readings, about 154% coverage, 3.53 to 19.21 ft (highest at 2018-09-15 21:30)
+  live inside archive gap starting 2018-09-16 12:30: 15 readings, about 188% coverage, 17.02 to 19.74 ft (highest at 2018-09-16 13:30)
+  live inside archive gap starting 2018-09-22 17:00: 0 readings, 0% coverage
+  live inside archive gap starting 2018-09-24 06:45: 52 readings, about 104% coverage, 5.63 to 14.90 ft (highest at 2018-09-24 06:46)
+  live   : range 3.53 to 23.48 ft (highest at 2018-09-24 19:15 UTC); archive max 18.98 ft
+  off chart: 58 reading(s) above the chart, first 23.48 ft at 2018-09-24 19:15 UTC
+c056  2021_ida  05536340
+  archive: 2021-08-26 03:30 -> 2021-08-26 04:45 UTC (75 min)
+  archive: 2021-09-02 05:15 -> 2021-09-02 07:00 UTC (105 min)
+  archive: first reading 2021-08-26 00:00, last reading 2021-09-05 00:00 UTC
+  live   : 2021-08-26 03:30 -> 2021-08-26 04:45 UTC (75 min)
+  live   : 2021-09-01 10:30 -> 2021-09-01 11:45 UTC (75 min)
+  live   : first reading 2021-08-26 00:00, last reading 2021-09-04 23:45 UTC
+  live inside archive gap starting 2021-08-26 03:30: 0 readings, 0% coverage
+  live inside archive gap starting 2021-09-02 05:15: 6 readings, about 86% coverage, 1.50 to 1.57 ft (highest at 2021-09-02 06:00)
+  live   : range 1.46 to 2.73 ft (highest at 2021-08-26 05:45 UTC); archive max 2.66 ft
+c057  2018_florence  02109500
+  archive: 2018-09-15 15:30 -> 2018-09-15 16:45 UTC (75 min)
+  archive: first reading 2018-09-06 00:00, last reading 2018-10-01 00:00 UTC
+  live   : NO LIVE VALUES (no NWS ID)
+c058  2018_florence  02092500
+  archive: 2018-09-15 16:15 -> 2018-09-16 11:00 UTC (1125 min)
+  archive: 2018-09-16 11:00 -> 2018-09-20 16:45 UTC (6105 min)
+  archive: first reading 2018-09-06 00:00, last reading 2018-10-01 00:00 UTC
+  live   : 2018-09-15 23:45 -> 2018-09-20 16:45 UTC (6780 min)
+  live   : first reading 2018-09-06 00:00, last reading 2018-09-30 23:45 UTC
+  live inside archive gap starting 2018-09-15 16:15: 30 readings, about 40% coverage, 6.29 to 10000.00 ft (highest at 2018-09-15 16:30)
+  live inside archive gap starting 2018-09-16 11:00: 0 readings, 0% coverage
+  live   : range 3.40 to 10000.00 ft (highest at 2018-09-15 16:30 UTC); archive max 24.23 ft
+  LONE reading 2018-09-16 11:00 (24.23 ft): whole break 09-15 16:15 -> 09-20 16:45 (7230 min); live inside: 30 readings, about 6% coverage, 6.29 to 10000.00 ft
+  off chart: 28 reading(s) above the chart, first 10000.00 ft at 2018-09-15 16:30 UTC
+c059  2024_june_ia_flood  06482020
+  archive: 2024-06-23 01:00 -> 2024-06-23 17:30 UTC (990 min)
+  archive: 2024-06-23 17:30 -> 2024-06-24 17:15 UTC (1425 min)
+  archive: 2024-06-24 19:00 -> 2024-06-24 20:00 UTC (60 min)
+  archive: 2024-06-26 02:00 -> 2024-06-26 16:30 UTC (870 min)
+  archive: 2024-06-27 00:30 -> 2024-06-27 14:30 UTC (840 min)
+  archive: first reading 2024-06-17 00:00, last reading 2024-07-04 00:00 UTC
+  live   : 2024-06-20 06:30 -> 2024-06-20 07:45 UTC (75 min)
+  live   : first reading 2024-06-17 00:00, last reading 2024-07-03 23:45 UTC
+  live inside archive gap starting 2024-06-23 01:00: 65 readings, about 98% coverage, 13.16 to 20.13 ft (highest at 2024-06-23 17:15)
+  live inside archive gap starting 2024-06-23 17:30: 95 readings, about 100% coverage, 13.63 to 20.17 ft (highest at 2024-06-23 17:45)
+  live inside archive gap starting 2024-06-24 19:00: 3 readings, about 75% coverage, 5.02 to 18.04 ft (highest at 2024-06-24 19:45)
+  live inside archive gap starting 2024-06-26 02:00: 57 readings, about 98% coverage, 5.67 to 17.19 ft (highest at 2024-06-26 02:15)
+  live inside archive gap starting 2024-06-27 00:30: 55 readings, about 98% coverage, 5.36 to 16.53 ft (highest at 2024-06-27 00:45)
+  live   : range 5.02 to 20.19 ft (highest at 2024-06-23 17:30 UTC); archive max 22.62 ft
+  LONE reading 2024-06-23 17:30 (22.62 ft): whole break 06-23 01:00 -> 06-24 17:15 (2415 min); live inside: 161 readings, about 100% coverage, 13.16 to 20.19 ft
+c060  2022_ian  02266206
+  archive: 2022-09-29 11:30 -> 2022-10-03 18:15 UTC (6165 min)
+  archive: first reading 2022-09-23 00:00, last reading 2022-10-10 00:00 UTC
+  LONE reading 2022-09-23 14:00 (90.51 ft): whole break 09-23 13:30 -> 09-23 14:30 (60 min)
+  LONE reading 2022-09-23 20:15 (90.53 ft): whole break 09-23 19:45 -> 09-23 20:45 (60 min)
+  live   : NO LIVE VALUES (no NWS ID)
+c061  2022_ian  022907085
+  archive: 2022-09-26 16:00 -> 2022-09-26 17:00 UTC (60 min)
+  archive: 2022-10-04 21:00 -> 2022-10-04 22:00 UTC (60 min)
+  archive: 2022-10-09 20:30 -> 2022-10-09 21:30 UTC (60 min)
+  archive: first reading 2022-09-23 00:00, last reading 2022-10-10 00:00 UTC
+  LONE reading 2022-09-26 13:00 (0.84 ft): whole break 09-26 12:30 -> 09-26 13:30 (60 min)
+  LONE reading 2022-09-26 19:15 (0.96 ft): whole break 09-26 18:45 -> 09-26 19:45 (60 min)
+  live   : NO LIVE VALUES (no NWS ID)
+c062  2021_ida  03148000
+  archive: 2021-09-01 13:00 -> 2021-09-01 14:00 UTC (60 min)
+  archive: first reading 2021-08-26 00:00, last reading 2021-09-05 00:00 UTC
+  live   : 2021-09-01 10:30 -> 2021-09-01 11:45 UTC (75 min)
+  live   : first reading 2021-08-26 00:00, last reading 2021-09-04 23:45 UTC
+  live inside archive gap starting 2021-09-01 13:00: 3 readings, about 75% coverage, 11.49 to 11.64 ft (highest at 2021-09-01 13:30)
+  live   : range 9.49 to 11.91 ft (highest at 2021-09-02 13:45 UTC); archive max 11.65 ft
+  LONE reading 2021-09-02 08:45 (11.60 ft): whole break 09-02 08:15 -> 09-02 09:15 (60 min); live inside: 3 readings, about 75% coverage, 11.60 to 11.80 ft
+  LONE reading 2021-09-02 09:15 (11.60 ft): whole break 09-02 08:45 -> 09-02 10:00 (75 min); live inside: 4 readings, about 80% coverage, 11.60 to 11.80 ft
+  LONE reading 2021-09-02 17:30 (11.63 ft): whole break 09-02 16:45 -> 09-02 18:00 (75 min); live inside: 4 readings, about 80% coverage, 11.63 to 11.87 ft
+c063  2018_florence  02103000
+  archive: 2018-09-17 22:00 -> 2018-09-18 07:00 UTC (540 min)
+  archive: 2018-09-18 07:00 -> 2018-09-18 18:45 UTC (705 min)
+  archive: 2018-09-23 20:30 -> 2018-09-23 21:30 UTC (60 min)
+  archive: first reading 2018-09-06 00:00, last reading 2018-10-01 00:00 UTC
+  archive: 196 values are marked ESTIMATED; the plot draws them like measured values
+  live   : 2018-09-17 22:30 -> 2018-09-18 16:45 UTC (1095 min)
+  live   : 2018-09-19 02:30 -> 2018-09-19 18:45 UTC (975 min)
+  live   : 2018-09-24 11:30 -> 2018-09-24 13:45 UTC (135 min)
+  live   : first reading 2018-09-06 00:00, last reading 2018-09-30 23:45 UTC
+  live inside archive gap starting 2018-09-17 22:00: 2 readings, about 6% coverage, 0.00 to 0.00 ft (highest at 2018-09-17 22:15)
+  live inside archive gap starting 2018-09-18 07:00: 8 readings, about 17% coverage, 0.00 to 0.00 ft (highest at 2018-09-18 16:45)
+  live inside archive gap starting 2018-09-23 20:30: 3 readings, about 75% coverage, 13.61 to 13.65 ft (highest at 2018-09-23 21:00)
+  live   : range 0.00 to 35.95 ft (highest at 2018-09-17 22:00 UTC); archive max 38.30 ft
+  LONE reading 2018-09-18 07:00 (38.30 ft): whole break 09-17 22:00 -> 09-18 18:45 (1245 min); live inside: 10 readings, about 12% coverage, 0.00 to 0.00 ft
+  off chart: 42 reading(s) below the chart, first 0.00 ft at 2018-09-17 22:15 UTC
+c064  2017_irma  02246000
+  archive: 2017-09-11 16:00 -> 2017-09-11 22:00 UTC (360 min)
+  archive: 2017-09-11 22:00 -> 2017-09-17 15:45 UTC (8265 min)
+  archive: first reading 2017-09-07 00:00, last reading 2017-10-02 00:00 UTC
+  live   : 2017-09-08 07:15 -> 2017-09-08 08:30 UTC (75 min)
+  live   : 2017-09-11 16:15 -> 2017-09-17 16:00 UTC (8625 min)
+  live   : first reading 2017-09-07 00:00, last reading 2017-10-01 23:45 UTC
+  live inside archive gap starting 2017-09-11 16:00: 1 readings, about 4% coverage, 26.92 to 26.92 ft (highest at 2017-09-11 16:15)
+  live inside archive gap starting 2017-09-11 22:00: 0 readings, 0% coverage
+  live   : range 1.59 to 76.60 ft (highest at 2017-09-17 16:00 UTC); archive max 27.79 ft
+  LONE reading 2017-09-11 22:00 (27.79 ft): whole break 09-11 16:00 -> 09-17 15:45 (8625 min); live inside: 1 readings, about 0% coverage, 26.92 to 26.92 ft
+  off chart: 1 reading(s) above the chart, first 76.60 ft at 2017-09-17 16:00 UTC
+c065  2022_december_2023_january_ca_flood  11150500
+  archive: 2023-01-10 12:45 -> 2023-01-10 20:15 UTC (450 min)
+  archive: first reading 2022-12-26 00:00, last reading 2023-01-19 00:00 UTC
+  live   : 2023-01-17 10:30 -> 2023-01-17 11:45 UTC (75 min)
+  live   : first reading 2022-12-26 00:00, last reading 2023-01-18 23:45 UTC
+  live inside archive gap starting 2023-01-10 12:45: 29 readings, about 97% coverage, 10.73 to 15.15 ft (highest at 2023-01-10 13:45)
+  live   : range 0.00 to 19.88 ft (highest at 2023-01-10 11:30 UTC); archive max 19.64 ft
+c066  2018_florence  02072500
+  archive: 2018-09-17 07:15 -> 2018-09-17 13:15 UTC (360 min)
+  archive: first reading 2018-09-06 00:00, last reading 2018-10-01 00:00 UTC
+  live   : 2018-09-24 12:15 -> 2018-09-24 13:30 UTC (75 min)
+  live   : first reading 2018-09-06 00:00, last reading 2018-09-30 23:45 UTC
+  live inside archive gap starting 2018-09-17 07:15: 23 readings, about 96% coverage, 4.08 to 4.08 ft (highest at 2018-09-17 07:30)
+  live   : range 1.46 to 5.58 ft (highest at 2018-09-23 10:00 UTC); archive max 5.58 ft
+c067  2024_debby  03010955
+  archive: 2024-08-01 03:00 -> 2024-08-02 12:00 UTC (1980 min)
+  archive: 2024-08-05 06:00 -> 2024-08-05 21:30 UTC (930 min)
+  archive: 2024-08-08 10:15 -> 2024-08-09 09:00 UTC (1365 min)
+  archive: 2024-08-13 10:15 -> 2024-08-18 00:00 UTC (6585 min)
+  archive: 2024-08-22 06:30 -> 2024-08-28 00:45 UTC (8295 min)
+  archive: first reading 2024-08-01 00:00, last reading 2024-08-28 16:00 UTC
+  archive: NO readings after 2024-08-28 16:00 until the window ends 2024-09-02 00:00 UTC
+  live   : first reading 2024-08-01 00:00, last reading 2024-09-01 23:45 UTC
+  live inside archive gap starting 2024-08-01 03:00: 132 readings, about 100% coverage, 0.29 to 0.32 ft (highest at 2024-08-01 03:15)
+  live inside archive gap starting 2024-08-05 06:00: 62 readings, about 100% coverage, 0.29 to 0.32 ft (highest at 2024-08-05 06:15)
+  live inside archive gap starting 2024-08-08 10:15: 91 readings, about 100% coverage, 0.31 to 0.32 ft (highest at 2024-08-08 10:30)
+  live inside archive gap starting 2024-08-13 10:15: 442 readings, about 101% coverage, 0.29 to 0.32 ft (highest at 2024-08-13 10:30)
+  live inside archive gap starting 2024-08-22 06:30: 558 readings, about 101% coverage, 0.29 to 0.32 ft (highest at 2024-08-22 06:45)
+  live inside archive gap starting 2024-08-28 16:00: 417 readings, about 100% coverage, 0.30 to 0.32 ft (highest at 2024-08-28 16:15)
+  live   : range 0.29 to 1.46 ft (highest at 2024-08-28 01:15 UTC); archive max 1.46 ft
+  LONE reading 2024-08-08 09:45 (0.33 ft): whole break 08-08 09:15 -> 08-08 10:15 (60 min); live inside: 3 readings, about 75% coverage, 0.32 to 0.33 ft
+  LONE reading 2024-08-08 10:15 (0.33 ft): whole break 08-08 09:45 -> 08-09 09:00 (1395 min); live inside: 93 readings, about 100% coverage, 0.31 to 0.33 ft
+c068  2021_ida  01407290
+  archive: 2021-08-26 13:20 -> 2021-08-26 14:30 UTC (70 min)
+  archive: 2021-08-28 13:20 -> 2021-08-28 14:20 UTC (60 min)
+  archive: 2021-08-28 14:20 -> 2021-08-28 15:20 UTC (60 min)
+  archive: 2021-08-28 16:20 -> 2021-08-28 17:20 UTC (60 min)
+  archive: 2021-08-28 17:20 -> 2021-08-28 18:20 UTC (60 min)
+  archive: 2021-08-28 19:20 -> 2021-08-28 20:20 UTC (60 min)
+  archive: first reading 2021-08-26 00:00, last reading 2021-09-05 00:00 UTC
+  live   : 2021-08-26 13:20 -> 2021-08-26 14:30 UTC (70 min)
+  live   : 2021-08-27 01:20 -> 2021-08-27 02:25 UTC (65 min)
+  live   : 2021-08-28 13:20 -> 2021-08-28 16:15 UTC (175 min)
+  live   : 2021-08-28 16:20 -> 2021-08-28 17:20 UTC (60 min)
+  live   : 2021-08-28 17:20 -> 2021-08-28 18:20 UTC (60 min)
+  live   : 2021-08-28 19:20 -> 2021-08-28 20:20 UTC (60 min)
+  live   : 2021-08-28 20:20 -> 2021-08-28 22:10 UTC (110 min)
+  live   : 2021-08-30 19:20 -> 2021-08-30 20:45 UTC (85 min)
+  live   : first reading 2021-08-26 00:00, last reading 2021-09-04 23:55 UTC
+  live inside archive gap starting 2021-08-26 13:20: 0 readings, 0% coverage
+  live inside archive gap starting 2021-08-28 13:20: 0 readings, 0% coverage
+  live inside archive gap starting 2021-08-28 14:20: 0 readings, 0% coverage
+  live inside archive gap starting 2021-08-28 16:20: 0 readings, 0% coverage
+  live inside archive gap starting 2021-08-28 17:20: 0 readings, 0% coverage
+  live inside archive gap starting 2021-08-28 19:20: 0 readings, 0% coverage
+  live   : range 9.77 to 18.91 ft (highest at 2021-09-02 02:55 UTC); archive max 18.91 ft
+  LONE reading 2021-08-28 14:20 (9.79 ft): whole break 08-28 13:20 -> 08-28 15:20 (120 min); live inside: 0 readings
+  LONE reading 2021-08-28 15:20 (9.80 ft): whole break 08-28 14:20 -> 08-28 16:15 (115 min); live inside: 0 readings
+  LONE reading 2021-08-28 17:20 (9.82 ft): whole break 08-28 16:20 -> 08-28 18:20 (120 min); live inside: 1 readings, about 4% coverage, 9.82 to 9.82 ft
+  LONE reading 2021-08-28 18:20 (9.94 ft): whole break 08-28 17:20 -> 08-28 19:15 (115 min); live inside: 1 readings, about 4% coverage, 9.94 to 9.94 ft
+  LONE reading 2021-08-28 20:20 (10.50 ft): whole break 08-28 19:20 -> 08-28 21:15 (115 min); live inside: 1 readings, about 4% coverage, 10.50 to 10.50 ft
+c069  2022_ian  02294161
+  archive: 2022-09-29 15:00 -> 2022-09-30 19:45 UTC (1725 min)
+  archive: first reading 2022-09-23 00:00, last reading 2022-10-02 20:30 UTC
+  archive: NO readings after 2022-10-02 20:30 until the window ends 2022-10-10 00:00 UTC
+  live   : first reading 2022-09-23 00:00, last reading 2022-10-09 23:45 UTC
+  live inside archive gap starting 2022-09-29 15:00: 114 readings, about 99% coverage, 101.13 to 101.91 ft (highest at 2022-09-30 18:45)
+  live inside archive gap starting 2022-10-02 20:30: 685 readings, about 100% coverage, 101.98 to 102.18 ft (highest at 2022-10-02 21:15)
+  live   : range 0.00 to 102.18 ft (highest at 2022-10-02 21:15 UTC); archive max 102.13 ft
+  off chart: 1 reading(s) below the chart, first 0.00 ft at 2022-09-30 22:00 UTC
+c070  2022_december_2023_january_ca_flood  11125605
+  archive: 2023-01-09 16:45 -> 2023-01-10 05:45 UTC (780 min)
+  archive: first reading 2022-12-26 00:00, last reading 2023-01-19 00:00 UTC
+  live   : 2023-01-14 04:45 -> 2023-01-14 06:00 UTC (75 min)
+  live   : 2023-01-17 11:00 -> 2023-01-17 12:45 UTC (105 min)
+  live   : first reading 2022-12-26 00:00, last reading 2023-01-18 23:45 UTC
+  live inside archive gap starting 2023-01-09 16:45: 51 readings, about 98% coverage, 6.34 to 8.59 ft (highest at 2023-01-09 20:15)
+  live   : range 2.05 to 8.59 ft (highest at 2023-01-09 20:15 UTC); archive max 8.47 ft
+c071  2018_florence  01626850
+  archive: 2018-09-17 17:00 -> 2018-09-18 13:10 UTC (1210 min)
+  archive: 2018-09-18 14:02 -> 2018-09-18 15:05 UTC (63 min)
+  archive: 2018-09-18 15:05 -> 2018-09-20 13:24 UTC (2779 min)
+  archive: 2018-09-20 13:24 -> 2018-09-20 18:25 UTC (301 min)
+  archive: first reading 2018-09-06 00:00, last reading 2018-09-20 18:26 UTC
+  archive: NO readings after 2018-09-20 18:26 until the window ends 2018-10-01 00:00 UTC
+  live   : first reading 2018-09-06 00:00, last reading 2018-09-17 18:45 UTC
+  live inside archive gap starting 2018-09-17 17:00: 7 readings, about 9% coverage, 12.99 to 13.54 ft (highest at 2018-09-17 18:30)
+  live inside archive gap starting 2018-09-18 14:02: 0 readings, 0% coverage
+  live inside archive gap starting 2018-09-18 15:05: 0 readings, 0% coverage
+  live inside archive gap starting 2018-09-20 13:24: 0 readings, 0% coverage
+  live inside archive gap starting 2018-09-20 18:26: 0 readings, 0% coverage
+  live   : range 2.48 to 13.54 ft (highest at 2018-09-17 18:30 UTC); archive max 12.97 ft
+  LONE reading 2018-09-17 17:00 (12.97 ft): whole break 09-17 16:15 -> 09-18 13:10 (1255 min); live inside: 10 readings, about 12% coverage, 12.82 to 13.54 ft
+  LONE reading 2018-09-18 13:10 (10.28 ft): whole break 09-17 17:00 -> 09-18 14:02 (1262 min); live inside: 7 readings, about 8% coverage, 12.99 to 13.54 ft
+  LONE reading 2018-09-18 14:02 (10.17 ft): whole break 09-18 13:10 -> 09-18 15:05 (115 min); live inside: 0 readings
+  LONE reading 2018-09-18 15:05 (10.01 ft): whole break 09-18 14:02 -> 09-20 13:24 (2842 min); live inside: 0 readings
+  LONE reading 2018-09-20 13:24 (6.07 ft): whole break 09-18 15:05 -> 09-20 18:25 (3080 min); live inside: 0 readings
+c072  2021_ida  02400500
+  archive: 2021-08-28 15:30 -> 2021-08-28 17:00 UTC (90 min)
+  archive: 2021-08-28 23:30 -> 2021-08-29 02:00 UTC (150 min)
+  archive: 2021-08-29 15:00 -> 2021-08-29 16:00 UTC (60 min)
+  archive: 2021-08-29 21:00 -> 2021-08-30 00:30 UTC (210 min)
+  archive: 2021-09-02 17:00 -> 2021-09-02 18:00 UTC (60 min)
+  archive: 2021-09-03 12:30 -> 2021-09-03 14:00 UTC (90 min)
+  archive: first reading 2021-08-26 00:00, last reading 2021-09-05 00:00 UTC
+  live   : first reading 2021-08-26 00:00, last reading 2021-09-04 23:30 UTC
+  live inside archive gap starting 2021-08-28 15:30: 2 readings, about 67% coverage, -144.38 to 547.81 ft (highest at 2021-08-28 16:30)
+  live inside archive gap starting 2021-08-28 23:30: 4 readings, about 80% coverage, -83.05 to -80.32 ft (highest at 2021-08-29 00:30)
+  live inside archive gap starting 2021-08-29 15:00: 1 readings, about 50% coverage, -83.00 to -83.00 ft (highest at 2021-08-29 15:30)
+  live inside archive gap starting 2021-08-29 21:00: 6 readings, about 86% coverage, 20.79 to 21.21 ft (highest at 2021-08-30 00:00)
+  live inside archive gap starting 2021-09-02 17:00: 1 readings, about 50% coverage, -167.04 to -167.04 ft (highest at 2021-09-02 17:30)
+  live inside archive gap starting 2021-09-03 12:30: 2 readings, about 67% coverage, 21.41 to 21.41 ft (highest at 2021-09-03 13:00)
+  live   : range -167.04 to 547.81 ft (highest at 2021-08-28 16:30 UTC); archive max 22.06 ft
+  LONE reading 2021-08-26 00:30 (21.89 ft): whole break 08-26 00:00 -> 08-26 01:00 (60 min); live inside: 1 readings, about 50% coverage, 21.31 to 21.31 ft
+  LONE reading 2021-08-26 01:00 (21.89 ft): whole break 08-26 00:30 -> 08-26 01:30 (60 min); live inside: 1 readings, about 50% coverage, 21.31 to 21.31 ft
+  LONE reading 2021-08-26 01:30 (21.77 ft): whole break 08-26 01:00 -> 08-26 02:00 (60 min); live inside: 1 readings, about 50% coverage, 21.19 to 21.19 ft
+  LONE reading 2021-08-26 02:00 (21.78 ft): whole break 08-26 01:30 -> 08-26 02:30 (60 min); live inside: 1 readings, about 50% coverage, 21.20 to 21.20 ft
+  LONE reading 2021-08-26 02:30 (21.83 ft): whole break 08-26 02:00 -> 08-26 03:00 (60 min); live inside: 1 readings, about 50% coverage, 21.25 to 21.25 ft
+  LONE reading 2021-08-26 03:00 (21.89 ft): whole break 08-26 02:30 -> 08-26 03:30 (60 min); live inside: 1 readings, about 50% coverage, 21.31 to 21.31 ft
+  LONE reading 2021-08-26 03:30 (21.91 ft): whole break 08-26 03:00 -> 08-26 04:00 (60 min); live inside: 1 readings, about 50% coverage, 21.33 to 21.33 ft
+  LONE reading 2021-08-26 04:00 (21.94 ft): whole break 08-26 03:30 -> 08-26 04:30 (60 min); live inside: 1 readings, about 50% coverage, 21.36 to 21.36 ft
+  LONE reading 2021-08-26 04:30 (21.94 ft): whole break 08-26 04:00 -> 08-26 05:00 (60 min); live inside: 1 readings, about 50% coverage, 21.36 to 21.36 ft
+  LONE reading 2021-08-26 05:00 (21.94 ft): whole break 08-26 04:30 -> 08-26 05:30 (60 min); live inside: 1 readings, about 50% coverage, 21.36 to 21.36 ft
+  LONE reading 2021-08-26 05:30 (21.97 ft): whole break 08-26 05:00 -> 08-26 06:00 (60 min); live inside: 1 readings, about 50% coverage, 21.39 to 21.39 ft
+  LONE reading 2021-08-26 06:00 (21.96 ft): whole break 08-26 05:30 -> 08-26 06:30 (60 min); live inside: 1 readings, about 50% coverage, 21.38 to 21.38 ft
+  LONE reading 2021-08-26 06:30 (21.96 ft): whole break 08-26 06:00 -> 08-26 07:00 (60 min); live inside: 1 readings, about 50% coverage, 21.38 to 21.38 ft
+  LONE reading 2021-08-26 07:00 (21.97 ft): whole break 08-26 06:30 -> 08-26 07:30 (60 min); live inside: 1 readings, about 50% coverage, 21.39 to 21.39 ft
+  LONE reading 2021-08-26 07:30 (21.97 ft): whole break 08-26 07:00 -> 08-26 08:00 (60 min); live inside: 1 readings, about 50% coverage, 21.39 to 21.39 ft
+  LONE reading 2021-08-26 08:00 (21.97 ft): whole break 08-26 07:30 -> 08-26 08:30 (60 min); live inside: 1 readings, about 50% coverage, 21.39 to 21.39 ft
+  LONE reading 2021-08-26 08:30 (21.97 ft): whole break 08-26 08:00 -> 08-26 09:00 (60 min); live inside: 1 readings, about 50% coverage, 21.39 to 21.39 ft
+  LONE reading 2021-08-26 09:00 (21.97 ft): whole break 08-26 08:30 -> 08-26 09:30 (60 min); live inside: 1 readings, about 50% coverage, 21.39 to 21.39 ft
+  LONE reading 2021-08-26 09:30 (21.98 ft): whole break 08-26 09:00 -> 08-26 10:00 (60 min); live inside: 1 readings, about 50% coverage, 21.40 to 21.40 ft
+  LONE reading 2021-08-26 10:00 (21.98 ft): whole break 08-26 09:30 -> 08-26 10:30 (60 min); live inside: 1 readings, about 50% coverage, 21.40 to 21.40 ft
+  LONE reading 2021-08-26 10:30 (21.98 ft): whole break 08-26 10:00 -> 08-26 11:00 (60 min); live inside: 1 readings, about 50% coverage, 21.40 to 21.40 ft
+  LONE reading 2021-08-26 11:00 (21.99 ft): whole break 08-26 10:30 -> 08-26 11:30 (60 min); live inside: 1 readings, about 50% coverage, 21.41 to 21.41 ft
+  LONE reading 2021-08-26 11:30 (21.99 ft): whole break 08-26 11:00 -> 08-26 12:00 (60 min); live inside: 1 readings, about 50% coverage, 21.41 to 21.41 ft
+  LONE reading 2021-08-26 12:00 (21.98 ft): whole break 08-26 11:30 -> 08-26 12:30 (60 min); live inside: 1 readings, about 50% coverage, 21.40 to 21.40 ft
+  LONE reading 2021-08-26 12:30 (21.99 ft): whole break 08-26 12:00 -> 08-26 13:00 (60 min); live inside: 1 readings, about 50% coverage, 21.41 to 21.41 ft
+  LONE reading 2021-08-26 13:00 (21.99 ft): whole break 08-26 12:30 -> 08-26 13:30 (60 min); live inside: 1 readings, about 50% coverage, 21.41 to 21.41 ft
+  LONE reading 2021-08-26 13:30 (22.00 ft): whole break 08-26 13:00 -> 08-26 14:00 (60 min); live inside: 1 readings, about 50% coverage, 21.42 to 21.42 ft
+  LONE reading 2021-08-26 14:00 (21.99 ft): whole break 08-26 13:30 -> 08-26 14:30 (60 min); live inside: 1 readings, about 50% coverage, 21.41 to 21.41 ft
+  LONE reading 2021-08-26 14:30 (21.98 ft): whole break 08-26 14:00 -> 08-26 15:00 (60 min); live inside: 1 readings, about 50% coverage, 21.40 to 21.40 ft
+  LONE reading 2021-08-26 15:00 (21.95 ft): whole break 08-26 14:30 -> 08-26 15:30 (60 min); live inside: 1 readings, about 50% coverage, 21.37 to 21.37 ft
+  LONE reading 2021-08-26 15:30 (21.93 ft): whole break 08-26 15:00 -> 08-26 16:00 (60 min); live inside: 1 readings, about 50% coverage, 21.35 to 21.35 ft
+  LONE reading 2021-08-26 16:00 (21.90 ft): whole break 08-26 15:30 -> 08-26 16:30 (60 min); live inside: 1 readings, about 50% coverage, 21.32 to 21.32 ft
+  LONE reading 2021-08-26 16:30 (21.87 ft): whole break 08-26 16:00 -> 08-26 17:00 (60 min); live inside: 1 readings, about 50% coverage, 21.29 to 21.29 ft
+  LONE reading 2021-08-26 17:00 (21.81 ft): whole break 08-26 16:30 -> 08-26 17:30 (60 min); live inside: 1 readings, about 50% coverage, 21.23 to 21.23 ft
+  LONE reading 2021-08-26 17:30 (21.82 ft): whole break 08-26 17:00 -> 08-26 18:00 (60 min); live inside: 1 readings, about 50% coverage, 21.24 to 21.24 ft
+  LONE reading 2021-08-26 18:00 (21.80 ft): whole break 08-26 17:30 -> 08-26 18:30 (60 min); live inside: 1 readings, about 50% coverage, 21.22 to 21.22 ft
+  LONE reading 2021-08-26 18:30 (21.78 ft): whole break 08-26 18:00 -> 08-26 19:00 (60 min); live inside: 1 readings, about 50% coverage, 21.20 to 21.20 ft
+  LONE reading 2021-08-26 19:00 (21.76 ft): whole break 08-26 18:30 -> 08-26 19:30 (60 min); live inside: 1 readings, about 50% coverage, 21.18 to 21.18 ft
+  LONE reading 2021-08-26 19:30 (21.75 ft): whole break 08-26 19:00 -> 08-26 20:00 (60 min); live inside: 1 readings, about 50% coverage, 21.17 to 21.17 ft
+  LONE reading 2021-08-26 20:00 (21.72 ft): whole break 08-26 19:30 -> 08-26 20:30 (60 min); live inside: 1 readings, about 50% coverage, 21.14 to 21.14 ft
+  LONE reading 2021-08-26 20:30 (21.70 ft): whole break 08-26 20:00 -> 08-26 21:00 (60 min); live inside: 1 readings, about 50% coverage, 21.12 to 21.12 ft
+  LONE reading 2021-08-26 21:00 (21.68 ft): whole break 08-26 20:30 -> 08-26 21:30 (60 min); live inside: 1 readings, about 50% coverage, 21.10 to 21.10 ft
+  LONE reading 2021-08-26 21:30 (21.66 ft): whole break 08-26 21:00 -> 08-26 22:00 (60 min); live inside: 1 readings, about 50% coverage, 21.08 to 21.08 ft
+  LONE reading 2021-08-26 22:00 (21.66 ft): whole break 08-26 21:30 -> 08-26 22:30 (60 min); live inside: 1 readings, about 50% coverage, 21.08 to 21.08 ft
+  LONE reading 2021-08-26 22:30 (21.70 ft): whole break 08-26 22:00 -> 08-26 23:00 (60 min); live inside: 1 readings, about 50% coverage, 21.12 to 21.12 ft
+  LONE reading 2021-08-26 23:00 (21.66 ft): whole break 08-26 22:30 -> 08-26 23:30 (60 min); live inside: 1 readings, about 50% coverage, 21.08 to 21.08 ft
+  LONE reading 2021-08-26 23:30 (21.64 ft): whole break 08-26 23:00 -> 08-27 00:00 (60 min); live inside: 1 readings, about 50% coverage, 21.06 to 21.06 ft
+  LONE reading 2021-08-27 00:00 (21.63 ft): whole break 08-26 23:30 -> 08-27 00:30 (60 min); live inside: 1 readings, about 50% coverage, 21.05 to 21.05 ft
+  LONE reading 2021-08-27 00:30 (21.60 ft): whole break 08-27 00:00 -> 08-27 01:00 (60 min); live inside: 1 readings, about 50% coverage, 21.02 to 21.02 ft
+  LONE reading 2021-08-27 01:00 (21.58 ft): whole break 08-27 00:30 -> 08-27 01:30 (60 min); live inside: 1 readings, about 50% coverage, 21.00 to 21.00 ft
+  LONE reading 2021-08-27 01:30 (21.58 ft): whole break 08-27 01:00 -> 08-27 02:00 (60 min); live inside: 1 readings, about 50% coverage, 21.00 to 21.00 ft
+  LONE reading 2021-08-27 02:00 (21.60 ft): whole break 08-27 01:30 -> 08-27 02:30 (60 min); live inside: 1 readings, about 50% coverage, 21.02 to 21.02 ft
+  LONE reading 2021-08-27 02:30 (21.61 ft): whole break 08-27 02:00 -> 08-27 03:00 (60 min); live inside: 1 readings, about 50% coverage, 21.03 to 21.03 ft
+  LONE reading 2021-08-27 03:00 (21.64 ft): whole break 08-27 02:30 -> 08-27 03:30 (60 min); live inside: 1 readings, about 50% coverage, 21.06 to 21.06 ft
+  LONE reading 2021-08-27 03:30 (21.67 ft): whole break 08-27 03:00 -> 08-27 04:00 (60 min); live inside: 1 readings, about 50% coverage, 21.09 to 21.09 ft
+  LONE reading 2021-08-27 04:00 (21.73 ft): whole break 08-27 03:30 -> 08-27 04:30 (60 min); live inside: 1 readings, about 50% coverage, 21.15 to 21.15 ft
+  LONE reading 2021-08-27 04:30 (21.76 ft): whole break 08-27 04:00 -> 08-27 05:00 (60 min); live inside: 1 readings, about 50% coverage, 21.18 to 21.18 ft
+  LONE reading 2021-08-27 05:00 (21.79 ft): whole break 08-27 04:30 -> 08-27 05:30 (60 min); live inside: 1 readings, about 50% coverage, 21.21 to 21.21 ft
+  LONE reading 2021-08-27 05:30 (21.81 ft): whole break 08-27 05:00 -> 08-27 06:00 (60 min); live inside: 1 readings, about 50% coverage, 21.23 to 21.23 ft
+  LONE reading 2021-08-27 06:00 (21.83 ft): whole break 08-27 05:30 -> 08-27 06:30 (60 min); live inside: 1 readings, about 50% coverage, 21.25 to 21.25 ft
+  LONE reading 2021-08-27 06:30 (21.84 ft): whole break 08-27 06:00 -> 08-27 07:00 (60 min); live inside: 1 readings, about 50% coverage, 21.26 to 21.26 ft
+  LONE reading 2021-08-27 07:00 (21.85 ft): whole break 08-27 06:30 -> 08-27 07:30 (60 min); live inside: 1 readings, about 50% coverage, 21.27 to 21.27 ft
+  LONE reading 2021-08-27 07:30 (21.85 ft): whole break 08-27 07:00 -> 08-27 08:00 (60 min); live inside: 1 readings, about 50% coverage, 21.27 to 21.27 ft
+  LONE reading 2021-08-27 08:00 (21.85 ft): whole break 08-27 07:30 -> 08-27 08:30 (60 min); live inside: 1 readings, about 50% coverage, 21.27 to 21.27 ft
+  LONE reading 2021-08-27 08:30 (21.85 ft): whole break 08-27 08:00 -> 08-27 09:00 (60 min); live inside: 1 readings, about 50% coverage, 21.27 to 21.27 ft
+  LONE reading 2021-08-27 09:00 (21.85 ft): whole break 08-27 08:30 -> 08-27 09:30 (60 min); live inside: 1 readings, about 50% coverage, 21.27 to 21.27 ft
+  LONE reading 2021-08-27 09:30 (21.85 ft): whole break 08-27 09:00 -> 08-27 10:00 (60 min); live inside: 1 readings, about 50% coverage, 21.27 to 21.27 ft
+  LONE reading 2021-08-27 10:00 (21.85 ft): whole break 08-27 09:30 -> 08-27 10:30 (60 min); live inside: 1 readings, about 50% coverage, 21.27 to 21.27 ft
+  LONE reading 2021-08-27 10:30 (21.86 ft): whole break 08-27 10:00 -> 08-27 11:00 (60 min); live inside: 1 readings, about 50% coverage, 21.28 to 21.28 ft
+  LONE reading 2021-08-27 11:00 (21.86 ft): whole break 08-27 10:30 -> 08-27 11:30 (60 min); live inside: 1 readings, about 50% coverage, 21.28 to 21.28 ft
+  LONE reading 2021-08-27 11:30 (21.87 ft): whole break 08-27 11:00 -> 08-27 12:00 (60 min); live inside: 1 readings, about 50% coverage, 21.29 to 21.29 ft
+  LONE reading 2021-08-27 12:00 (21.87 ft): whole break 08-27 11:30 -> 08-27 12:30 (60 min); live inside: 1 readings, about 50% coverage, 21.29 to 21.29 ft
+  LONE reading 2021-08-27 12:30 (21.88 ft): whole break 08-27 12:00 -> 08-27 13:00 (60 min); live inside: 1 readings, about 50% coverage, 21.30 to 21.30 ft
+  LONE reading 2021-08-27 13:00 (21.87 ft): whole break 08-27 12:30 -> 08-27 13:30 (60 min); live inside: 1 readings, about 50% coverage, 21.29 to 21.29 ft
+  LONE reading 2021-08-27 13:30 (21.88 ft): whole break 08-27 13:00 -> 08-27 14:00 (60 min); live inside: 1 readings, about 50% coverage, 21.30 to 21.30 ft
+  LONE reading 2021-08-27 14:00 (21.88 ft): whole break 08-27 13:30 -> 08-27 14:30 (60 min); live inside: 1 readings, about 50% coverage, 21.30 to 21.30 ft
+  LONE reading 2021-08-27 14:30 (21.90 ft): whole break 08-27 14:00 -> 08-27 15:00 (60 min); live inside: 1 readings, about 50% coverage, 21.32 to 21.32 ft
+  LONE reading 2021-08-27 15:00 (21.88 ft): whole break 08-27 14:30 -> 08-27 15:30 (60 min); live inside: 1 readings, about 50% coverage, 21.30 to 21.30 ft
+  LONE reading 2021-08-27 15:30 (21.89 ft): whole break 08-27 15:00 -> 08-27 16:00 (60 min); live inside: 1 readings, about 50% coverage, 21.31 to 21.31 ft
+  LONE reading 2021-08-27 16:00 (21.88 ft): whole break 08-27 15:30 -> 08-27 16:30 (60 min); live inside: 1 readings, about 50% coverage, 21.30 to 21.30 ft
+  LONE reading 2021-08-27 16:30 (21.89 ft): whole break 08-27 16:00 -> 08-27 17:00 (60 min); live inside: 1 readings, about 50% coverage, 21.31 to 21.31 ft
+  LONE reading 2021-08-27 17:00 (21.90 ft): whole break 08-27 16:30 -> 08-27 17:30 (60 min); live inside: 1 readings, about 50% coverage, 21.32 to 21.32 ft
+  LONE reading 2021-08-27 17:30 (21.88 ft): whole break 08-27 17:00 -> 08-27 18:00 (60 min); live inside: 1 readings, about 50% coverage, 21.30 to 21.30 ft
+  LONE reading 2021-08-27 18:00 (21.89 ft): whole break 08-27 17:30 -> 08-27 18:30 (60 min); live inside: 1 readings, about 50% coverage, 21.31 to 21.31 ft
+  LONE reading 2021-08-27 18:30 (21.90 ft): whole break 08-27 18:00 -> 08-27 19:00 (60 min); live inside: 1 readings, about 50% coverage, 21.32 to 21.32 ft
+  LONE reading 2021-08-27 19:00 (21.90 ft): whole break 08-27 18:30 -> 08-27 19:30 (60 min); live inside: 1 readings, about 50% coverage, 21.32 to 21.32 ft
+  LONE reading 2021-08-27 19:30 (21.90 ft): whole break 08-27 19:00 -> 08-27 20:00 (60 min); live inside: 1 readings, about 50% coverage, 21.32 to 21.32 ft
+  LONE reading 2021-08-27 20:00 (21.90 ft): whole break 08-27 19:30 -> 08-27 20:30 (60 min); live inside: 1 readings, about 50% coverage, 21.32 to 21.32 ft
+  LONE reading 2021-08-27 20:30 (21.90 ft): whole break 08-27 20:00 -> 08-27 21:00 (60 min); live inside: 1 readings, about 50% coverage, 21.32 to 21.32 ft
+  LONE reading 2021-08-27 21:00 (21.90 ft): whole break 08-27 20:30 -> 08-27 21:30 (60 min); live inside: 1 readings, about 50% coverage, 21.32 to 21.32 ft
+  LONE reading 2021-08-27 21:30 (21.87 ft): whole break 08-27 21:00 -> 08-27 22:00 (60 min); live inside: 1 readings, about 50% coverage, 21.29 to 21.29 ft
+  LONE reading 2021-08-27 22:00 (21.89 ft): whole break 08-27 21:30 -> 08-27 22:30 (60 min); live inside: 1 readings, about 50% coverage, 21.31 to 21.31 ft
+  LONE reading 2021-08-27 22:30 (21.90 ft): whole break 08-27 22:00 -> 08-27 23:00 (60 min); live inside: 1 readings, about 50% coverage, 21.32 to 21.32 ft
+  LONE reading 2021-08-27 23:00 (21.90 ft): whole break 08-27 22:30 -> 08-27 23:30 (60 min); live inside: 1 readings, about 50% coverage, 21.32 to 21.32 ft
+  LONE reading 2021-08-27 23:30 (21.89 ft): whole break 08-27 23:00 -> 08-28 00:00 (60 min); live inside: 1 readings, about 50% coverage, 21.31 to 21.31 ft
+  LONE reading 2021-08-28 00:00 (21.86 ft): whole break 08-27 23:30 -> 08-28 00:30 (60 min); live inside: 1 readings, about 50% coverage, 21.28 to 21.28 ft
+  LONE reading 2021-08-28 00:30 (21.86 ft): whole break 08-28 00:00 -> 08-28 01:00 (60 min); live inside: 1 readings, about 50% coverage, 21.28 to 21.28 ft
+  LONE reading 2021-08-28 01:00 (21.91 ft): whole break 08-28 00:30 -> 08-28 01:30 (60 min); live inside: 1 readings, about 50% coverage, 21.33 to 21.33 ft
+  LONE reading 2021-08-28 01:30 (21.91 ft): whole break 08-28 01:00 -> 08-28 02:00 (60 min); live inside: 1 readings, about 50% coverage, 21.33 to 21.33 ft
+  LONE reading 2021-08-28 02:00 (21.79 ft): whole break 08-28 01:30 -> 08-28 02:30 (60 min); live inside: 1 readings, about 50% coverage, 21.21 to 21.21 ft
+  LONE reading 2021-08-28 02:30 (21.80 ft): whole break 08-28 02:00 -> 08-28 03:00 (60 min); live inside: 1 readings, about 50% coverage, 21.22 to 21.22 ft
+  LONE reading 2021-08-28 03:00 (21.86 ft): whole break 08-28 02:30 -> 08-28 03:30 (60 min); live inside: 1 readings, about 50% coverage, 21.28 to 21.28 ft
+  LONE reading 2021-08-28 03:30 (21.90 ft): whole break 08-28 03:00 -> 08-28 04:00 (60 min); live inside: 1 readings, about 50% coverage, 21.32 to 21.32 ft
+  LONE reading 2021-08-28 04:00 (21.94 ft): whole break 08-28 03:30 -> 08-28 04:30 (60 min); live inside: 1 readings, about 50% coverage, 21.36 to 21.36 ft
+  LONE reading 2021-08-28 04:30 (21.95 ft): whole break 08-28 04:00 -> 08-28 05:00 (60 min); live inside: 1 readings, about 50% coverage, 21.37 to 21.37 ft
+  LONE reading 2021-08-28 05:00 (21.94 ft): whole break 08-28 04:30 -> 08-28 05:30 (60 min); live inside: 1 readings, about 50% coverage, 21.36 to 21.36 ft
+  LONE reading 2021-08-28 05:30 (21.95 ft): whole break 08-28 05:00 -> 08-28 06:00 (60 min); live inside: 1 readings, about 50% coverage, 21.37 to 21.37 ft
+  LONE reading 2021-08-28 06:00 (21.96 ft): whole break 08-28 05:30 -> 08-28 06:30 (60 min); live inside: 1 readings, about 50% coverage, 21.38 to 21.38 ft
+  LONE reading 2021-08-28 06:30 (21.96 ft): whole break 08-28 06:00 -> 08-28 07:00 (60 min); live inside: 1 readings, about 50% coverage, 21.38 to 21.38 ft
+  LONE reading 2021-08-28 07:00 (21.95 ft): whole break 08-28 06:30 -> 08-28 07:30 (60 min); live inside: 1 readings, about 50% coverage, 21.37 to 21.37 ft
+  LONE reading 2021-08-28 07:30 (21.96 ft): whole break 08-28 07:00 -> 08-28 08:00 (60 min); live inside: 1 readings, about 50% coverage, 21.38 to 21.38 ft
+  LONE reading 2021-08-28 08:00 (21.96 ft): whole break 08-28 07:30 -> 08-28 08:30 (60 min); live inside: 1 readings, about 50% coverage, 21.38 to 21.38 ft
+  LONE reading 2021-08-28 08:30 (21.96 ft): whole break 08-28 08:00 -> 08-28 09:00 (60 min); live inside: 1 readings, about 50% coverage, 21.38 to 21.38 ft
+  LONE reading 2021-08-28 09:00 (21.96 ft): whole break 08-28 08:30 -> 08-28 09:30 (60 min); live inside: 1 readings, about 50% coverage, 21.38 to 21.38 ft
+  LONE reading 2021-08-28 09:30 (21.95 ft): whole break 08-28 09:00 -> 08-28 10:00 (60 min); live inside: 1 readings, about 50% coverage, 21.37 to 21.37 ft
+  LONE reading 2021-08-28 10:00 (21.96 ft): whole break 08-28 09:30 -> 08-28 10:30 (60 min); live inside: 1 readings, about 50% coverage, 21.38 to 21.38 ft
+  LONE reading 2021-08-28 10:30 (21.96 ft): whole break 08-28 10:00 -> 08-28 11:00 (60 min); live inside: 1 readings, about 50% coverage, 21.38 to 21.38 ft
+  LONE reading 2021-08-28 11:00 (21.96 ft): whole break 08-28 10:30 -> 08-28 11:30 (60 min); live inside: 1 readings, about 50% coverage, 21.38 to 21.38 ft
+  LONE reading 2021-08-28 11:30 (21.96 ft): whole break 08-28 11:00 -> 08-28 12:00 (60 min); live inside: 1 readings, about 50% coverage, 21.38 to 21.38 ft
+  LONE reading 2021-08-28 12:00 (21.96 ft): whole break 08-28 11:30 -> 08-28 12:30 (60 min); live inside: 1 readings, about 50% coverage, 21.38 to 21.38 ft
+  LONE reading 2021-08-28 12:30 (21.97 ft): whole break 08-28 12:00 -> 08-28 13:00 (60 min); live inside: 1 readings, about 50% coverage, 21.39 to 21.39 ft
+  LONE reading 2021-08-28 13:00 (21.97 ft): whole break 08-28 12:30 -> 08-28 13:30 (60 min); live inside: 1 readings, about 50% coverage, 21.39 to 21.39 ft
+  LONE reading 2021-08-28 13:30 (21.96 ft): whole break 08-28 13:00 -> 08-28 14:00 (60 min); live inside: 1 readings, about 50% coverage, 21.38 to 21.38 ft
+  LONE reading 2021-08-28 14:00 (21.96 ft): whole break 08-28 13:30 -> 08-28 14:30 (60 min); live inside: 1 readings, about 50% coverage, 21.38 to 21.38 ft
+  LONE reading 2021-08-28 14:30 (21.96 ft): whole break 08-28 14:00 -> 08-28 15:00 (60 min); live inside: 1 readings, about 50% coverage, 21.38 to 21.38 ft
+  LONE reading 2021-08-28 15:00 (21.95 ft): whole break 08-28 14:30 -> 08-28 15:30 (60 min); live inside: 1 readings, about 50% coverage, 21.37 to 21.37 ft
+  LONE reading 2021-08-28 15:30 (21.95 ft): whole break 08-28 15:00 -> 08-28 17:00 (120 min); live inside: 3 readings, about 75% coverage, -144.38 to 547.81 ft
+  LONE reading 2021-08-28 17:00 (21.94 ft): whole break 08-28 15:30 -> 08-28 17:30 (120 min); live inside: 3 readings, about 75% coverage, -144.38 to 547.81 ft
+  LONE reading 2021-08-28 17:30 (21.94 ft): whole break 08-28 17:00 -> 08-28 18:00 (60 min); live inside: 1 readings, about 50% coverage, 21.36 to 21.36 ft
+  LONE reading 2021-08-28 18:00 (21.95 ft): whole break 08-28 17:30 -> 08-28 18:30 (60 min); live inside: 1 readings, about 50% coverage, 21.37 to 21.37 ft
+  LONE reading 2021-08-28 18:30 (21.95 ft): whole break 08-28 18:00 -> 08-28 19:00 (60 min); live inside: 1 readings, about 50% coverage, 21.37 to 21.37 ft
+  LONE reading 2021-08-28 19:00 (21.94 ft): whole break 08-28 18:30 -> 08-28 19:30 (60 min); live inside: 1 readings, about 50% coverage, 21.36 to 21.36 ft
+  LONE reading 2021-08-28 19:30 (21.96 ft): whole break 08-28 19:00 -> 08-28 20:00 (60 min); live inside: 1 readings, about 50% coverage, 21.38 to 21.38 ft
+  LONE reading 2021-08-28 20:00 (21.94 ft): whole break 08-28 19:30 -> 08-28 20:30 (60 min); live inside: 1 readings, about 50% coverage, 21.36 to 21.36 ft
+  LONE reading 2021-08-28 20:30 (21.94 ft): whole break 08-28 20:00 -> 08-28 21:00 (60 min); live inside: 1 readings, about 50% coverage, 21.36 to 21.36 ft
+  LONE reading 2021-08-28 21:00 (21.95 ft): whole break 08-28 20:30 -> 08-28 21:30 (60 min); live inside: 1 readings, about 50% coverage, 21.37 to 21.37 ft
+  LONE reading 2021-08-28 21:30 (21.92 ft): whole break 08-28 21:00 -> 08-28 22:00 (60 min); live inside: 1 readings, about 50% coverage, 21.34 to 21.34 ft
+  LONE reading 2021-08-28 22:00 (21.94 ft): whole break 08-28 21:30 -> 08-28 22:30 (60 min); live inside: 1 readings, about 50% coverage, 21.36 to 21.36 ft
+  LONE reading 2021-08-28 22:30 (21.94 ft): whole break 08-28 22:00 -> 08-28 23:00 (60 min); live inside: 1 readings, about 50% coverage, 21.36 to 21.36 ft
+  LONE reading 2021-08-28 23:00 (21.93 ft): whole break 08-28 22:30 -> 08-28 23:30 (60 min); live inside: 1 readings, about 50% coverage, 21.35 to 21.35 ft
+  LONE reading 2021-08-28 23:30 (21.95 ft): whole break 08-28 23:00 -> 08-29 02:00 (180 min); live inside: 5 readings, about 83% coverage, -83.05 to 21.37 ft
+  LONE reading 2021-08-29 02:00 (21.94 ft): whole break 08-28 23:30 -> 08-29 02:30 (180 min); live inside: 5 readings, about 83% coverage, -83.05 to 21.36 ft
+  LONE reading 2021-08-29 02:30 (21.96 ft): whole break 08-29 02:00 -> 08-29 03:00 (60 min); live inside: 1 readings, about 50% coverage, 21.38 to 21.38 ft
+  LONE reading 2021-08-29 03:00 (21.97 ft): whole break 08-29 02:30 -> 08-29 03:30 (60 min); live inside: 1 readings, about 50% coverage, 21.39 to 21.39 ft
+  LONE reading 2021-08-29 03:30 (21.96 ft): whole break 08-29 03:00 -> 08-29 04:00 (60 min); live inside: 1 readings, about 50% coverage, 21.38 to 21.38 ft
+  LONE reading 2021-08-29 04:00 (21.97 ft): whole break 08-29 03:30 -> 08-29 04:30 (60 min); live inside: 1 readings, about 50% coverage, 21.39 to 21.39 ft
+  LONE reading 2021-08-29 04:30 (21.96 ft): whole break 08-29 04:00 -> 08-29 05:00 (60 min); live inside: 1 readings, about 50% coverage, 21.38 to 21.38 ft
+  LONE reading 2021-08-29 05:00 (21.97 ft): whole break 08-29 04:30 -> 08-29 05:30 (60 min); live inside: 1 readings, about 50% coverage, 21.39 to 21.39 ft
+  LONE reading 2021-08-29 05:30 (21.96 ft): whole break 08-29 05:00 -> 08-29 06:00 (60 min); live inside: 1 readings, about 50% coverage, 21.38 to 21.38 ft
+  LONE reading 2021-08-29 06:00 (21.96 ft): whole break 08-29 05:30 -> 08-29 06:30 (60 min); live inside: 1 readings, about 50% coverage, 21.38 to 21.38 ft
+  LONE reading 2021-08-29 06:30 (21.96 ft): whole break 08-29 06:00 -> 08-29 07:00 (60 min); live inside: 1 readings, about 50% coverage, 21.38 to 21.38 ft
+  LONE reading 2021-08-29 07:00 (21.97 ft): whole break 08-29 06:30 -> 08-29 07:30 (60 min); live inside: 1 readings, about 50% coverage, 21.39 to 21.39 ft
+  LONE reading 2021-08-29 07:30 (21.97 ft): whole break 08-29 07:00 -> 08-29 08:00 (60 min); live inside: 1 readings, about 50% coverage, 21.39 to 21.39 ft
+  LONE reading 2021-08-29 08:00 (21.97 ft): whole break 08-29 07:30 -> 08-29 08:30 (60 min); live inside: 1 readings, about 50% coverage, 21.39 to 21.39 ft
+  LONE reading 2021-08-29 08:30 (21.95 ft): whole break 08-29 08:00 -> 08-29 09:00 (60 min); live inside: 1 readings, about 50% coverage, 21.37 to 21.37 ft
+  LONE reading 2021-08-29 09:00 (21.92 ft): whole break 08-29 08:30 -> 08-29 09:30 (60 min); live inside: 1 readings, about 50% coverage, 21.34 to 21.34 ft
+  LONE reading 2021-08-29 09:30 (21.89 ft): whole break 08-29 09:00 -> 08-29 10:00 (60 min); live inside: 1 readings, about 50% coverage, 21.31 to 21.31 ft
+  LONE reading 2021-08-29 10:00 (21.86 ft): whole break 08-29 09:30 -> 08-29 10:30 (60 min); live inside: 1 readings, about 50% coverage, 21.28 to 21.28 ft
+  LONE reading 2021-08-29 10:30 (21.83 ft): whole break 08-29 10:00 -> 08-29 11:00 (60 min); live inside: 1 readings, about 50% coverage, 21.25 to 21.25 ft
+  LONE reading 2021-08-29 11:00 (21.80 ft): whole break 08-29 10:30 -> 08-29 11:30 (60 min); live inside: 1 readings, about 50% coverage, 21.22 to 21.22 ft
+  LONE reading 2021-08-29 11:30 (21.81 ft): whole break 08-29 11:00 -> 08-29 12:00 (60 min); live inside: 1 readings, about 50% coverage, 21.23 to 21.23 ft
+  LONE reading 2021-08-29 12:00 (21.83 ft): whole break 08-29 11:30 -> 08-29 12:30 (60 min); live inside: 1 readings, about 50% coverage, 21.25 to 21.25 ft
+  LONE reading 2021-08-29 12:30 (21.84 ft): whole break 08-29 12:00 -> 08-29 13:00 (60 min); live inside: 1 readings, about 50% coverage, 21.26 to 21.26 ft
+  LONE reading 2021-08-29 13:00 (21.85 ft): whole break 08-29 12:30 -> 08-29 13:30 (60 min); live inside: 1 readings, about 50% coverage, 21.27 to 21.27 ft
+  LONE reading 2021-08-29 13:30 (21.85 ft): whole break 08-29 13:00 -> 08-29 14:00 (60 min); live inside: 1 readings, about 50% coverage, 21.27 to 21.27 ft
+  LONE reading 2021-08-29 14:00 (21.85 ft): whole break 08-29 13:30 -> 08-29 14:30 (60 min); live inside: 1 readings, about 50% coverage, 21.27 to 21.27 ft
+  LONE reading 2021-08-29 14:30 (21.85 ft): whole break 08-29 14:00 -> 08-29 15:00 (60 min); live inside: 1 readings, about 50% coverage, 21.27 to 21.27 ft
+  LONE reading 2021-08-29 15:00 (21.85 ft): whole break 08-29 14:30 -> 08-29 16:00 (90 min); live inside: 2 readings, about 67% coverage, -83.00 to -82.99 ft
+  LONE reading 2021-08-29 16:00 (21.80 ft): whole break 08-29 15:00 -> 08-29 16:30 (90 min); live inside: 2 readings, about 67% coverage, -83.00 to 21.22 ft
+  LONE reading 2021-08-29 16:30 (21.80 ft): whole break 08-29 16:00 -> 08-29 17:00 (60 min); live inside: 1 readings, about 50% coverage, 21.22 to 21.22 ft
+  LONE reading 2021-08-29 17:00 (21.80 ft): whole break 08-29 16:30 -> 08-29 17:30 (60 min); live inside: 1 readings, about 50% coverage, 21.22 to 21.22 ft
+  LONE reading 2021-08-29 17:30 (21.80 ft): whole break 08-29 17:00 -> 08-29 18:00 (60 min); live inside: 1 readings, about 50% coverage, 21.22 to 21.22 ft
+  LONE reading 2021-08-29 18:00 (21.80 ft): whole break 08-29 17:30 -> 08-29 18:30 (60 min); live inside: 1 readings, about 50% coverage, 21.22 to 21.22 ft
+  LONE reading 2021-08-29 18:30 (21.79 ft): whole break 08-29 18:00 -> 08-29 19:00 (60 min); live inside: 1 readings, about 50% coverage, 21.21 to 21.21 ft
+  LONE reading 2021-08-29 19:00 (21.75 ft): whole break 08-29 18:30 -> 08-29 19:30 (60 min); live inside: 1 readings, about 50% coverage, 21.17 to 21.17 ft
+  LONE reading 2021-08-29 19:30 (21.82 ft): whole break 08-29 19:00 -> 08-29 20:00 (60 min); live inside: 1 readings, about 50% coverage, 21.24 to 21.24 ft
+  LONE reading 2021-08-29 20:00 (21.80 ft): whole break 08-29 19:30 -> 08-29 20:30 (60 min); live inside: 1 readings, about 50% coverage, 21.22 to 21.22 ft
+  LONE reading 2021-08-29 20:30 (21.80 ft): whole break 08-29 20:00 -> 08-29 21:00 (60 min); live inside: 1 readings, about 50% coverage, 21.22 to 21.22 ft
+  LONE reading 2021-08-29 21:00 (21.77 ft): whole break 08-29 20:30 -> 08-30 00:30 (240 min); live inside: 7 readings, about 88% coverage, 20.79 to 21.21 ft
+  LONE reading 2021-08-30 00:30 (21.81 ft): whole break 08-29 21:00 -> 08-30 01:00 (240 min); live inside: 7 readings, about 88% coverage, 20.79 to 21.23 ft
+  LONE reading 2021-08-30 01:00 (21.80 ft): whole break 08-30 00:30 -> 08-30 01:30 (60 min); live inside: 1 readings, about 50% coverage, 21.22 to 21.22 ft
+  LONE reading 2021-08-30 01:30 (21.81 ft): whole break 08-30 01:00 -> 08-30 02:00 (60 min); live inside: 1 readings, about 50% coverage, 21.23 to 21.23 ft
+  LONE reading 2021-08-30 02:00 (21.81 ft): whole break 08-30 01:30 -> 08-30 02:30 (60 min); live inside: 1 readings, about 50% coverage, 21.23 to 21.23 ft
+  LONE reading 2021-08-30 02:30 (21.82 ft): whole break 08-30 02:00 -> 08-30 03:00 (60 min); live inside: 1 readings, about 50% coverage, 21.24 to 21.24 ft
+  LONE reading 2021-08-30 03:00 (21.82 ft): whole break 08-30 02:30 -> 08-30 03:30 (60 min); live inside: 1 readings, about 50% coverage, 21.24 to 21.24 ft
+  LONE reading 2021-08-30 03:30 (21.83 ft): whole break 08-30 03:00 -> 08-30 04:00 (60 min); live inside: 1 readings, about 50% coverage, 21.25 to 21.25 ft
+  LONE reading 2021-08-30 04:00 (21.82 ft): whole break 08-30 03:30 -> 08-30 04:30 (60 min); live inside: 1 readings, about 50% coverage, 21.24 to 21.24 ft
+  LONE reading 2021-08-30 04:30 (21.83 ft): whole break 08-30 04:00 -> 08-30 05:00 (60 min); live inside: 1 readings, about 50% coverage, 21.25 to 21.25 ft
+  LONE reading 2021-08-30 05:00 (21.83 ft): whole break 08-30 04:30 -> 08-30 05:30 (60 min); live inside: 1 readings, about 50% coverage, 21.25 to 21.25 ft
+  LONE reading 2021-08-30 05:30 (21.83 ft): whole break 08-30 05:00 -> 08-30 06:00 (60 min); live inside: 1 readings, about 50% coverage, 21.25 to 21.25 ft
+  LONE reading 2021-08-30 06:00 (21.83 ft): whole break 08-30 05:30 -> 08-30 06:30 (60 min); live inside: 1 readings, about 50% coverage, 21.25 to 21.25 ft
+  LONE reading 2021-08-30 06:30 (21.83 ft): whole break 08-30 06:00 -> 08-30 07:00 (60 min); live inside: 1 readings, about 50% coverage, 21.25 to 21.25 ft
+  LONE reading 2021-08-30 07:00 (21.83 ft): whole break 08-30 06:30 -> 08-30 07:30 (60 min); live inside: 1 readings, about 50% coverage, 21.25 to 21.25 ft
+  LONE reading 2021-08-30 07:30 (21.83 ft): whole break 08-30 07:00 -> 08-30 08:00 (60 min); live inside: 1 readings, about 50% coverage, 21.25 to 21.25 ft
+  LONE reading 2021-08-30 08:00 (21.83 ft): whole break 08-30 07:30 -> 08-30 08:30 (60 min); live inside: 1 readings, about 50% coverage, 21.25 to 21.25 ft
+  LONE reading 2021-08-30 08:30 (21.80 ft): whole break 08-30 08:00 -> 08-30 09:00 (60 min); live inside: 1 readings, about 50% coverage, 21.22 to 21.22 ft
+  LONE reading 2021-08-30 09:00 (21.77 ft): whole break 08-30 08:30 -> 08-30 09:30 (60 min); live inside: 1 readings, about 50% coverage, 21.19 to 21.19 ft
+  LONE reading 2021-08-30 09:30 (21.74 ft): whole break 08-30 09:00 -> 08-30 10:00 (60 min); live inside: 1 readings, about 50% coverage, 21.16 to 21.16 ft
+  LONE reading 2021-08-30 10:00 (21.71 ft): whole break 08-30 09:30 -> 08-30 10:30 (60 min); live inside: 1 readings, about 50% coverage, 21.13 to 21.13 ft
+  LONE reading 2021-08-30 10:30 (21.69 ft): whole break 08-30 10:00 -> 08-30 11:00 (60 min); live inside: 1 readings, about 50% coverage, 21.11 to 21.11 ft
+  LONE reading 2021-08-30 11:00 (21.66 ft): whole break 08-30 10:30 -> 08-30 11:30 (60 min); live inside: 1 readings, about 50% coverage, 21.08 to 21.08 ft
+  LONE reading 2021-08-30 11:30 (21.64 ft): whole break 08-30 11:00 -> 08-30 12:00 (60 min); live inside: 1 readings, about 50% coverage, 21.06 to 21.06 ft
+  LONE reading 2021-08-30 12:00 (21.61 ft): whole break 08-30 11:30 -> 08-30 12:30 (60 min); live inside: 1 readings, about 50% coverage, 21.03 to 21.03 ft
+  LONE reading 2021-08-30 12:30 (21.59 ft): whole break 08-30 12:00 -> 08-30 13:00 (60 min); live inside: 1 readings, about 50% coverage, 21.01 to 21.01 ft
+  LONE reading 2021-08-30 13:00 (21.57 ft): whole break 08-30 12:30 -> 08-30 13:30 (60 min); live inside: 1 readings, about 50% coverage, 20.99 to 20.99 ft
+  LONE reading 2021-08-30 13:30 (21.55 ft): whole break 08-30 13:00 -> 08-30 14:00 (60 min); live inside: 1 readings, about 50% coverage, 20.97 to 20.97 ft
+  LONE reading 2021-08-30 14:00 (21.53 ft): whole break 08-30 13:30 -> 08-30 14:30 (60 min); live inside: 1 readings, about 50% coverage, 20.95 to 20.95 ft
+  LONE reading 2021-08-30 14:30 (21.57 ft): whole break 08-30 14:00 -> 08-30 15:00 (60 min); live inside: 1 readings, about 50% coverage, 20.99 to 20.99 ft
+  LONE reading 2021-08-30 15:00 (21.59 ft): whole break 08-30 14:30 -> 08-30 15:30 (60 min); live inside: 1 readings, about 50% coverage, 21.01 to 21.01 ft
+  LONE reading 2021-08-30 15:30 (21.60 ft): whole break 08-30 15:00 -> 08-30 16:00 (60 min); live inside: 1 readings, about 50% coverage, 21.02 to 21.02 ft
+  LONE reading 2021-08-30 16:00 (21.60 ft): whole break 08-30 15:30 -> 08-30 16:30 (60 min); live inside: 1 readings, about 50% coverage, 21.02 to 21.02 ft
+  LONE reading 2021-08-30 16:30 (21.59 ft): whole break 08-30 16:00 -> 08-30 17:00 (60 min); live inside: 1 readings, about 50% coverage, 21.01 to 21.01 ft
+  LONE reading 2021-08-30 17:00 (21.58 ft): whole break 08-30 16:30 -> 08-30 17:30 (60 min); live inside: 1 readings, about 50% coverage, 21.00 to 21.00 ft
+  LONE reading 2021-08-30 17:30 (21.56 ft): whole break 08-30 17:00 -> 08-30 18:00 (60 min); live inside: 1 readings, about 50% coverage, 20.98 to 20.98 ft
+  LONE reading 2021-08-30 18:00 (21.55 ft): whole break 08-30 17:30 -> 08-30 18:30 (60 min); live inside: 1 readings, about 50% coverage, 20.97 to 20.97 ft
+  LONE reading 2021-08-30 18:30 (21.46 ft): whole break 08-30 18:00 -> 08-30 19:00 (60 min); live inside: 1 readings, about 50% coverage, 20.88 to 20.88 ft
+  LONE reading 2021-08-30 19:00 (21.47 ft): whole break 08-30 18:30 -> 08-30 19:30 (60 min); live inside: 1 readings, about 50% coverage, 20.89 to 20.89 ft
+  LONE reading 2021-08-30 19:30 (21.52 ft): whole break 08-30 19:00 -> 08-30 20:00 (60 min); live inside: 1 readings, about 50% coverage, 20.94 to 20.94 ft
+  LONE reading 2021-08-30 20:00 (21.52 ft): whole break 08-30 19:30 -> 08-30 20:30 (60 min); live inside: 1 readings, about 50% coverage, 20.94 to 20.94 ft
+  LONE reading 2021-08-30 20:30 (21.52 ft): whole break 08-30 20:00 -> 08-30 21:00 (60 min); live inside: 1 readings, about 50% coverage, 20.94 to 20.94 ft
+  LONE reading 2021-08-30 21:00 (21.52 ft): whole break 08-30 20:30 -> 08-30 21:30 (60 min); live inside: 1 readings, about 50% coverage, 20.94 to 20.94 ft
+  LONE reading 2021-08-30 21:30 (21.52 ft): whole break 08-30 21:00 -> 08-30 22:00 (60 min); live inside: 1 readings, about 50% coverage, 20.94 to 20.94 ft
+  LONE reading 2021-08-30 22:00 (21.51 ft): whole break 08-30 21:30 -> 08-30 22:30 (60 min); live inside: 1 readings, about 50% coverage, 20.93 to 20.93 ft
+  LONE reading 2021-08-30 22:30 (21.51 ft): whole break 08-30 22:00 -> 08-30 23:00 (60 min); live inside: 1 readings, about 50% coverage, 20.93 to 20.93 ft
+  LONE reading 2021-08-30 23:00 (21.51 ft): whole break 08-30 22:30 -> 08-30 23:30 (60 min); live inside: 1 readings, about 50% coverage, 20.93 to 20.93 ft
+  LONE reading 2021-08-30 23:30 (21.50 ft): whole break 08-30 23:00 -> 08-31 00:00 (60 min); live inside: 1 readings, about 50% coverage, 20.92 to 20.92 ft
+  LONE reading 2021-08-31 00:00 (21.52 ft): whole break 08-30 23:30 -> 08-31 00:30 (60 min); live inside: 1 readings, about 50% coverage, 20.94 to 20.94 ft
+  LONE reading 2021-08-31 00:30 (21.53 ft): whole break 08-31 00:00 -> 08-31 01:00 (60 min); live inside: 1 readings, about 50% coverage, 20.95 to 20.95 ft
+  LONE reading 2021-08-31 01:00 (21.53 ft): whole break 08-31 00:30 -> 08-31 01:30 (60 min); live inside: 1 readings, about 50% coverage, 20.95 to 20.95 ft
+  LONE reading 2021-08-31 01:30 (21.55 ft): whole break 08-31 01:00 -> 08-31 02:00 (60 min); live inside: 1 readings, about 50% coverage, 20.97 to 20.97 ft
+  LONE reading 2021-08-31 02:00 (21.55 ft): whole break 08-31 01:30 -> 08-31 02:30 (60 min); live inside: 1 readings, about 50% coverage, 20.97 to 20.97 ft
+  LONE reading 2021-08-31 02:30 (21.56 ft): whole break 08-31 02:00 -> 08-31 03:00 (60 min); live inside: 1 readings, about 50% coverage, 20.98 to 20.98 ft
+  LONE reading 2021-08-31 03:00 (21.55 ft): whole break 08-31 02:30 -> 08-31 03:30 (60 min); live inside: 1 readings, about 50% coverage, 20.97 to 20.97 ft
+  LONE reading 2021-08-31 03:30 (21.55 ft): whole break 08-31 03:00 -> 08-31 04:00 (60 min); live inside: 1 readings, about 50% coverage, 20.97 to 20.97 ft
+  LONE reading 2021-08-31 04:00 (21.55 ft): whole break 08-31 03:30 -> 08-31 04:30 (60 min); live inside: 1 readings, about 50% coverage, 20.97 to 20.97 ft
+  LONE reading 2021-08-31 04:30 (21.55 ft): whole break 08-31 04:00 -> 08-31 05:00 (60 min); live inside: 1 readings, about 50% coverage, 20.97 to 20.97 ft
+  LONE reading 2021-08-31 05:00 (21.56 ft): whole break 08-31 04:30 -> 08-31 05:30 (60 min); live inside: 1 readings, about 50% coverage, 20.98 to 20.98 ft
+  LONE reading 2021-08-31 05:30 (21.57 ft): whole break 08-31 05:00 -> 08-31 06:00 (60 min); live inside: 1 readings, about 50% coverage, 20.99 to 20.99 ft
+  LONE reading 2021-08-31 06:00 (21.58 ft): whole break 08-31 05:30 -> 08-31 06:30 (60 min); live inside: 1 readings, about 50% coverage, 21.00 to 21.00 ft
+  LONE reading 2021-08-31 06:30 (21.59 ft): whole break 08-31 06:00 -> 08-31 07:00 (60 min); live inside: 1 readings, about 50% coverage, 21.01 to 21.01 ft
+  LONE reading 2021-08-31 07:00 (21.60 ft): whole break 08-31 06:30 -> 08-31 07:30 (60 min); live inside: 1 readings, about 50% coverage, 21.02 to 21.02 ft
+  LONE reading 2021-08-31 07:30 (21.60 ft): whole break 08-31 07:00 -> 08-31 08:00 (60 min); live inside: 1 readings, about 50% coverage, 21.02 to 21.02 ft
+  LONE reading 2021-08-31 08:00 (21.62 ft): whole break 08-31 07:30 -> 08-31 08:30 (60 min); live inside: 1 readings, about 50% coverage, 21.04 to 21.04 ft
+  LONE reading 2021-08-31 08:30 (21.68 ft): whole break 08-31 08:00 -> 08-31 09:00 (60 min); live inside: 1 readings, about 50% coverage, 21.10 to 21.10 ft
+  LONE reading 2021-08-31 09:00 (21.75 ft): whole break 08-31 08:30 -> 08-31 09:30 (60 min); live inside: 1 readings, about 50% coverage, 21.17 to 21.17 ft
+  LONE reading 2021-08-31 09:30 (21.82 ft): whole break 08-31 09:00 -> 08-31 10:00 (60 min); live inside: 1 readings, about 50% coverage, 21.24 to 21.24 ft
+  LONE reading 2021-08-31 10:00 (21.87 ft): whole break 08-31 09:30 -> 08-31 10:30 (60 min); live inside: 1 readings, about 50% coverage, 21.29 to 21.29 ft
+  LONE reading 2021-08-31 10:30 (21.89 ft): whole break 08-31 10:00 -> 08-31 11:00 (60 min); live inside: 1 readings, about 50% coverage, 21.31 to 21.31 ft
+  LONE reading 2021-08-31 11:00 (21.89 ft): whole break 08-31 10:30 -> 08-31 11:30 (60 min); live inside: 1 readings, about 50% coverage, 21.31 to 21.31 ft
+  LONE reading 2021-08-31 11:30 (21.89 ft): whole break 08-31 11:00 -> 08-31 12:00 (60 min); live inside: 1 readings, about 50% coverage, 21.31 to 21.31 ft
+  LONE reading 2021-08-31 12:00 (21.88 ft): whole break 08-31 11:30 -> 08-31 12:30 (60 min); live inside: 1 readings, about 50% coverage, 21.30 to 21.30 ft
+  LONE reading 2021-08-31 12:30 (21.87 ft): whole break 08-31 12:00 -> 08-31 13:00 (60 min); live inside: 1 readings, about 50% coverage, 21.29 to 21.29 ft
+  LONE reading 2021-08-31 13:00 (21.87 ft): whole break 08-31 12:30 -> 08-31 13:30 (60 min); live inside: 1 readings, about 50% coverage, 21.29 to 21.29 ft
+  LONE reading 2021-08-31 13:30 (21.87 ft): whole break 08-31 13:00 -> 08-31 14:00 (60 min); live inside: 1 readings, about 50% coverage, 21.29 to 21.29 ft
+  LONE reading 2021-08-31 14:00 (21.86 ft): whole break 08-31 13:30 -> 08-31 14:30 (60 min); live inside: 1 readings, about 50% coverage, 21.28 to 21.28 ft
+  LONE reading 2021-08-31 14:30 (21.88 ft): whole break 08-31 14:00 -> 08-31 15:00 (60 min); live inside: 1 readings, about 50% coverage, 21.30 to 21.30 ft
+  LONE reading 2021-08-31 15:00 (21.88 ft): whole break 08-31 14:30 -> 08-31 15:30 (60 min); live inside: 1 readings, about 50% coverage, 21.30 to 21.30 ft
+  LONE reading 2021-08-31 15:30 (21.89 ft): whole break 08-31 15:00 -> 08-31 16:00 (60 min); live inside: 1 readings, about 50% coverage, 21.31 to 21.31 ft
+  LONE reading 2021-08-31 16:00 (21.90 ft): whole break 08-31 15:30 -> 08-31 16:30 (60 min); live inside: 1 readings, about 50% coverage, 21.32 to 21.32 ft
+  LONE reading 2021-08-31 16:30 (21.92 ft): whole break 08-31 16:00 -> 08-31 17:00 (60 min); live inside: 1 readings, about 50% coverage, 21.34 to 21.34 ft
+  LONE reading 2021-08-31 17:00 (21.94 ft): whole break 08-31 16:30 -> 08-31 17:30 (60 min); live inside: 1 readings, about 50% coverage, 21.36 to 21.36 ft
+  LONE reading 2021-08-31 17:30 (21.95 ft): whole break 08-31 17:00 -> 08-31 18:00 (60 min); live inside: 1 readings, about 50% coverage, 21.37 to 21.37 ft
+  LONE reading 2021-08-31 18:00 (21.95 ft): whole break 08-31 17:30 -> 08-31 18:30 (60 min); live inside: 1 readings, about 50% coverage, 21.37 to 21.37 ft
+  LONE reading 2021-08-31 18:30 (21.95 ft): whole break 08-31 18:00 -> 08-31 19:00 (60 min); live inside: 1 readings, about 50% coverage, 21.37 to 21.37 ft
+  LONE reading 2021-08-31 19:00 (21.94 ft): whole break 08-31 18:30 -> 08-31 19:30 (60 min); live inside: 1 readings, about 50% coverage, 21.36 to 21.36 ft
+  LONE reading 2021-08-31 19:30 (21.93 ft): whole break 08-31 19:00 -> 08-31 20:00 (60 min); live inside: 1 readings, about 50% coverage, 21.35 to 21.35 ft
+  LONE reading 2021-08-31 20:00 (21.93 ft): whole break 08-31 19:30 -> 08-31 20:30 (60 min); live inside: 1 readings, about 50% coverage, 21.35 to 21.35 ft
+  LONE reading 2021-08-31 20:30 (21.93 ft): whole break 08-31 20:00 -> 08-31 21:00 (60 min); live inside: 1 readings, about 50% coverage, 21.35 to 21.35 ft
+  LONE reading 2021-08-31 21:00 (21.93 ft): whole break 08-31 20:30 -> 08-31 21:30 (60 min); live inside: 1 readings, about 50% coverage, 21.35 to 21.35 ft
+  LONE reading 2021-08-31 21:30 (21.93 ft): whole break 08-31 21:00 -> 08-31 22:00 (60 min); live inside: 1 readings, about 50% coverage, 21.35 to 21.35 ft
+  LONE reading 2021-08-31 22:00 (21.94 ft): whole break 08-31 21:30 -> 08-31 22:30 (60 min); live inside: 1 readings, about 50% coverage, 21.36 to 21.36 ft
+  LONE reading 2021-08-31 22:30 (21.93 ft): whole break 08-31 22:00 -> 08-31 23:00 (60 min); live inside: 1 readings, about 50% coverage, 21.35 to 21.35 ft
+  LONE reading 2021-08-31 23:00 (21.93 ft): whole break 08-31 22:30 -> 08-31 23:30 (60 min); live inside: 1 readings, about 50% coverage, 21.35 to 21.35 ft
+  LONE reading 2021-08-31 23:30 (21.93 ft): whole break 08-31 23:00 -> 09-01 00:00 (60 min); live inside: 1 readings, about 50% coverage, 21.35 to 21.35 ft
+  LONE reading 2021-09-01 00:00 (21.93 ft): whole break 08-31 23:30 -> 09-01 00:30 (60 min); live inside: 1 readings, about 50% coverage, 21.35 to 21.35 ft
+  LONE reading 2021-09-01 00:30 (21.94 ft): whole break 09-01 00:00 -> 09-01 01:00 (60 min); live inside: 1 readings, about 50% coverage, 21.36 to 21.36 ft
+  LONE reading 2021-09-01 01:00 (21.91 ft): whole break 09-01 00:30 -> 09-01 01:30 (60 min); live inside: 1 readings, about 50% coverage, 21.33 to 21.33 ft
+  LONE reading 2021-09-01 01:30 (21.91 ft): whole break 09-01 01:00 -> 09-01 02:00 (60 min); live inside: 1 readings, about 50% coverage, 21.33 to 21.33 ft
+  LONE reading 2021-09-01 02:00 (21.91 ft): whole break 09-01 01:30 -> 09-01 02:30 (60 min); live inside: 1 readings, about 50% coverage, 21.33 to 21.33 ft
+  LONE reading 2021-09-01 02:30 (21.91 ft): whole break 09-01 02:00 -> 09-01 03:00 (60 min); live inside: 1 readings, about 50% coverage, 21.33 to 21.33 ft
+  LONE reading 2021-09-01 03:00 (21.90 ft): whole break 09-01 02:30 -> 09-01 03:30 (60 min); live inside: 1 readings, about 50% coverage, 21.32 to 21.32 ft
+  LONE reading 2021-09-01 03:30 (21.90 ft): whole break 09-01 03:00 -> 09-01 04:00 (60 min); live inside: 1 readings, about 50% coverage, 21.32 to 21.32 ft
+  LONE reading 2021-09-01 04:00 (21.90 ft): whole break 09-01 03:30 -> 09-01 04:30 (60 min); live inside: 1 readings, about 50% coverage, 21.32 to 21.32 ft
+  LONE reading 2021-09-01 04:30 (21.89 ft): whole break 09-01 04:00 -> 09-01 05:00 (60 min); live inside: 1 readings, about 50% coverage, 21.31 to 21.31 ft
+  LONE reading 2021-09-01 05:00 (21.89 ft): whole break 09-01 04:30 -> 09-01 05:30 (60 min); live inside: 1 readings, about 50% coverage, 21.31 to 21.31 ft
+  LONE reading 2021-09-01 05:30 (21.89 ft): whole break 09-01 05:00 -> 09-01 06:00 (60 min); live inside: 1 readings, about 50% coverage, 21.31 to 21.31 ft
+  LONE reading 2021-09-01 06:00 (21.90 ft): whole break 09-01 05:30 -> 09-01 06:30 (60 min); live inside: 1 readings, about 50% coverage, 21.32 to 21.32 ft
+  LONE reading 2021-09-01 06:30 (21.89 ft): whole break 09-01 06:00 -> 09-01 07:00 (60 min); live inside: 1 readings, about 50% coverage, 21.31 to 21.31 ft
+  LONE reading 2021-09-01 07:00 (21.89 ft): whole break 09-01 06:30 -> 09-01 07:30 (60 min); live inside: 1 readings, about 50% coverage, 21.31 to 21.31 ft
+  LONE reading 2021-09-01 07:30 (21.89 ft): whole break 09-01 07:00 -> 09-01 08:00 (60 min); live inside: 1 readings, about 50% coverage, 21.31 to 21.31 ft
+  LONE reading 2021-09-01 08:00 (21.89 ft): whole break 09-01 07:30 -> 09-01 08:30 (60 min); live inside: 1 readings, about 50% coverage, 21.31 to 21.31 ft
+  LONE reading 2021-09-01 08:30 (21.89 ft): whole break 09-01 08:00 -> 09-01 09:00 (60 min); live inside: 1 readings, about 50% coverage, 21.31 to 21.31 ft
+  LONE reading 2021-09-01 09:00 (21.89 ft): whole break 09-01 08:30 -> 09-01 09:30 (60 min); live inside: 1 readings, about 50% coverage, 21.31 to 21.31 ft
+  LONE reading 2021-09-01 09:30 (21.89 ft): whole break 09-01 09:00 -> 09-01 10:00 (60 min); live inside: 1 readings, about 50% coverage, 21.31 to 21.31 ft
+  LONE reading 2021-09-01 10:00 (21.89 ft): whole break 09-01 09:30 -> 09-01 10:30 (60 min); live inside: 1 readings, about 50% coverage, 21.31 to 21.31 ft
+  LONE reading 2021-09-01 10:30 (21.90 ft): whole break 09-01 10:00 -> 09-01 11:00 (60 min); live inside: 1 readings, about 50% coverage, 21.32 to 21.32 ft
+  LONE reading 2021-09-01 11:00 (21.90 ft): whole break 09-01 10:30 -> 09-01 11:30 (60 min); live inside: 1 readings, about 50% coverage, 21.32 to 21.32 ft
+  LONE reading 2021-09-01 11:30 (21.89 ft): whole break 09-01 11:00 -> 09-01 12:00 (60 min); live inside: 1 readings, about 50% coverage, 21.31 to 21.31 ft
+  LONE reading 2021-09-01 12:00 (21.90 ft): whole break 09-01 11:30 -> 09-01 12:30 (60 min); live inside: 1 readings, about 50% coverage, 21.32 to 21.32 ft
+  LONE reading 2021-09-01 12:30 (21.89 ft): whole break 09-01 12:00 -> 09-01 13:00 (60 min); live inside: 1 readings, about 50% coverage, 21.31 to 21.31 ft
+  LONE reading 2021-09-01 13:00 (21.90 ft): whole break 09-01 12:30 -> 09-01 13:30 (60 min); live inside: 1 readings, about 50% coverage, 21.32 to 21.32 ft
+  LONE reading 2021-09-01 13:30 (21.91 ft): whole break 09-01 13:00 -> 09-01 14:00 (60 min); live inside: 1 readings, about 50% coverage, 21.33 to 21.33 ft
+  LONE reading 2021-09-01 14:00 (21.91 ft): whole break 09-01 13:30 -> 09-01 14:30 (60 min); live inside: 1 readings, about 50% coverage, 21.33 to 21.33 ft
+  LONE reading 2021-09-01 14:30 (21.91 ft): whole break 09-01 14:00 -> 09-01 15:00 (60 min); live inside: 1 readings, about 50% coverage, 21.33 to 21.33 ft
+  LONE reading 2021-09-01 15:00 (21.91 ft): whole break 09-01 14:30 -> 09-01 15:30 (60 min); live inside: 1 readings, about 50% coverage, 21.33 to 21.33 ft
+  LONE reading 2021-09-01 15:30 (21.91 ft): whole break 09-01 15:00 -> 09-01 16:00 (60 min); live inside: 1 readings, about 50% coverage, 21.33 to 21.33 ft
+  LONE reading 2021-09-01 16:00 (21.90 ft): whole break 09-01 15:30 -> 09-01 16:30 (60 min); live inside: 1 readings, about 50% coverage, 21.32 to 21.32 ft
+  LONE reading 2021-09-01 16:30 (21.90 ft): whole break 09-01 16:00 -> 09-01 17:00 (60 min); live inside: 1 readings, about 50% coverage, 21.32 to 21.32 ft
+  LONE reading 2021-09-01 17:00 (21.89 ft): whole break 09-01 16:30 -> 09-01 17:30 (60 min); live inside: 1 readings, about 50% coverage, 21.31 to 21.31 ft
+  LONE reading 2021-09-01 17:30 (21.90 ft): whole break 09-01 17:00 -> 09-01 18:00 (60 min); live inside: 1 readings, about 50% coverage, 21.32 to 21.32 ft
+  LONE reading 2021-09-01 18:00 (21.89 ft): whole break 09-01 17:30 -> 09-01 18:30 (60 min); live inside: 1 readings, about 50% coverage, 21.31 to 21.31 ft
+  LONE reading 2021-09-01 18:30 (21.89 ft): whole break 09-01 18:00 -> 09-01 19:00 (60 min); live inside: 1 readings, about 50% coverage, 21.31 to 21.31 ft
+  LONE reading 2021-09-01 19:00 (21.91 ft): whole break 09-01 18:30 -> 09-01 19:30 (60 min); live inside: 1 readings, about 50% coverage, 21.33 to 21.33 ft
+  LONE reading 2021-09-01 19:30 (21.90 ft): whole break 09-01 19:00 -> 09-01 20:00 (60 min); live inside: 1 readings, about 50% coverage, 21.32 to 21.32 ft
+  LONE reading 2021-09-01 20:00 (21.91 ft): whole break 09-01 19:30 -> 09-01 20:30 (60 min); live inside: 1 readings, about 50% coverage, 21.33 to 21.33 ft
+  LONE reading 2021-09-01 20:30 (21.92 ft): whole break 09-01 20:00 -> 09-01 21:00 (60 min); live inside: 1 readings, about 50% coverage, 21.34 to 21.34 ft
+  LONE reading 2021-09-01 21:00 (21.92 ft): whole break 09-01 20:30 -> 09-01 21:30 (60 min); live inside: 1 readings, about 50% coverage, 21.34 to 21.34 ft
+  LONE reading 2021-09-01 21:30 (21.92 ft): whole break 09-01 21:00 -> 09-01 22:00 (60 min); live inside: 1 readings, about 50% coverage, 21.34 to 21.34 ft
+  LONE reading 2021-09-01 22:00 (21.93 ft): whole break 09-01 21:30 -> 09-01 22:30 (60 min); live inside: 1 readings, about 50% coverage, 21.35 to 21.35 ft
+  LONE reading 2021-09-01 22:30 (21.93 ft): whole break 09-01 22:00 -> 09-01 23:00 (60 min); live inside: 1 readings, about 50% coverage, 21.35 to 21.35 ft
+  LONE reading 2021-09-01 23:00 (21.94 ft): whole break 09-01 22:30 -> 09-01 23:30 (60 min); live inside: 1 readings, about 50% coverage, 21.36 to 21.36 ft
+  LONE reading 2021-09-01 23:30 (21.95 ft): whole break 09-01 23:00 -> 09-02 00:00 (60 min); live inside: 1 readings, about 50% coverage, 21.37 to 21.37 ft
+  LONE reading 2021-09-02 00:00 (21.93 ft): whole break 09-01 23:30 -> 09-02 00:30 (60 min); live inside: 1 readings, about 50% coverage, 21.35 to 21.35 ft
+  LONE reading 2021-09-02 00:30 (21.91 ft): whole break 09-02 00:00 -> 09-02 01:00 (60 min); live inside: 1 readings, about 50% coverage, 21.33 to 21.33 ft
+  LONE reading 2021-09-02 01:00 (21.90 ft): whole break 09-02 00:30 -> 09-02 01:30 (60 min); live inside: 1 readings, about 50% coverage, 21.32 to 21.32 ft
+  LONE reading 2021-09-02 01:30 (21.91 ft): whole break 09-02 01:00 -> 09-02 02:00 (60 min); live inside: 1 readings, about 50% coverage, 21.33 to 21.33 ft
+  LONE reading 2021-09-02 02:00 (21.95 ft): whole break 09-02 01:30 -> 09-02 02:30 (60 min); live inside: 1 readings, about 50% coverage, 21.37 to 21.37 ft
+  LONE reading 2021-09-02 02:30 (21.97 ft): whole break 09-02 02:00 -> 09-02 03:00 (60 min); live inside: 1 readings, about 50% coverage, 21.39 to 21.39 ft
+  LONE reading 2021-09-02 03:00 (21.98 ft): whole break 09-02 02:30 -> 09-02 03:30 (60 min); live inside: 1 readings, about 50% coverage, 21.40 to 21.40 ft
+  LONE reading 2021-09-02 03:30 (21.98 ft): whole break 09-02 03:00 -> 09-02 04:00 (60 min); live inside: 1 readings, about 50% coverage, 21.40 to 21.40 ft
+  LONE reading 2021-09-02 04:00 (22.00 ft): whole break 09-02 03:30 -> 09-02 04:30 (60 min); live inside: 1 readings, about 50% coverage, 21.42 to 21.42 ft
+  LONE reading 2021-09-02 04:30 (22.00 ft): whole break 09-02 04:00 -> 09-02 05:00 (60 min); live inside: 1 readings, about 50% coverage, 21.42 to 21.42 ft
+  LONE reading 2021-09-02 05:00 (22.01 ft): whole break 09-02 04:30 -> 09-02 05:30 (60 min); live inside: 1 readings, about 50% coverage, 21.43 to 21.43 ft
+  LONE reading 2021-09-02 05:30 (22.00 ft): whole break 09-02 05:00 -> 09-02 06:00 (60 min); live inside: 1 readings, about 50% coverage, 21.42 to 21.42 ft
+  LONE reading 2021-09-02 06:00 (22.01 ft): whole break 09-02 05:30 -> 09-02 06:30 (60 min); live inside: 1 readings, about 50% coverage, 21.43 to 21.43 ft
+  LONE reading 2021-09-02 06:30 (22.01 ft): whole break 09-02 06:00 -> 09-02 07:00 (60 min); live inside: 1 readings, about 50% coverage, 21.43 to 21.43 ft
+  LONE reading 2021-09-02 07:00 (22.02 ft): whole break 09-02 06:30 -> 09-02 07:30 (60 min); live inside: 1 readings, about 50% coverage, 21.44 to 21.44 ft
+  LONE reading 2021-09-02 07:30 (22.02 ft): whole break 09-02 07:00 -> 09-02 08:00 (60 min); live inside: 1 readings, about 50% coverage, 21.44 to 21.44 ft
+  LONE reading 2021-09-02 08:00 (22.03 ft): whole break 09-02 07:30 -> 09-02 08:30 (60 min); live inside: 1 readings, about 50% coverage, 21.45 to 21.45 ft
+  LONE reading 2021-09-02 08:30 (22.03 ft): whole break 09-02 08:00 -> 09-02 09:00 (60 min); live inside: 1 readings, about 50% coverage, 21.45 to 21.45 ft
+  LONE reading 2021-09-02 09:00 (22.03 ft): whole break 09-02 08:30 -> 09-02 09:30 (60 min); live inside: 1 readings, about 50% coverage, 21.45 to 21.45 ft
+  LONE reading 2021-09-02 09:30 (22.03 ft): whole break 09-02 09:00 -> 09-02 10:00 (60 min); live inside: 1 readings, about 50% coverage, 21.45 to 21.45 ft
+  LONE reading 2021-09-02 10:00 (22.03 ft): whole break 09-02 09:30 -> 09-02 10:30 (60 min); live inside: 1 readings, about 50% coverage, 21.45 to 21.45 ft
+  LONE reading 2021-09-02 10:30 (22.04 ft): whole break 09-02 10:00 -> 09-02 11:00 (60 min); live inside: 1 readings, about 50% coverage, 21.46 to 21.46 ft
+  LONE reading 2021-09-02 11:00 (22.05 ft): whole break 09-02 10:30 -> 09-02 11:30 (60 min); live inside: 1 readings, about 50% coverage, 21.47 to 21.47 ft
+  LONE reading 2021-09-02 11:30 (22.05 ft): whole break 09-02 11:00 -> 09-02 12:00 (60 min); live inside: 1 readings, about 50% coverage, 21.47 to 21.47 ft
+  LONE reading 2021-09-02 12:00 (22.06 ft): whole break 09-02 11:30 -> 09-02 12:30 (60 min); live inside: 1 readings, about 50% coverage, 21.48 to 21.48 ft
+  LONE reading 2021-09-02 12:30 (22.06 ft): whole break 09-02 12:00 -> 09-02 13:00 (60 min); live inside: 1 readings, about 50% coverage, 21.48 to 21.48 ft
+  LONE reading 2021-09-02 13:00 (22.05 ft): whole break 09-02 12:30 -> 09-02 13:30 (60 min); live inside: 1 readings, about 50% coverage, 21.47 to 21.47 ft
+  LONE reading 2021-09-02 13:30 (22.06 ft): whole break 09-02 13:00 -> 09-02 14:00 (60 min); live inside: 1 readings, about 50% coverage, 21.48 to 21.48 ft
+  LONE reading 2021-09-02 14:00 (22.06 ft): whole break 09-02 13:30 -> 09-02 14:30 (60 min); live inside: 1 readings, about 50% coverage, 21.48 to 21.48 ft
+  LONE reading 2021-09-02 14:30 (22.05 ft): whole break 09-02 14:00 -> 09-02 15:00 (60 min); live inside: 1 readings, about 50% coverage, 21.47 to 21.47 ft
+  LONE reading 2021-09-02 15:00 (22.06 ft): whole break 09-02 14:30 -> 09-02 15:30 (60 min); live inside: 1 readings, about 50% coverage, 21.48 to 21.48 ft
+  LONE reading 2021-09-02 15:30 (22.05 ft): whole break 09-02 15:00 -> 09-02 16:00 (60 min); live inside: 1 readings, about 50% coverage, 21.47 to 21.47 ft
+  LONE reading 2021-09-02 16:00 (22.05 ft): whole break 09-02 15:30 -> 09-02 16:30 (60 min); live inside: 1 readings, about 50% coverage, 21.47 to 21.47 ft
+  LONE reading 2021-09-02 16:30 (22.05 ft): whole break 09-02 16:00 -> 09-02 17:00 (60 min); live inside: 1 readings, about 50% coverage, 21.47 to 21.47 ft
+  LONE reading 2021-09-02 17:00 (22.06 ft): whole break 09-02 16:30 -> 09-02 18:00 (90 min); live inside: 2 readings, about 67% coverage, -167.04 to 21.47 ft
+  LONE reading 2021-09-02 18:00 (22.03 ft): whole break 09-02 17:00 -> 09-02 18:30 (90 min); live inside: 2 readings, about 67% coverage, -167.04 to 21.45 ft
+  LONE reading 2021-09-02 18:30 (22.04 ft): whole break 09-02 18:00 -> 09-02 19:00 (60 min); live inside: 1 readings, about 50% coverage, 21.46 to 21.46 ft
+  LONE reading 2021-09-02 19:00 (22.03 ft): whole break 09-02 18:30 -> 09-02 19:30 (60 min); live inside: 1 readings, about 50% coverage, 21.45 to 21.45 ft
+  LONE reading 2021-09-02 19:30 (22.03 ft): whole break 09-02 19:00 -> 09-02 20:00 (60 min); live inside: 1 readings, about 50% coverage, 21.45 to 21.45 ft
+  LONE reading 2021-09-02 20:00 (22.02 ft): whole break 09-02 19:30 -> 09-02 20:30 (60 min); live inside: 1 readings, about 50% coverage, 21.44 to 21.44 ft
+  LONE reading 2021-09-02 20:30 (22.03 ft): whole break 09-02 20:00 -> 09-02 21:00 (60 min); live inside: 1 readings, about 50% coverage, 21.45 to 21.45 ft
+  LONE reading 2021-09-02 21:00 (22.03 ft): whole break 09-02 20:30 -> 09-02 21:30 (60 min); live inside: 1 readings, about 50% coverage, 21.45 to 21.45 ft
+  LONE reading 2021-09-02 21:30 (22.03 ft): whole break 09-02 21:00 -> 09-02 22:00 (60 min); live inside: 1 readings, about 50% coverage, 21.45 to 21.45 ft
+  LONE reading 2021-09-02 22:00 (22.02 ft): whole break 09-02 21:30 -> 09-02 22:30 (60 min); live inside: 1 readings, about 50% coverage, 21.44 to 21.44 ft
+  LONE reading 2021-09-02 22:30 (22.03 ft): whole break 09-02 22:00 -> 09-02 23:00 (60 min); live inside: 1 readings, about 50% coverage, 21.45 to 21.45 ft
+  LONE reading 2021-09-02 23:00 (22.02 ft): whole break 09-02 22:30 -> 09-02 23:30 (60 min); live inside: 1 readings, about 50% coverage, 21.44 to 21.44 ft
+  LONE reading 2021-09-02 23:30 (22.02 ft): whole break 09-02 23:00 -> 09-03 00:00 (60 min); live inside: 1 readings, about 50% coverage, 21.44 to 21.44 ft
+  LONE reading 2021-09-03 00:00 (22.01 ft): whole break 09-02 23:30 -> 09-03 00:30 (60 min); live inside: 1 readings, about 50% coverage, 21.43 to 21.43 ft
+  LONE reading 2021-09-03 00:30 (22.01 ft): whole break 09-03 00:00 -> 09-03 01:00 (60 min); live inside: 1 readings, about 50% coverage, 21.43 to 21.43 ft
+  LONE reading 2021-09-03 01:00 (22.02 ft): whole break 09-03 00:30 -> 09-03 01:30 (60 min); live inside: 1 readings, about 50% coverage, 21.44 to 21.44 ft
+  LONE reading 2021-09-03 01:30 (22.02 ft): whole break 09-03 01:00 -> 09-03 02:00 (60 min); live inside: 1 readings, about 50% coverage, 21.44 to 21.44 ft
+  LONE reading 2021-09-03 02:00 (22.01 ft): whole break 09-03 01:30 -> 09-03 02:30 (60 min); live inside: 1 readings, about 50% coverage, 21.43 to 21.43 ft
+  LONE reading 2021-09-03 02:30 (22.02 ft): whole break 09-03 02:00 -> 09-03 03:00 (60 min); live inside: 1 readings, about 50% coverage, 21.44 to 21.44 ft
+  LONE reading 2021-09-03 03:00 (22.02 ft): whole break 09-03 02:30 -> 09-03 03:30 (60 min); live inside: 1 readings, about 50% coverage, 21.44 to 21.44 ft
+  LONE reading 2021-09-03 03:30 (22.02 ft): whole break 09-03 03:00 -> 09-03 04:00 (60 min); live inside: 1 readings, about 50% coverage, 21.44 to 21.44 ft
+  LONE reading 2021-09-03 04:00 (22.04 ft): whole break 09-03 03:30 -> 09-03 04:30 (60 min); live inside: 1 readings, about 50% coverage, 21.46 to 21.46 ft
+  LONE reading 2021-09-03 04:30 (22.02 ft): whole break 09-03 04:00 -> 09-03 05:00 (60 min); live inside: 1 readings, about 50% coverage, 21.45 to 21.45 ft
+  LONE reading 2021-09-03 05:00 (22.02 ft): whole break 09-03 04:30 -> 09-03 05:30 (60 min); live inside: 1 readings, about 50% coverage, 21.45 to 21.45 ft
+  LONE reading 2021-09-03 05:30 (22.02 ft): whole break 09-03 05:00 -> 09-03 06:00 (60 min); live inside: 1 readings, about 50% coverage, 21.45 to 21.45 ft
+  LONE reading 2021-09-03 06:00 (22.02 ft): whole break 09-03 05:30 -> 09-03 06:30 (60 min); live inside: 1 readings, about 50% coverage, 21.45 to 21.45 ft
+  LONE reading 2021-09-03 06:30 (22.02 ft): whole break 09-03 06:00 -> 09-03 07:00 (60 min); live inside: 1 readings, about 50% coverage, 21.45 to 21.45 ft
+  LONE reading 2021-09-03 07:00 (22.01 ft): whole break 09-03 06:30 -> 09-03 07:30 (60 min); live inside: 1 readings, about 50% coverage, 21.44 to 21.44 ft
+  LONE reading 2021-09-03 07:30 (22.01 ft): whole break 09-03 07:00 -> 09-03 08:00 (60 min); live inside: 1 readings, about 50% coverage, 21.44 to 21.44 ft
+  LONE reading 2021-09-03 08:00 (22.01 ft): whole break 09-03 07:30 -> 09-03 08:30 (60 min); live inside: 1 readings, about 50% coverage, 21.44 to 21.44 ft
+  LONE reading 2021-09-03 08:30 (22.00 ft): whole break 09-03 08:00 -> 09-03 09:00 (60 min); live inside: 1 readings, about 50% coverage, 21.43 to 21.43 ft
+  LONE reading 2021-09-03 09:00 (22.00 ft): whole break 09-03 08:30 -> 09-03 09:30 (60 min); live inside: 1 readings, about 50% coverage, 21.43 to 21.43 ft
+  LONE reading 2021-09-03 09:30 (22.00 ft): whole break 09-03 09:00 -> 09-03 10:00 (60 min); live inside: 1 readings, about 50% coverage, 21.43 to 21.43 ft
+  LONE reading 2021-09-03 10:00 (22.00 ft): whole break 09-03 09:30 -> 09-03 10:30 (60 min); live inside: 1 readings, about 50% coverage, 21.43 to 21.43 ft
+  LONE reading 2021-09-03 10:30 (21.99 ft): whole break 09-03 10:00 -> 09-03 11:00 (60 min); live inside: 1 readings, about 50% coverage, 21.42 to 21.42 ft
+  LONE reading 2021-09-03 11:00 (22.00 ft): whole break 09-03 10:30 -> 09-03 11:30 (60 min); live inside: 1 readings, about 50% coverage, 21.43 to 21.43 ft
+  LONE reading 2021-09-03 11:30 (22.00 ft): whole break 09-03 11:00 -> 09-03 12:00 (60 min); live inside: 1 readings, about 50% coverage, 21.43 to 21.43 ft
+  LONE reading 2021-09-03 12:00 (21.99 ft): whole break 09-03 11:30 -> 09-03 12:30 (60 min); live inside: 1 readings, about 50% coverage, 21.42 to 21.42 ft
+  LONE reading 2021-09-03 12:30 (21.99 ft): whole break 09-03 12:00 -> 09-03 14:00 (120 min); live inside: 3 readings, about 75% coverage, 21.41 to 21.42 ft
+  LONE reading 2021-09-03 14:00 (21.97 ft): whole break 09-03 12:30 -> 09-03 14:30 (120 min); live inside: 3 readings, about 75% coverage, 21.40 to 21.41 ft
+  LONE reading 2021-09-03 14:30 (21.97 ft): whole break 09-03 14:00 -> 09-03 15:00 (60 min); live inside: 1 readings, about 50% coverage, 21.40 to 21.40 ft
+  LONE reading 2021-09-03 15:00 (21.97 ft): whole break 09-03 14:30 -> 09-03 15:30 (60 min); live inside: 1 readings, about 50% coverage, 21.40 to 21.40 ft
+  LONE reading 2021-09-03 15:30 (21.95 ft): whole break 09-03 15:00 -> 09-03 16:00 (60 min); live inside: 1 readings, about 50% coverage, 21.38 to 21.38 ft
+  LONE reading 2021-09-03 16:00 (21.95 ft): whole break 09-03 15:30 -> 09-03 16:30 (60 min); live inside: 1 readings, about 50% coverage, 21.38 to 21.38 ft
+  LONE reading 2021-09-03 16:30 (21.95 ft): whole break 09-03 16:00 -> 09-03 17:00 (60 min); live inside: 1 readings, about 50% coverage, 21.38 to 21.38 ft
+  LONE reading 2021-09-03 17:00 (21.95 ft): whole break 09-03 16:30 -> 09-03 17:30 (60 min); live inside: 1 readings, about 50% coverage, 21.38 to 21.38 ft
+  LONE reading 2021-09-03 17:30 (21.95 ft): whole break 09-03 17:00 -> 09-03 18:00 (60 min); live inside: 1 readings, about 50% coverage, 21.38 to 21.38 ft
+  LONE reading 2021-09-03 18:00 (21.94 ft): whole break 09-03 17:30 -> 09-03 18:30 (60 min); live inside: 1 readings, about 50% coverage, 21.37 to 21.37 ft
+  LONE reading 2021-09-03 18:30 (21.95 ft): whole break 09-03 18:00 -> 09-03 19:00 (60 min); live inside: 1 readings, about 50% coverage, 21.38 to 21.38 ft
+  LONE reading 2021-09-03 19:00 (21.94 ft): whole break 09-03 18:30 -> 09-03 19:30 (60 min); live inside: 1 readings, about 50% coverage, 21.37 to 21.37 ft
+  LONE reading 2021-09-03 19:30 (21.95 ft): whole break 09-03 19:00 -> 09-03 20:00 (60 min); live inside: 1 readings, about 50% coverage, 21.38 to 21.38 ft
+  LONE reading 2021-09-03 20:00 (21.94 ft): whole break 09-03 19:30 -> 09-03 20:30 (60 min); live inside: 1 readings, about 50% coverage, 21.37 to 21.37 ft
+  LONE reading 2021-09-03 20:30 (21.94 ft): whole break 09-03 20:00 -> 09-03 21:00 (60 min); live inside: 1 readings, about 50% coverage, 21.37 to 21.37 ft
+  LONE reading 2021-09-03 21:00 (21.93 ft): whole break 09-03 20:30 -> 09-03 21:30 (60 min); live inside: 1 readings, about 50% coverage, 21.36 to 21.36 ft
+  LONE reading 2021-09-03 21:30 (21.95 ft): whole break 09-03 21:00 -> 09-03 22:00 (60 min); live inside: 1 readings, about 50% coverage, 21.38 to 21.38 ft
+  LONE reading 2021-09-03 22:00 (21.96 ft): whole break 09-03 21:30 -> 09-03 22:30 (60 min); live inside: 1 readings, about 50% coverage, 21.39 to 21.39 ft
+  LONE reading 2021-09-03 22:30 (21.90 ft): whole break 09-03 22:00 -> 09-03 23:00 (60 min); live inside: 1 readings, about 50% coverage, 21.33 to 21.33 ft
+  LONE reading 2021-09-03 23:00 (21.95 ft): whole break 09-03 22:30 -> 09-03 23:30 (60 min); live inside: 1 readings, about 50% coverage, 21.38 to 21.38 ft
+  LONE reading 2021-09-03 23:30 (21.95 ft): whole break 09-03 23:00 -> 09-04 00:00 (60 min); live inside: 1 readings, about 50% coverage, 21.38 to 21.38 ft
+  LONE reading 2021-09-04 00:00 (21.93 ft): whole break 09-03 23:30 -> 09-04 00:30 (60 min); live inside: 1 readings, about 50% coverage, 21.36 to 21.36 ft
+  LONE reading 2021-09-04 00:30 (21.92 ft): whole break 09-04 00:00 -> 09-04 01:00 (60 min); live inside: 1 readings, about 50% coverage, 21.35 to 21.35 ft
+  LONE reading 2021-09-04 01:00 (21.95 ft): whole break 09-04 00:30 -> 09-04 01:30 (60 min); live inside: 1 readings, about 50% coverage, 21.38 to 21.38 ft
+  LONE reading 2021-09-04 01:30 (21.94 ft): whole break 09-04 01:00 -> 09-04 02:00 (60 min); live inside: 1 readings, about 50% coverage, 21.37 to 21.37 ft
+  LONE reading 2021-09-04 02:00 (21.96 ft): whole break 09-04 01:30 -> 09-04 02:30 (60 min); live inside: 1 readings, about 50% coverage, 21.39 to 21.39 ft
+  LONE reading 2021-09-04 02:30 (21.97 ft): whole break 09-04 02:00 -> 09-04 03:00 (60 min); live inside: 1 readings, about 50% coverage, 21.40 to 21.40 ft
+  LONE reading 2021-09-04 03:00 (21.96 ft): whole break 09-04 02:30 -> 09-04 03:30 (60 min); live inside: 1 readings, about 50% coverage, 21.39 to 21.39 ft
+  LONE reading 2021-09-04 03:30 (21.99 ft): whole break 09-04 03:00 -> 09-04 04:00 (60 min); live inside: 1 readings, about 50% coverage, 21.42 to 21.42 ft
+  LONE reading 2021-09-04 04:00 (21.99 ft): whole break 09-04 03:30 -> 09-04 04:30 (60 min); live inside: 1 readings, about 50% coverage, 21.42 to 21.42 ft
+  LONE reading 2021-09-04 04:30 (21.99 ft): whole break 09-04 04:00 -> 09-04 05:00 (60 min); live inside: 1 readings, about 50% coverage, 21.42 to 21.42 ft
+  LONE reading 2021-09-04 05:00 (21.98 ft): whole break 09-04 04:30 -> 09-04 05:30 (60 min); live inside: 1 readings, about 50% coverage, 21.41 to 21.41 ft
+  LONE reading 2021-09-04 05:30 (22.00 ft): whole break 09-04 05:00 -> 09-04 06:00 (60 min); live inside: 1 readings, about 50% coverage, 21.43 to 21.43 ft
+  LONE reading 2021-09-04 06:00 (21.99 ft): whole break 09-04 05:30 -> 09-04 06:30 (60 min); live inside: 1 readings, about 50% coverage, 21.42 to 21.42 ft
+  LONE reading 2021-09-04 06:30 (21.99 ft): whole break 09-04 06:00 -> 09-04 07:00 (60 min); live inside: 1 readings, about 50% coverage, 21.42 to 21.42 ft
+  LONE reading 2021-09-04 07:00 (21.99 ft): whole break 09-04 06:30 -> 09-04 07:30 (60 min); live inside: 1 readings, about 50% coverage, 21.42 to 21.42 ft
+  LONE reading 2021-09-04 07:30 (22.00 ft): whole break 09-04 07:00 -> 09-04 08:00 (60 min); live inside: 1 readings, about 50% coverage, 21.43 to 21.43 ft
+  LONE reading 2021-09-04 08:00 (22.00 ft): whole break 09-04 07:30 -> 09-04 08:30 (60 min); live inside: 1 readings, about 50% coverage, 21.43 to 21.43 ft
+  LONE reading 2021-09-04 08:30 (22.00 ft): whole break 09-04 08:00 -> 09-04 09:00 (60 min); live inside: 1 readings, about 50% coverage, 21.43 to 21.43 ft
+  LONE reading 2021-09-04 09:00 (22.00 ft): whole break 09-04 08:30 -> 09-04 09:30 (60 min); live inside: 1 readings, about 50% coverage, 21.43 to 21.43 ft
+  LONE reading 2021-09-04 09:30 (22.00 ft): whole break 09-04 09:00 -> 09-04 10:00 (60 min); live inside: 1 readings, about 50% coverage, 21.43 to 21.43 ft
+  LONE reading 2021-09-04 10:00 (22.01 ft): whole break 09-04 09:30 -> 09-04 10:30 (60 min); live inside: 1 readings, about 50% coverage, 21.44 to 21.44 ft
+  LONE reading 2021-09-04 10:30 (22.01 ft): whole break 09-04 10:00 -> 09-04 11:00 (60 min); live inside: 1 readings, about 50% coverage, 21.44 to 21.44 ft
+  LONE reading 2021-09-04 11:00 (22.01 ft): whole break 09-04 10:30 -> 09-04 11:30 (60 min); live inside: 1 readings, about 50% coverage, 21.44 to 21.44 ft
+  LONE reading 2021-09-04 11:30 (22.02 ft): whole break 09-04 11:00 -> 09-04 12:00 (60 min); live inside: 1 readings, about 50% coverage, 21.45 to 21.45 ft
+  LONE reading 2021-09-04 12:00 (22.02 ft): whole break 09-04 11:30 -> 09-04 12:30 (60 min); live inside: 1 readings, about 50% coverage, 21.45 to 21.45 ft
+  LONE reading 2021-09-04 12:30 (22.02 ft): whole break 09-04 12:00 -> 09-04 13:00 (60 min); live inside: 1 readings, about 50% coverage, 21.45 to 21.45 ft
+  LONE reading 2021-09-04 13:00 (22.02 ft): whole break 09-04 12:30 -> 09-04 13:30 (60 min); live inside: 1 readings, about 50% coverage, 21.45 to 21.45 ft
+  LONE reading 2021-09-04 13:30 (22.02 ft): whole break 09-04 13:00 -> 09-04 14:00 (60 min); live inside: 1 readings, about 50% coverage, 21.45 to 21.45 ft
+  LONE reading 2021-09-04 14:00 (22.02 ft): whole break 09-04 13:30 -> 09-04 14:30 (60 min); live inside: 1 readings, about 50% coverage, 21.45 to 21.45 ft
+  LONE reading 2021-09-04 14:30 (22.00 ft): whole break 09-04 14:00 -> 09-04 15:00 (60 min); live inside: 1 readings, about 50% coverage, 21.43 to 21.43 ft
+  LONE reading 2021-09-04 15:00 (22.02 ft): whole break 09-04 14:30 -> 09-04 15:30 (60 min); live inside: 1 readings, about 50% coverage, 21.45 to 21.45 ft
+  LONE reading 2021-09-04 15:30 (22.00 ft): whole break 09-04 15:00 -> 09-04 16:00 (60 min); live inside: 1 readings, about 50% coverage, 21.43 to 21.43 ft
+  LONE reading 2021-09-04 16:00 (21.99 ft): whole break 09-04 15:30 -> 09-04 16:30 (60 min); live inside: 1 readings, about 50% coverage, 21.42 to 21.42 ft
+  LONE reading 2021-09-04 16:30 (22.01 ft): whole break 09-04 16:00 -> 09-04 17:00 (60 min); live inside: 1 readings, about 50% coverage, 21.44 to 21.44 ft
+  LONE reading 2021-09-04 17:00 (22.00 ft): whole break 09-04 16:30 -> 09-04 17:30 (60 min); live inside: 1 readings, about 50% coverage, 21.43 to 21.43 ft
+  LONE reading 2021-09-04 17:30 (22.00 ft): whole break 09-04 17:00 -> 09-04 18:00 (60 min); live inside: 1 readings, about 50% coverage, 21.43 to 21.43 ft
+  LONE reading 2021-09-04 18:00 (22.00 ft): whole break 09-04 17:30 -> 09-04 18:30 (60 min); live inside: 1 readings, about 50% coverage, 21.43 to 21.43 ft
+  LONE reading 2021-09-04 18:30 (22.00 ft): whole break 09-04 18:00 -> 09-04 19:00 (60 min); live inside: 1 readings, about 50% coverage, 21.43 to 21.43 ft
+  LONE reading 2021-09-04 19:00 (22.01 ft): whole break 09-04 18:30 -> 09-04 19:30 (60 min); live inside: 1 readings, about 50% coverage, 21.44 to 21.44 ft
+  LONE reading 2021-09-04 19:30 (22.00 ft): whole break 09-04 19:00 -> 09-04 20:00 (60 min); live inside: 1 readings, about 50% coverage, 21.43 to 21.43 ft
+  LONE reading 2021-09-04 20:00 (22.00 ft): whole break 09-04 19:30 -> 09-04 20:30 (60 min); live inside: 1 readings, about 50% coverage, 21.43 to 21.43 ft
+  LONE reading 2021-09-04 20:30 (22.00 ft): whole break 09-04 20:00 -> 09-04 21:00 (60 min); live inside: 1 readings, about 50% coverage, 21.43 to 21.43 ft
+  LONE reading 2021-09-04 21:00 (21.97 ft): whole break 09-04 20:30 -> 09-04 21:30 (60 min); live inside: 1 readings, about 50% coverage, 21.40 to 21.40 ft
+  LONE reading 2021-09-04 21:30 (22.01 ft): whole break 09-04 21:00 -> 09-04 22:00 (60 min); live inside: 1 readings, about 50% coverage, 21.44 to 21.44 ft
+  LONE reading 2021-09-04 22:00 (22.01 ft): whole break 09-04 21:30 -> 09-04 22:30 (60 min); live inside: 1 readings, about 50% coverage, 21.44 to 21.44 ft
+  LONE reading 2021-09-04 22:30 (21.98 ft): whole break 09-04 22:00 -> 09-04 23:00 (60 min); live inside: 1 readings, about 50% coverage, 21.41 to 21.41 ft
+  LONE reading 2021-09-04 23:00 (22.01 ft): whole break 09-04 22:30 -> 09-04 23:30 (60 min); live inside: 1 readings, about 50% coverage, 21.44 to 21.44 ft
+  LONE reading 2021-09-04 23:30 (22.01 ft): whole break 09-04 23:00 -> 09-05 00:00 (60 min); live inside: 1 readings, about 50% coverage, 21.44 to 21.44 ft
+  off chart: 1 reading(s) above the chart, first 547.81 ft at 2021-08-28 16:30 UTC
+  off chart: 8 reading(s) below the chart, first -144.38 ft at 2021-08-28 16:00 UTC
+c073  2022_december_2023_january_ca_flood  11253310
+  archive: 2023-01-09 14:15 -> 2023-01-09 19:15 UTC (300 min)
+  archive: 2023-01-09 19:15 -> 2023-01-12 01:30 UTC (3255 min)
+  archive: first reading 2022-12-26 00:00, last reading 2023-01-17 13:15 UTC
+  archive: NO readings after 2023-01-17 13:15 until the window ends 2023-01-19 00:00 UTC
+  live   : 2023-01-17 10:30 -> 2023-01-17 11:45 UTC (75 min)
+  live   : first reading 2022-12-26 00:00, last reading 2023-01-18 23:45 UTC
+  live inside archive gap starting 2023-01-09 14:15: 19 readings, about 95% coverage, 2.91 to 8.10 ft (highest at 2023-01-09 19:00)
+  live inside archive gap starting 2023-01-09 19:15: 216 readings, about 100% coverage, 3.27 to 7.68 ft (highest at 2023-01-09 19:45)
+  live inside archive gap starting 2023-01-17 13:15: 138 readings, about 99% coverage, 1.12 to 1.55 ft (highest at 2023-01-17 13:45)
+  live   : range 0.20 to 8.19 ft (highest at 2023-01-09 19:15 UTC); archive max 5.69 ft
+  LONE reading 2023-01-09 19:15 (5.69 ft): whole break 01-09 14:15 -> 01-12 01:30 (3555 min); live inside: 236 readings, about 100% coverage, 2.91 to 8.19 ft
+c074  2017_irma  02290928
+  archive: 2017-09-10 23:30 -> 2017-09-27 20:30 UTC (24300 min)
+  archive: first reading 2017-09-07 00:00, last reading 2017-10-02 00:00 UTC
+  live   : NO LIVE VALUES (no NWS ID)
+c075  2017_irma  02270000
+  archive: 2017-09-11 01:15 -> 2017-09-11 02:15 UTC (60 min)
+  archive: first reading 2017-09-07 00:00, last reading 2017-10-02 00:00 UTC
+  live   : 2017-09-08 07:15 -> 2017-09-08 08:30 UTC (75 min)
+  live   : 2017-09-15 17:15 -> 2017-09-15 18:30 UTC (75 min)
+  live   : 2017-09-25 23:15 -> 2017-09-26 00:30 UTC (75 min)
+  live   : first reading 2017-09-07 00:00, last reading 2017-10-01 23:45 UTC
+  live inside archive gap starting 2017-09-11 01:15: 3 readings, about 75% coverage, 9.91 to 9.94 ft (highest at 2017-09-11 01:45)
+  live   : range 6.45 to 10.35 ft (highest at 2017-09-11 05:45 UTC); archive max 10.35 ft

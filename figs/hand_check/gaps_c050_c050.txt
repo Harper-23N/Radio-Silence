@@ -1,0 +1,6 @@
+c050  2022_ian  02294290
+  archive: 2022-09-30 16:15 -> 2022-10-03 15:45 UTC (4290 min)
+  archive: first reading 2022-09-23 00:00, last reading 2022-10-10 00:00 UTC
+  live   : first reading 2022-09-23 00:00, last reading 2022-10-09 23:45 UTC
+  live inside archive gap starting 2022-09-30 16:15: 285 readings, about 100% coverage, 14.69 to 14.69 ft (highest at 2022-09-30 16:30)
+  live   : range 12.94 to 18.39 ft (highest at 2022-09-29 03:15 UTC); archive max 14.71 ft

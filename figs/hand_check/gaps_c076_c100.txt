@@ -1,0 +1,334 @@
+c076  2022_ian  02299482
+  archive: 2022-09-28 20:30 -> 2022-09-29 01:00 UTC (270 min)
+  archive: 2022-09-29 07:15 -> 2022-09-29 08:15 UTC (60 min)
+  archive: 2022-09-29 09:30 -> 2022-09-29 13:15 UTC (225 min)
+  archive: 2022-09-29 13:15 -> 2022-10-01 02:45 UTC (2250 min)
+  archive: 2022-10-01 14:30 -> 2022-10-01 17:15 UTC (165 min)
+  archive: 2022-10-02 00:15 -> 2022-10-02 01:30 UTC (75 min)
+  archive: 2022-10-02 01:30 -> 2022-10-02 09:30 UTC (480 min)
+  archive: 2022-10-02 15:15 -> 2022-10-02 16:15 UTC (60 min)
+  archive: first reading 2022-09-23 00:00, last reading 2022-10-10 00:00 UTC
+  live   : 2022-09-28 20:30 -> 2022-09-29 01:00 UTC (270 min)
+  live   : 2022-09-29 07:15 -> 2022-09-29 08:15 UTC (60 min)
+  live   : 2022-09-29 09:30 -> 2022-09-29 13:15 UTC (225 min)
+  live   : 2022-09-29 13:15 -> 2022-10-01 02:45 UTC (2250 min)
+  live   : 2022-10-01 14:30 -> 2022-10-01 17:15 UTC (165 min)
+  live   : 2022-10-02 00:15 -> 2022-10-02 01:30 UTC (75 min)
+  live   : 2022-10-02 01:30 -> 2022-10-02 09:30 UTC (480 min)
+  live   : 2022-10-02 15:15 -> 2022-10-02 16:15 UTC (60 min)
+  live   : first reading 2022-09-23 00:00, last reading 2022-10-09 23:45 UTC
+  live inside archive gap starting 2022-09-28 20:30: 0 readings, 0% coverage
+  live inside archive gap starting 2022-09-29 07:15: 0 readings, 0% coverage
+  live inside archive gap starting 2022-09-29 09:30: 0 readings, 0% coverage
+  live inside archive gap starting 2022-09-29 13:15: 0 readings, 0% coverage
+  live inside archive gap starting 2022-10-01 14:30: 0 readings, 0% coverage
+  live inside archive gap starting 2022-10-02 00:15: 0 readings, 0% coverage
+  live inside archive gap starting 2022-10-02 01:30: 0 readings, 0% coverage
+  live inside archive gap starting 2022-10-02 15:15: 0 readings, 0% coverage
+  live   : range 4.02 to 12.56 ft (highest at 2022-09-29 04:00 UTC); archive max 12.56 ft
+  LONE reading 2022-09-29 09:30 (12.35 ft): whole break 09-29 08:45 -> 09-29 13:15 (270 min); live inside: 1 readings, about 6% coverage, 12.35 to 12.35 ft
+  LONE reading 2022-09-29 13:15 (12.15 ft): whole break 09-29 09:30 -> 10-01 02:45 (2475 min); live inside: 1 readings, about 1% coverage, 12.15 to 12.15 ft
+  LONE reading 2022-10-02 01:30 (10.28 ft): whole break 10-02 00:15 -> 10-02 09:30 (555 min); live inside: 1 readings, about 3% coverage, 10.28 to 10.28 ft
+c077  2022_ian  02295013
+  archive: 2022-09-29 01:00 -> 2022-09-29 09:00 UTC (480 min)
+  archive: 2022-09-29 09:00 -> 2022-10-01 18:00 UTC (3420 min)
+  archive: first reading 2022-09-23 00:00, last reading 2022-10-10 00:00 UTC
+  live   : 2022-09-29 02:45 -> 2022-10-01 18:00 UTC (3795 min)
+  live   : 2022-10-02 06:45 -> 2022-10-02 12:00 UTC (315 min)
+  live   : 2022-10-03 00:45 -> 2022-10-03 12:00 UTC (675 min)
+  live   : 2022-10-04 04:45 -> 2022-10-04 12:00 UTC (435 min)
+  live   : 2022-10-05 02:45 -> 2022-10-05 12:00 UTC (555 min)
+  live   : 2022-10-06 03:45 -> 2022-10-06 12:00 UTC (495 min)
+  live   : first reading 2022-09-23 00:00, last reading 2022-10-09 23:45 UTC
+  live inside archive gap starting 2022-09-29 01:00: 7 readings, about 22% coverage, 12.28 to 12.28 ft (highest at 2022-09-29 01:15)
+  live inside archive gap starting 2022-09-29 09:00: 0 readings, 0% coverage
+  live   : range 6.24 to 12.28 ft (highest at 2022-09-29 01:15 UTC); archive max 15.56 ft
+  LONE reading 2022-09-29 09:00 (15.56 ft): whole break 09-29 01:00 -> 10-01 18:00 (3900 min); live inside: 7 readings, about 3% coverage, 12.28 to 12.28 ft
+c078  2022_ian  02291597
+  archive: 2022-09-28 12:00 -> 2022-09-28 13:30 UTC (90 min)
+  archive: 2022-09-28 13:30 -> 2022-09-28 14:30 UTC (60 min)
+  archive: 2022-09-28 14:30 -> 2022-09-28 15:30 UTC (60 min)
+  archive: 2022-09-28 20:15 -> 2022-09-28 22:30 UTC (135 min)
+  archive: 2022-10-01 17:45 -> 2022-10-01 18:45 UTC (60 min)
+  archive: 2022-10-02 13:30 -> 2022-10-03 22:00 UTC (1950 min)
+  archive: first reading 2022-09-23 00:00, last reading 2022-10-10 00:00 UTC
+  live   : first reading 2022-09-23 00:00, last reading 2022-10-09 23:45 UTC
+  live inside archive gap starting 2022-09-28 12:00: 5 readings, about 83% coverage, 1310.71 to 1310.71 ft (highest at 2022-09-28 12:15)
+  live inside archive gap starting 2022-09-28 13:30: 3 readings, about 75% coverage, 1310.71 to 1310.71 ft (highest at 2022-09-28 13:45)
+  live inside archive gap starting 2022-09-28 14:30: 3 readings, about 75% coverage, 1310.71 to 1310.71 ft (highest at 2022-09-28 14:45)
+  live inside archive gap starting 2022-09-28 20:15: 8 readings, about 89% coverage, 1310.71 to 1310.71 ft (highest at 2022-09-28 20:30)
+  live inside archive gap starting 2022-10-01 17:45: 3 readings, about 75% coverage, 1310.71 to 1310.71 ft (highest at 2022-10-01 18:00)
+  live inside archive gap starting 2022-10-02 13:30: 127 readings, about 98% coverage, 6.37 to 1310.71 ft (highest at 2022-10-02 13:45)
+  live   : range 4.54 to 1310.71 ft (highest at 2022-09-28 08:30 UTC); archive max 12.35 ft
+  LONE reading 2022-09-28 11:30 (6.80 ft): whole break 09-28 11:00 -> 09-28 12:00 (60 min); live inside: 3 readings, about 75% coverage, 6.80 to 1310.71 ft
+  LONE reading 2022-09-28 12:00 (6.85 ft): whole break 09-28 11:30 -> 09-28 13:30 (120 min); live inside: 7 readings, about 88% coverage, 6.85 to 1310.71 ft
+  LONE reading 2022-09-28 13:30 (7.97 ft): whole break 09-28 12:00 -> 09-28 14:30 (150 min); live inside: 9 readings, about 90% coverage, 7.97 to 1310.71 ft
+  LONE reading 2022-09-28 14:30 (8.19 ft): whole break 09-28 13:30 -> 09-28 15:30 (120 min); live inside: 7 readings, about 88% coverage, 8.19 to 1310.71 ft
+  LONE reading 2022-09-28 20:15 (11.19 ft): whole break 09-28 19:45 -> 09-28 22:30 (165 min); live inside: 10 readings, about 91% coverage, 11.19 to 1310.71 ft
+  LONE reading 2022-10-01 18:45 (8.31 ft): whole break 10-01 17:45 -> 10-01 19:15 (90 min); live inside: 5 readings, about 83% coverage, 8.31 to 1310.71 ft
+  LONE reading 2022-10-02 08:30 (7.95 ft): whole break 10-02 08:00 -> 10-02 09:00 (60 min); live inside: 3 readings, about 75% coverage, 7.95 to 1310.71 ft
+  LONE reading 2022-10-02 10:00 (7.92 ft): whole break 10-02 09:30 -> 10-02 10:45 (75 min); live inside: 4 readings, about 80% coverage, 7.92 to 1310.71 ft
+  LONE reading 2022-10-02 12:30 (7.87 ft): whole break 10-02 12:00 -> 10-02 13:00 (60 min); live inside: 3 readings, about 75% coverage, 7.87 to 1310.71 ft
+  LONE reading 2022-10-02 13:00 (7.88 ft): whole break 10-02 12:30 -> 10-02 13:30 (60 min); live inside: 3 readings, about 75% coverage, 7.88 to 1310.71 ft
+  LONE reading 2022-10-02 13:30 (7.85 ft): whole break 10-02 13:00 -> 10-03 22:00 (1980 min); live inside: 129 readings, about 98% coverage, 6.37 to 1310.71 ft
+  off chart: 160 reading(s) above the chart, first 1310.71 ft at 2022-09-28 08:30 UTC
+c079  2021_ida  02096846
+  archive: 2021-08-26 13:00 -> 2021-08-26 18:45 UTC (345 min)
+  archive: first reading 2021-08-26 12:30, last reading 2021-09-05 00:00 UTC
+  live   : 2021-09-01 02:45 -> 2021-09-01 04:00 UTC (75 min)
+  live   : 2021-09-01 10:45 -> 2021-09-01 12:00 UTC (75 min)
+  live   : first reading 2021-08-27 13:00, last reading 2021-09-04 23:45 UTC
+  live inside archive gap starting 2021-08-26 13:00: 0 readings, 0% coverage
+  live   : range 1.08 to 1.21 ft (highest at 2021-09-02 09:30 UTC); archive max 1.21 ft
+  LONE reading 2021-08-26 13:00 (1.17 ft): whole break 08-26 12:30 -> 08-26 18:45 (375 min); live inside: 0 readings
+c080  2018_florence  03187500
+  archive: 2018-09-13 15:00 -> 2018-09-13 16:00 UTC (60 min)
+  archive: 2018-09-20 11:45 -> 2018-09-20 12:45 UTC (60 min)
+  archive: 2018-09-21 00:30 -> 2018-09-21 01:45 UTC (75 min)
+  archive: 2018-09-21 11:30 -> 2018-09-21 13:00 UTC (90 min)
+  archive: 2018-09-22 03:30 -> 2018-09-22 04:45 UTC (75 min)
+  archive: 2018-09-22 11:30 -> 2018-09-22 13:00 UTC (90 min)
+  archive: 2018-09-22 23:30 -> 2018-09-23 00:45 UTC (75 min)
+  archive: 2018-09-23 07:30 -> 2018-09-23 08:45 UTC (75 min)
+  archive: 2018-09-23 10:15 -> 2018-09-23 11:30 UTC (75 min)
+  archive: 2018-09-24 01:30 -> 2018-09-24 02:45 UTC (75 min)
+  archive: 2018-09-24 11:00 -> 2018-09-24 13:00 UTC (120 min)
+  archive: 2018-09-25 11:00 -> 2018-09-25 12:15 UTC (75 min)
+  archive: 2018-09-26 11:15 -> 2018-09-26 12:15 UTC (60 min)
+  archive: first reading 2018-09-06 00:00, last reading 2018-10-01 00:00 UTC
+  live   : 2018-09-07 22:30 -> 2018-09-07 23:45 UTC (75 min)
+  live   : 2018-09-09 01:30 -> 2018-09-09 03:45 UTC (135 min)
+  live   : 2018-09-09 22:30 -> 2018-09-10 03:45 UTC (315 min)
+  live   : 2018-09-11 01:30 -> 2018-09-11 04:45 UTC (195 min)
+  live   : 2018-09-12 01:30 -> 2018-09-12 06:45 UTC (315 min)
+  live   : 2018-09-12 20:30 -> 2018-09-12 21:45 UTC (75 min)
+  live   : 2018-09-13 14:30 -> 2018-09-13 16:00 UTC (90 min)
+  live   : 2018-09-21 00:30 -> 2018-09-21 01:45 UTC (75 min)
+  live   : 2018-09-22 03:30 -> 2018-09-22 04:45 UTC (75 min)
+  live   : 2018-09-22 23:30 -> 2018-09-23 00:45 UTC (75 min)
+  live   : 2018-09-23 07:30 -> 2018-09-23 08:45 UTC (75 min)
+  live   : 2018-09-24 01:30 -> 2018-09-24 02:45 UTC (75 min)
+  live   : first reading 2018-09-06 00:00, last reading 2018-09-30 23:45 UTC
+  live inside archive gap starting 2018-09-13 15:00: 0 readings, 0% coverage
+  live inside archive gap starting 2018-09-20 11:45: 3 readings, about 75% coverage, 3.80 to 3.86 ft (highest at 2018-09-20 12:00)
+  live inside archive gap starting 2018-09-21 00:30: 0 readings, 0% coverage
+  live inside archive gap starting 2018-09-21 11:30: 5 readings, about 83% coverage, 3.47 to 3.54 ft (highest at 2018-09-21 12:00)
+  live inside archive gap starting 2018-09-22 03:30: 0 readings, 0% coverage
+  live inside archive gap starting 2018-09-22 11:30: 5 readings, about 83% coverage, 3.25 to 3.33 ft (highest at 2018-09-22 12:00)
+  live inside archive gap starting 2018-09-22 23:30: 0 readings, 0% coverage
+  live inside archive gap starting 2018-09-23 07:30: 0 readings, 0% coverage
+  live inside archive gap starting 2018-09-23 10:15: 4 readings, about 80% coverage, 3.16 to 3.18 ft (highest at 2018-09-23 10:30)
+  live inside archive gap starting 2018-09-24 01:30: 0 readings, 0% coverage
+  live inside archive gap starting 2018-09-24 11:00: 7 readings, about 88% coverage, 3.31 to 3.36 ft (highest at 2018-09-24 11:15)
+  live inside archive gap starting 2018-09-25 11:00: 4 readings, about 80% coverage, 3.72 to 3.75 ft (highest at 2018-09-25 11:30)
+  live inside archive gap starting 2018-09-26 11:15: 3 readings, about 75% coverage, 3.76 to 3.80 ft (highest at 2018-09-26 11:30)
+  live   : range 2.48 to 6.29 ft (highest at 2018-09-28 06:00 UTC); archive max 6.21 ft
+  LONE reading 2018-09-23 10:15 (3.15 ft): whole break 09-23 09:45 -> 09-23 11:30 (105 min); live inside: 6 readings, about 86% coverage, 3.15 to 3.18 ft
+  LONE reading 2018-09-23 11:30 (3.14 ft): whole break 09-23 10:15 -> 09-23 12:15 (120 min); live inside: 7 readings, about 88% coverage, 3.14 to 3.18 ft
+  LONE reading 2018-09-28 23:45 (5.06 ft): whole break 09-28 23:00 -> 09-29 00:15 (75 min); live inside: 4 readings, about 80% coverage, 5.06 to 5.16 ft
+  LONE reading 2018-09-29 00:15 (5.03 ft): whole break 09-28 23:45 -> 09-29 00:45 (60 min); live inside: 3 readings, about 75% coverage, 5.03 to 5.11 ft
+  LONE reading 2018-09-29 00:45 (5.02 ft): whole break 09-29 00:15 -> 09-29 01:15 (60 min); live inside: 3 readings, about 75% coverage, 5.02 to 5.06 ft
+c081  2022_ian  02298530
+  archive: 2022-09-28 22:45 -> 2022-09-29 15:00 UTC (975 min)
+  archive: 2022-09-29 15:00 -> 2022-09-30 11:45 UTC (1245 min)
+  archive: first reading 2022-09-23 00:00, last reading 2022-10-10 00:00 UTC
+  live   : first reading 2022-09-23 00:00, last reading 2022-10-09 23:45 UTC
+  live inside archive gap starting 2022-09-28 22:45: 64 readings, about 98% coverage, 58.24 to 58.25 ft (highest at 2022-09-29 00:00)
+  live inside archive gap starting 2022-09-29 15:00: 82 readings, about 99% coverage, 58.25 to 58.26 ft (highest at 2022-09-29 22:45)
+  live   : range 55.36 to 58.26 ft (highest at 2022-09-29 22:45 UTC); archive max 59.64 ft
+  LONE reading 2022-09-29 15:00 (59.64 ft): whole break 09-28 22:45 -> 09-30 11:45 (2220 min); live inside: 147 readings, about 99% coverage, 58.24 to 58.26 ft
+c082  2021_ida  03293510
+  archive: 2021-08-31 23:50 -> 2021-09-01 01:00 UTC (70 min)
+  archive: 2021-09-01 01:50 -> 2021-09-01 04:00 UTC (130 min)
+  archive: first reading 2021-08-26 00:00, last reading 2021-09-05 00:00 UTC
+  live   : 2021-08-31 23:50 -> 2021-09-01 01:00 UTC (70 min)
+  live   : 2021-09-01 01:50 -> 2021-09-01 04:00 UTC (130 min)
+  live   : first reading 2021-08-26 00:00, last reading 2021-09-04 23:50 UTC
+  live inside archive gap starting 2021-08-31 23:50: 0 readings, 0% coverage
+  live inside archive gap starting 2021-09-01 01:50: 0 readings, 0% coverage
+  live   : range 7.53 to 8.46 ft (highest at 2021-09-03 22:40 UTC); archive max 8.46 ft
+c083  2021_ida  0318989690
+  archive: 2021-08-30 11:40 -> 2021-08-31 00:55 UTC (795 min)
+  archive: 2021-08-31 12:15 -> 2021-08-31 22:55 UTC (640 min)
+  archive: 2021-09-01 13:25 -> 2021-09-01 23:55 UTC (630 min)
+  archive: 2021-09-02 12:00 -> 2021-09-03 03:05 UTC (905 min)
+  archive: 2021-09-03 11:10 -> 2021-09-04 06:25 UTC (1155 min)
+  archive: first reading 2021-08-26 00:00, last reading 2021-09-04 11:45 UTC
+  archive: NO readings after 2021-09-04 11:45 until the window ends 2021-09-05 00:00 UTC
+  live   : NO LIVE VALUES (no NWS ID)
+c084  2017_irma  02307668
+  archive: 2017-09-11 02:45 -> 2017-09-11 03:45 UTC (60 min)
+  archive: 2017-09-20 14:00 -> 2017-09-22 22:15 UTC (3375 min)
+  archive: 2017-09-25 18:45 -> 2017-09-25 19:45 UTC (60 min)
+  archive: 2017-09-26 14:15 -> 2017-09-29 23:00 UTC (4845 min)
+  archive: first reading 2017-09-07 00:00, last reading 2017-10-02 00:00 UTC
+  live   : 2017-09-08 07:30 -> 2017-09-08 08:45 UTC (75 min)
+  live   : first reading 2017-09-07 00:00, last reading 2017-10-01 23:45 UTC
+  live inside archive gap starting 2017-09-11 02:45: 3 readings, about 75% coverage, 5.51 to 5.51 ft (highest at 2017-09-11 03:00)
+  live inside archive gap starting 2017-09-20 14:00: 224 readings, about 100% coverage, 1.55 to 1.56 ft (highest at 2017-09-20 14:15)
+  live inside archive gap starting 2017-09-25 18:45: 3 readings, about 75% coverage, 1.56 to 1.56 ft (highest at 2017-09-25 19:00)
+  live inside archive gap starting 2017-09-26 14:15: 322 readings, about 100% coverage, 1.55 to 1.56 ft (highest at 2017-09-26 14:30)
+  live   : range 1.50 to 5.51 ft (highest at 2017-09-11 03:00 UTC); archive max 5.41 ft
+c085  2018_florence  02106500
+  archive: 2018-09-17 09:00 -> 2018-09-18 05:00 UTC (1200 min)
+  archive: 2018-09-18 05:00 -> 2018-09-19 20:00 UTC (2340 min)
+  archive: first reading 2018-09-06 00:00, last reading 2018-10-01 00:00 UTC
+  archive: 1 values are marked ESTIMATED; the plot draws them like measured values
+  live   : 2018-09-17 09:00 -> 2018-09-19 20:00 UTC (3540 min)
+  live   : 2018-09-20 16:00 -> 2018-09-20 17:15 UTC (75 min)
+  live   : first reading 2018-09-06 00:00, last reading 2018-09-30 23:45 UTC
+  live inside archive gap starting 2018-09-17 09:00: 0 readings, 0% coverage
+  live inside archive gap starting 2018-09-18 05:00: 0 readings, 0% coverage
+  live   : range 2.29 to 28.71 ft (highest at 2018-09-17 09:00 UTC); archive max 31.34 ft
+  LONE reading 2018-09-18 05:00 (31.34 ft): whole break 09-17 09:00 -> 09-19 20:00 (3540 min); live inside: 0 readings
+c086  2023_december_east_coast_cyclone  01047000
+  archive: 2023-12-19 00:30 -> 2023-12-19 20:15 UTC (1185 min)
+  archive: first reading 2023-12-14 00:00, last reading 2023-12-27 00:00 UTC
+  live   : 2023-12-19 00:45 -> 2023-12-19 20:15 UTC (1170 min)
+  live   : first reading 2023-12-14 00:00, last reading 2023-12-26 23:45 UTC
+  live inside archive gap starting 2023-12-19 00:30: 1 readings, about 1% coverage, 23.97 to 23.97 ft (highest at 2023-12-19 00:45)
+  live   : range 4.54 to 23.97 ft (highest at 2023-12-19 00:45 UTC); archive max 23.51 ft
+c087  2022_december_2023_january_ca_flood  11143000
+  archive: 2023-01-05 05:15 -> 2023-01-05 07:15 UTC (120 min)
+  archive: first reading 2022-12-26 00:00, last reading 2023-01-19 00:00 UTC
+  live   : first reading 2022-12-26 00:00, last reading 2023-01-18 23:45 UTC
+  live inside archive gap starting 2023-01-05 05:15: 7 readings, about 88% coverage, 6.93 to 7.17 ft (highest at 2023-01-05 07:00)
+  live   : range 4.66 to 12.41 ft (highest at 2023-01-09 17:15 UTC); archive max 12.41 ft
+c088  2021_ida  01472810
+  archive: 2021-09-02 04:15 -> 2021-09-02 05:30 UTC (75 min)
+  archive: 2021-09-02 05:30 -> 2021-09-02 07:00 UTC (90 min)
+  archive: first reading 2021-08-26 00:00, last reading 2021-09-05 00:00 UTC
+  live   : 2021-09-02 04:15 -> 2021-09-02 07:00 UTC (165 min)
+  live   : first reading 2021-08-26 00:00, last reading 2021-09-04 23:45 UTC
+  live inside archive gap starting 2021-09-02 04:15: 0 readings, 0% coverage
+  live inside archive gap starting 2021-09-02 05:30: 0 readings, 0% coverage
+  live   : range 2.76 to 16.07 ft (highest at 2021-09-02 04:15 UTC); archive max 16.88 ft
+  LONE reading 2021-09-02 05:30 (16.88 ft): whole break 09-02 04:15 -> 09-02 07:00 (165 min); live inside: 0 readings
+c089  2021_ida  02143040
+  archive: 2021-08-26 02:30 -> 2021-08-27 14:00 UTC (2130 min)
+  archive: 2021-09-01 23:00 -> 2021-09-02 00:00 UTC (60 min)
+  archive: first reading 2021-08-26 00:00, last reading 2021-09-05 00:00 UTC
+  live   : 2021-08-27 01:30 -> 2021-08-27 02:45 UTC (75 min)
+  live   : first reading 2021-08-26 00:00, last reading 2021-09-04 23:45 UTC
+  live inside archive gap starting 2021-08-26 02:30: 137 readings, about 96% coverage, 1.84 to 2.02 ft (highest at 2021-08-27 08:45)
+  live inside archive gap starting 2021-09-01 23:00: 3 readings, about 75% coverage, 2.13 to 2.18 ft (highest at 2021-09-01 23:45)
+  live   : range 1.71 to 2.18 ft (highest at 2021-09-01 19:15 UTC); archive max 2.14 ft
+  LONE reading 2021-09-02 02:00 (2.03 ft): whole break 09-02 01:30 -> 09-02 02:30 (60 min); live inside: 3 readings, about 75% coverage, 2.03 to 2.10 ft
+  LONE reading 2021-09-02 02:30 (2.00 ft): whole break 09-02 02:00 -> 09-02 03:00 (60 min); live inside: 3 readings, about 75% coverage, 2.00 to 2.07 ft
+c090  2018_florence  02096500
+  archive: 2018-09-17 20:30 -> 2018-09-17 23:15 UTC (165 min)
+  archive: 2018-09-17 23:15 -> 2018-09-18 03:15 UTC (240 min)
+  archive: 2018-09-19 00:15 -> 2018-09-19 06:30 UTC (375 min)
+  archive: first reading 2018-09-06 00:00, last reading 2018-10-01 00:00 UTC
+  live   : 2018-09-17 21:31 -> 2018-09-19 16:15 UTC (2564 min)
+  live   : first reading 2018-09-06 00:00, last reading 2018-09-30 23:45 UTC
+  live inside archive gap starting 2018-09-17 20:30: 5 readings, about 45% coverage, 25.19 to 25.44 ft (highest at 2018-09-17 21:00)
+  live inside archive gap starting 2018-09-17 23:15: 0 readings, 0% coverage
+  live inside archive gap starting 2018-09-19 00:15: 0 readings, 0% coverage
+  live   : range 1.71 to 25.44 ft (highest at 2018-09-17 21:00 UTC); archive max 26.27 ft
+  LONE reading 2018-09-17 23:15 (26.27 ft): whole break 09-17 20:30 -> 09-18 03:15 (405 min); live inside: 5 readings, about 19% coverage, 25.19 to 25.44 ft
+  LONE reading 2018-09-19 00:15 (17.09 ft): whole break 09-18 23:45 -> 09-19 06:30 (405 min); live inside: 0 readings
+c091  2017_irma  02301900
+  archive: 2017-09-11 07:15 -> 2017-09-11 21:15 UTC (840 min)
+  archive: first reading 2017-09-07 00:00, last reading 2017-10-02 00:00 UTC
+  live   : 2017-09-08 07:45 -> 2017-09-08 09:00 UTC (75 min)
+  live   : first reading 2017-09-07 00:00, last reading 2017-10-01 23:45 UTC
+  live inside archive gap starting 2017-09-11 07:15: 55 readings, about 98% coverage, 6.74 to 8.58 ft (highest at 2017-09-11 16:45)
+  live   : range 4.25 to 8.77 ft (highest at 2017-09-11 21:15 UTC); archive max 8.77 ft
+c092  2017_irma  02298170
+  archive: 2017-09-12 01:00 -> 2017-09-12 20:45 UTC (1185 min)
+  archive: 2017-09-23 05:00 -> 2017-09-28 15:45 UTC (7845 min)
+  archive: first reading 2017-09-07 00:00, last reading 2017-10-02 00:00 UTC
+  live   : 2017-09-08 07:00 -> 2017-09-08 08:15 UTC (75 min)
+  live   : 2017-09-11 12:00 -> 2017-09-11 13:15 UTC (75 min)
+  live   : 2017-09-11 15:00 -> 2017-09-12 20:15 UTC (1755 min)
+  live   : 2017-09-23 05:00 -> 2017-09-28 15:00 UTC (7800 min)
+  live   : first reading 2017-09-07 00:00, last reading 2017-10-01 23:45 UTC
+  live inside archive gap starting 2017-09-12 01:00: 2 readings, about 3% coverage, -21.73 to 12.21 ft (highest at 2017-09-12 20:15)
+  live inside archive gap starting 2017-09-23 05:00: 3 readings, about 1% coverage, -5.65 to -5.65 ft (highest at 2017-09-28 15:00)
+  live   : range -21.73 to 25.08 ft (highest at 2017-09-12 20:45 UTC); archive max 25.08 ft
+  off chart: 5 reading(s) below the chart, first 12.21 ft at 2017-09-12 20:15 UTC
+c093  2017_irma  02266495
+  archive: 2017-09-12 10:15 -> 2017-09-16 00:45 UTC (5190 min)
+  archive: first reading 2017-09-07 00:00, last reading 2017-10-02 00:00 UTC
+  live   : NO LIVE VALUES (saved live file has no values in the window)
+c094  2021_ida  03286500
+  archive: 2021-09-01 13:15 -> 2021-09-01 14:15 UTC (60 min)
+  archive: first reading 2021-08-26 00:00, last reading 2021-09-05 00:00 UTC
+  live   : NO LIVE VALUES (saved live file has no values in the window)
+c095  2022_december_2023_january_ca_flood  11161000
+  archive: 2023-01-03 00:00 -> 2023-01-03 01:00 UTC (60 min)
+  archive: 2023-01-03 16:00 -> 2023-01-03 17:00 UTC (60 min)
+  archive: 2023-01-08 03:45 -> 2023-01-08 04:45 UTC (60 min)
+  archive: 2023-01-15 05:15 -> 2023-01-15 06:15 UTC (60 min)
+  archive: 2023-01-18 06:00 -> 2023-01-18 07:00 UTC (60 min)
+  archive: 2023-01-18 07:15 -> 2023-01-18 08:15 UTC (60 min)
+  archive: first reading 2022-12-26 00:00, last reading 2023-01-18 23:45 UTC
+  live   : 2023-01-17 11:00 -> 2023-01-17 12:15 UTC (75 min)
+  live   : first reading 2022-12-26 00:00, last reading 2023-01-18 23:45 UTC
+  live inside archive gap starting 2023-01-03 00:00: 3 readings, about 75% coverage, 6.68 to 6.70 ft (highest at 2023-01-03 00:15)
+  live inside archive gap starting 2023-01-03 16:00: 3 readings, about 75% coverage, 6.30 to 6.40 ft (highest at 2023-01-03 16:15)
+  live inside archive gap starting 2023-01-08 03:45: 3 readings, about 75% coverage, 6.30 to 6.40 ft (highest at 2023-01-08 04:15)
+  live inside archive gap starting 2023-01-15 05:15: 3 readings, about 75% coverage, 12.84 to 12.91 ft (highest at 2023-01-15 05:45)
+  live inside archive gap starting 2023-01-18 06:00: 3 readings, about 75% coverage, 7.65 to 7.69 ft (highest at 2023-01-18 06:30)
+  live inside archive gap starting 2023-01-18 07:15: 3 readings, about 75% coverage, 7.57 to 7.60 ft (highest at 2023-01-18 07:30)
+  live   : range 2.11 to 23.94 ft (highest at 2023-01-09 16:45 UTC); archive max 23.94 ft
+  LONE reading 2023-01-04 05:30 (5.83 ft): whole break 01-04 05:00 -> 01-04 06:15 (75 min); live inside: 4 readings, about 80% coverage, 5.82 to 5.90 ft
+  LONE reading 2023-01-07 18:45 (6.02 ft): whole break 01-07 18:00 -> 01-07 19:30 (90 min); live inside: 5 readings, about 83% coverage, 6.02 to 6.26 ft
+  LONE reading 2023-01-07 19:30 (5.98 ft): whole break 01-07 18:45 -> 01-07 20:00 (75 min); live inside: 4 readings, about 80% coverage, 5.98 to 6.26 ft
+  LONE reading 2023-01-08 00:00 (5.85 ft): whole break 01-07 23:30 -> 01-08 00:30 (60 min); live inside: 3 readings, about 75% coverage, 5.83 to 5.91 ft
+  LONE reading 2023-01-08 01:30 (5.88 ft): whole break 01-08 01:00 -> 01-08 02:00 (60 min); live inside: 3 readings, about 75% coverage, 5.88 to 5.97 ft
+  LONE reading 2023-01-08 02:00 (5.92 ft): whole break 01-08 01:30 -> 01-08 02:30 (60 min); live inside: 3 readings, about 75% coverage, 5.92 to 5.98 ft
+  LONE reading 2023-01-08 02:30 (5.95 ft): whole break 01-08 02:00 -> 01-08 03:00 (60 min); live inside: 3 readings, about 75% coverage, 5.95 to 6.06 ft
+  LONE reading 2023-01-08 03:45 (6.18 ft): whole break 01-08 03:15 -> 01-08 04:45 (90 min); live inside: 5 readings, about 83% coverage, 6.18 to 6.40 ft
+  LONE reading 2023-01-09 07:30 (8.01 ft): whole break 01-09 07:00 -> 01-09 08:00 (60 min); live inside: 3 readings, about 75% coverage, 8.01 to 8.11 ft
+  LONE reading 2023-01-09 08:00 (8.10 ft): whole break 01-09 07:30 -> 01-09 08:30 (60 min); live inside: 3 readings, about 75% coverage, 8.10 to 8.23 ft
+  LONE reading 2023-01-11 15:00 (8.04 ft): whole break 01-11 14:30 -> 01-11 15:30 (60 min); live inside: 3 readings, about 75% coverage, 8.04 to 8.08 ft
+  LONE reading 2023-01-14 07:00 (10.17 ft): whole break 01-14 06:30 -> 01-14 07:30 (60 min); live inside: 3 readings, about 75% coverage, 10.17 to 10.22 ft
+  LONE reading 2023-01-14 07:30 (10.19 ft): whole break 01-14 07:00 -> 01-14 08:00 (60 min); live inside: 3 readings, about 75% coverage, 10.19 to 10.26 ft
+  LONE reading 2023-01-15 06:15 (12.56 ft): whole break 01-15 05:15 -> 01-15 06:45 (90 min); live inside: 5 readings, about 83% coverage, 12.56 to 12.91 ft
+  LONE reading 2023-01-16 02:45 (9.35 ft): whole break 01-16 02:15 -> 01-16 03:15 (60 min); live inside: 3 readings, about 75% coverage, 9.35 to 9.39 ft
+  LONE reading 2023-01-16 06:00 (9.35 ft): whole break 01-16 05:30 -> 01-16 06:45 (75 min); live inside: 4 readings, about 80% coverage, 9.35 to 9.44 ft
+  LONE reading 2023-01-16 06:45 (9.40 ft): whole break 01-16 06:00 -> 01-16 07:15 (75 min); live inside: 4 readings, about 80% coverage, 9.40 to 9.48 ft
+  LONE reading 2023-01-16 14:45 (13.69 ft): whole break 01-16 14:15 -> 01-16 15:15 (60 min); live inside: 3 readings, about 75% coverage, 13.69 to 13.87 ft
+  LONE reading 2023-01-16 15:15 (13.52 ft): whole break 01-16 14:45 -> 01-16 15:45 (60 min); live inside: 3 readings, about 75% coverage, 13.52 to 13.75 ft
+  LONE reading 2023-01-16 15:45 (13.21 ft): whole break 01-16 15:15 -> 01-16 16:15 (60 min); live inside: 3 readings, about 75% coverage, 13.21 to 13.64 ft
+  LONE reading 2023-01-16 23:45 (10.66 ft): whole break 01-16 23:15 -> 01-17 00:30 (75 min); live inside: 4 readings, about 80% coverage, 10.66 to 10.86 ft
+  LONE reading 2023-01-18 04:30 (7.72 ft): whole break 01-18 03:45 -> 01-18 05:00 (75 min); live inside: 4 readings, about 80% coverage, 7.73 to 7.84 ft
+  LONE reading 2023-01-18 10:45 (7.40 ft): whole break 01-18 10:15 -> 01-18 11:15 (60 min); live inside: 3 readings, about 75% coverage, 7.41 to 7.48 ft
+  LONE reading 2023-01-18 16:15 (7.20 ft): whole break 01-18 15:45 -> 01-18 16:45 (60 min); live inside: 3 readings, about 75% coverage, 7.28 to 7.35 ft
+c096  2017_irma  02239600
+  archive: 2017-09-11 11:45 -> 2017-09-12 03:00 UTC (915 min)
+  archive: 2017-09-12 03:00 -> 2017-09-12 20:00 UTC (1020 min)
+  archive: 2017-09-22 12:45 -> 2017-09-22 14:00 UTC (75 min)
+  archive: first reading 2017-09-07 00:00, last reading 2017-10-02 00:00 UTC
+  LONE reading 2017-09-12 03:00 (42.91 ft): whole break 09-11 11:45 -> 09-12 20:00 (1935 min)
+  live   : NO LIVE VALUES (no NWS ID)
+c097  2017_irma  02302010
+  archive: 2017-09-11 16:45 -> 2017-09-13 22:15 UTC (3210 min)
+  archive: first reading 2017-09-07 00:00, last reading 2017-10-02 00:00 UTC
+  live   : 2017-09-08 07:15 -> 2017-09-08 08:30 UTC (75 min)
+  live   : 2017-09-15 17:15 -> 2017-09-15 18:30 UTC (75 min)
+  live   : 2017-09-25 23:15 -> 2017-09-26 00:30 UTC (75 min)
+  live   : first reading 2017-09-07 00:00, last reading 2017-10-01 23:45 UTC
+  live inside archive gap starting 2017-09-11 16:45: 213 readings, about 100% coverage, 54.51 to 54.54 ft (highest at 2017-09-13 05:45)
+  live   : range 51.76 to 55.52 ft (highest at 2017-09-13 22:15 UTC); archive max 55.52 ft
+c098  2017_irma  02199000
+  archive: 2017-09-07 23:15 -> 2017-09-08 00:30 UTC (75 min)
+  archive: first reading 2017-09-07 00:00, last reading 2017-09-21 12:45 UTC
+  archive: NO readings after 2017-09-21 12:45 until the window ends 2017-10-02 00:00 UTC
+  LONE reading 2017-09-17 13:45 (1.86 ft): whole break 09-17 13:15 -> 09-17 14:15 (60 min)
+  live   : NO LIVE VALUES (no NWS ID)
+c099  2024_july_nm_flood_ruidoso_post_fire  08387700
+  archive: 2024-07-20 05:40 -> 2024-07-20 12:30 UTC (410 min)
+  archive: first reading 2024-07-18 00:00, last reading 2024-08-14 00:00 UTC
+  live   : NO LIVE VALUES (no NWS ID)
+c100  2022_ian  02298554
+  archive: 2022-09-29 04:30 -> 2022-09-29 20:30 UTC (960 min)
+  archive: 2022-09-29 20:30 -> 2022-09-30 21:45 UTC (1515 min)
+  archive: first reading 2022-09-23 00:00, last reading 2022-10-10 00:00 UTC
+  live   : first reading 2022-09-23 00:00, last reading 2022-10-09 23:45 UTC
+  live inside archive gap starting 2022-09-29 04:30: 63 readings, about 98% coverage, 15.93 to 15.94 ft (highest at 2022-09-29 18:45)
+  live inside archive gap starting 2022-09-29 20:30: 100 readings, about 99% coverage, 15.94 to 17.20 ft (highest at 2022-09-30 21:30)
+  live   : range 10.45 to 17.91 ft (highest at 2022-10-04 15:30 UTC); archive max 18.72 ft
+  LONE reading 2022-09-29 20:30 (18.72 ft): whole break 09-29 04:30 -> 09-30 21:45 (2475 min); live inside: 164 readings, about 99% coverage, 15.93 to 17.20 ft

@@ -1,0 +1,129 @@
+c101  2021_ida  02448000
+  archive: first reading 2021-08-26 00:00, last reading 2021-09-05 00:00 UTC
+  live   : 2021-08-27 01:00 -> 2021-08-27 02:15 UTC (75 min)
+  live   : first reading 2021-08-26 00:00, last reading 2021-09-04 23:45 UTC
+  live   : range 5.93 to 32.58 ft (highest at 2021-09-01 17:00 UTC); archive max 32.51 ft
+c102  2018_florence  0208062765
+  archive: first reading 2018-09-06 00:00, last reading 2018-10-01 00:00 UTC
+  live   : 2018-09-24 12:15 -> 2018-09-24 13:30 UTC (75 min)
+  live   : first reading 2018-09-06 00:00, last reading 2018-09-30 23:45 UTC
+  live   : range 19.02 to 41.74 ft (highest at 2018-09-30 23:45 UTC); archive max 41.75 ft
+c103  2024_june_ia_flood  06483290
+  archive: first reading 2024-06-17 00:00, last reading 2024-07-04 00:00 UTC
+  live   : 2024-06-19 11:15 -> 2024-06-19 12:30 UTC (75 min)
+  live   : 2024-06-21 00:15 -> 2024-06-21 01:30 UTC (75 min)
+  live   : 2024-06-24 12:15 -> 2024-06-24 13:30 UTC (75 min)
+  live   : first reading 2024-06-17 00:00, last reading 2024-07-03 23:45 UTC
+  live   : range 8.50 to 28.65 ft (highest at 2024-06-22 08:30 UTC); archive max 28.65 ft
+  LONE reading 2024-06-29 03:15 (11.95 ft): whole break 06-29 02:45 -> 06-29 03:45 (60 min); live inside: 3 readings, about 75% coverage, 11.88 to 11.89 ft
+  LONE reading 2024-06-30 01:00 (11.73 ft): whole break 06-30 00:30 -> 06-30 01:30 (60 min); live inside: 3 readings, about 75% coverage, 11.65 to 11.69 ft
+c104  2021_ida  02469525
+  archive: first reading 2021-08-26 00:00, last reading 2021-09-05 00:00 UTC
+  live   : 2021-09-01 10:30 -> 2021-09-01 11:45 UTC (75 min)
+  live   : first reading 2021-08-26 00:00, last reading 2021-09-04 23:45 UTC
+  live   : range 32.77 to 52.97 ft (highest at 2021-09-04 07:00 UTC); archive max 52.97 ft
+c105  2024_june_ia_flood  06606600
+  archive: 2024-06-25 00:30 -> 2024-06-25 05:15 UTC (285 min)
+  archive: first reading 2024-06-17 00:00, last reading 2024-07-04 00:00 UTC
+  live   : 2024-06-22 04:00 -> 2024-06-22 05:15 UTC (75 min)
+  live   : first reading 2024-06-17 00:00, last reading 2024-07-03 23:45 UTC
+  live inside archive gap starting 2024-06-25 00:30: 18 readings, about 95% coverage, 30.32 to 30.79 ft (highest at 2024-06-25 03:30)
+  live   : range 10.42 to 30.92 ft (highest at 2024-06-25 00:15 UTC); archive max 30.92 ft
+c106  2021_ida  01446995
+  archive: first reading 2021-08-26 00:00, last reading 2021-09-05 00:00 UTC
+  live   : 2021-08-27 01:30 -> 2021-08-27 02:45 UTC (75 min)
+  live   : 2021-09-01 03:30 -> 2021-09-01 04:45 UTC (75 min)
+  live   : first reading 2021-08-26 00:00, last reading 2021-09-04 23:45 UTC
+  live   : range 4.41 to 25.73 ft (highest at 2021-09-02 18:15 UTC); archive max 25.73 ft
+c107  2024_debby  02103000
+  archive: first reading 2024-08-01 00:00, last reading 2024-09-02 00:00 UTC
+  live   : 2024-08-02 15:30 -> 2024-08-02 16:45 UTC (75 min)
+  live   : 2024-08-27 15:30 -> 2024-08-27 16:45 UTC (75 min)
+  live   : first reading 2024-08-01 00:00, last reading 2024-09-01 23:45 UTC
+  live   : range 6.49 to 27.71 ft (highest at 2024-08-10 11:45 UTC); archive max 27.71 ft
+c108  2025_june_tx_flash_flood_noaa_part_b  08178565
+  archive: first reading 2025-06-10 00:00, last reading 2025-06-14 00:00 UTC
+  live   : 2025-06-10 21:15 -> 2025-06-10 22:30 UTC (75 min)
+  live   : first reading 2025-06-10 00:00, last reading 2025-06-13 23:45 UTC
+  live   : range 3.64 to 25.10 ft (highest at 2025-06-12 11:45 UTC); archive max 25.10 ft
+c109  2018_florence  02105500
+  archive: first reading 2018-09-06 00:00, last reading 2018-10-01 00:00 UTC
+  live   : NO LIVE VALUES (no NWS ID)
+c110  2022_december_2023_january_ca_flood  11152500
+  archive: 2023-01-01 04:45 -> 2023-01-01 05:45 UTC (60 min)
+  archive: 2023-01-01 08:00 -> 2023-01-01 09:15 UTC (75 min)
+  archive: 2023-01-01 10:00 -> 2023-01-01 11:30 UTC (90 min)
+  archive: 2023-01-01 12:30 -> 2023-01-01 14:00 UTC (90 min)
+  archive: 2023-01-02 02:45 -> 2023-01-02 03:45 UTC (60 min)
+  archive: 2023-01-03 16:30 -> 2023-01-03 17:30 UTC (60 min)
+  archive: first reading 2022-12-27 17:00, last reading 2023-01-19 00:00 UTC
+  live   : first reading 2022-12-26 00:00, last reading 2023-01-18 23:56 UTC
+  live inside archive gap starting 2023-01-01 04:45: 4 readings, about 34% coverage, 3.14 to 3.32 ft (highest at 2023-01-01 04:56)
+  live inside archive gap starting 2023-01-01 08:00: 4 readings, about 27% coverage, 3.13 to 3.13 ft (highest at 2023-01-01 08:26)
+  live inside archive gap starting 2023-01-01 10:00: 5 readings, about 28% coverage, 3.05 to 3.13 ft (highest at 2023-01-01 11:25)
+  live inside archive gap starting 2023-01-01 12:30: 5 readings, about 28% coverage, 3.12 to 3.21 ft (highest at 2023-01-01 13:56)
+  live inside archive gap starting 2023-01-02 02:45: 4 readings, about 34% coverage, 3.09 to 3.43 ft (highest at 2023-01-02 02:56)
+  live inside archive gap starting 2023-01-03 16:30: 3 readings, about 25% coverage, 8.02 to 8.05 ft (highest at 2023-01-03 16:56)
+  live   : range 3.05 to 24.63 ft (highest at 2023-01-13 17:26 UTC); archive max 24.63 ft
+c111  2021_ida  01642190
+  archive: first reading 2021-08-26 00:00, last reading 2021-09-05 00:00 UTC
+  live   : 2021-08-27 01:15 -> 2021-08-27 02:30 UTC (75 min)
+  live   : first reading 2021-08-26 00:00, last reading 2021-09-04 23:45 UTC
+  live   : range 1.91 to 25.86 ft (highest at 2021-09-02 16:15 UTC); archive max 25.86 ft
+c112  2024_debby  02083500
+  archive: first reading 2024-08-01 00:00, last reading 2024-09-02 00:00 UTC
+  live   : first reading 2024-08-01 00:00, last reading 2024-09-01 23:45 UTC
+  live   : range 2.80 to 25.32 ft (highest at 2024-08-15 00:15 UTC); archive max 25.42 ft
+c113  2024_june_ia_flood  06485910
+  archive: first reading 2024-06-17 00:00, last reading 2024-07-04 00:00 UTC
+  live   : first reading 2024-06-17 00:00, last reading 2024-07-03 23:45 UTC
+  live   : range 13.21 to 44.50 ft (highest at 2024-06-24 05:45 UTC); archive max 44.50 ft
+c114  2024_debby  02126000
+  archive: first reading 2024-08-01 00:00, last reading 2024-09-02 00:00 UTC
+  live   : first reading 2024-08-01 00:00, last reading 2024-09-01 23:45 UTC
+  live   : range 4.11 to 29.30 ft (highest at 2024-08-09 01:15 UTC); archive max 29.30 ft
+c115  2018_florence  02085070
+  archive: first reading 2018-09-06 00:00, last reading 2018-10-01 00:00 UTC
+  live   : NO LIVE VALUES (no NWS ID)
+c116  2018_florence  02075500
+  archive: first reading 2018-09-06 00:00, last reading 2018-10-01 00:00 UTC
+  live   : first reading 2018-09-06 00:00, last reading 2018-09-30 23:45 UTC
+  live   : range 3.14 to 25.74 ft (highest at 2018-09-19 12:15 UTC); archive max 25.74 ft
+c117  2025_june_tx_flash_flood_noaa_part_b  08181800
+  archive: first reading 2025-06-10 00:00, last reading 2025-06-14 00:00 UTC
+  live   : first reading 2025-06-10 00:00, last reading 2025-06-13 23:45 UTC
+  live   : range 8.76 to 42.63 ft (highest at 2025-06-13 08:45 UTC); archive max 42.65 ft
+c118  2024_debby  02081942
+  archive: first reading 2024-08-01 00:00, last reading 2024-09-02 00:00 UTC
+  live   : 2024-08-02 14:15 -> 2024-08-02 16:30 UTC (135 min)
+  live   : first reading 2024-08-01 00:00, last reading 2024-09-01 23:45 UTC
+  live   : range 2.71 to 22.81 ft (highest at 2024-08-11 12:45 UTC); archive max 22.81 ft
+c119  2025_june_tx_flash_flood_noaa_part_b  08181480
+  archive: first reading 2025-06-10 00:00, last reading 2025-06-14 00:00 UTC
+  live   : first reading 2025-06-10 00:00, last reading 2025-06-13 23:45 UTC
+  live   : range 1.79 to 22.96 ft (highest at 2025-06-12 16:15 UTC); archive max 22.96 ft
+c120  2018_florence  02069000
+  archive: first reading 2018-09-06 00:00, last reading 2018-10-01 00:00 UTC
+  live   : 2018-09-24 12:15 -> 2018-09-24 13:30 UTC (75 min)
+  live   : first reading 2018-09-06 00:00, last reading 2018-09-30 23:45 UTC
+  live   : range 1.72 to 24.91 ft (highest at 2018-09-17 17:45 UTC); archive max 24.91 ft
+c121  2024_debby  02096500
+  archive: first reading 2024-08-01 00:00, last reading 2024-09-02 00:00 UTC
+  live   : first reading 2024-08-01 00:00, last reading 2024-09-01 23:45 UTC
+  live   : range 1.83 to 22.32 ft (highest at 2024-08-09 08:15 UTC); archive max 22.32 ft
+c122  2018_florence  0212378405
+  archive: first reading 2018-09-06 00:00, last reading 2018-10-01 00:00 UTC
+  live   : 2018-09-24 12:15 -> 2018-09-24 13:30 UTC (75 min)
+  live   : first reading 2018-09-06 00:00, last reading 2018-09-30 23:45 UTC
+  live   : range 3.76 to 28.08 ft (highest at 2018-09-17 05:30 UTC); archive max 28.08 ft
+c123  2025_june_tx_flash_flood_noaa_part_b  08181445
+  archive: first reading 2025-06-10 00:00, last reading 2025-06-14 00:00 UTC
+  live   : NO LIVE VALUES (no NWS ID)
+c124  2023_december_east_coast_cyclone  01047150
+  archive: first reading 2023-12-14 00:00, last reading 2023-12-27 00:00 UTC
+  live   : first reading 2023-12-14 00:00, last reading 2023-12-26 23:45 UTC
+  live   : range 5.12 to 26.69 ft (highest at 2023-12-19 14:45 UTC); archive max 26.69 ft
+c125  2022_december_2023_january_ca_flood  11148900
+  archive: first reading 2022-12-26 00:00, last reading 2023-01-19 00:00 UTC
+  live   : first reading 2022-12-26 00:00, last reading 2023-01-18 23:59 UTC
+  live   : range 8.36 to 36.27 ft (highest at 2023-01-09 18:16 UTC); archive max 36.28 ft

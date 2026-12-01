@@ -1,0 +1,12 @@
+c064  2017_irma  02246000
+  archive: 2017-09-11 16:00 -> 2017-09-11 22:00 UTC (360 min)
+  archive: 2017-09-11 22:00 -> 2017-09-17 15:45 UTC (8265 min)
+  archive: first reading 2017-09-07 00:00, last reading 2017-10-02 00:00 UTC
+  live   : 2017-09-08 07:15 -> 2017-09-08 08:30 UTC (75 min)
+  live   : 2017-09-11 16:15 -> 2017-09-17 16:00 UTC (8625 min)
+  live   : first reading 2017-09-07 00:00, last reading 2017-10-01 23:45 UTC
+  live inside archive gap starting 2017-09-11 16:00: 1 readings, about 4% coverage, 26.92 to 26.92 ft (highest at 2017-09-11 16:15)
+  live inside archive gap starting 2017-09-11 22:00: 0 readings, 0% coverage
+  live   : range 1.59 to 76.60 ft (highest at 2017-09-17 16:00 UTC); archive max 27.79 ft
+  LONE reading 2017-09-11 22:00 (27.79 ft): whole break 09-11 16:00 -> 09-17 15:45 (8625 min); live inside: 1 readings, about 0% coverage, 26.92 to 26.92 ft
+  off chart: 1 reading(s) above the chart, first 76.60 ft at 2017-09-17 16:00 UTC

@@ -1,0 +1,16 @@
+c063  2018_florence  02103000
+  archive: 2018-09-17 22:00 -> 2018-09-18 07:00 UTC (540 min)
+  archive: 2018-09-18 07:00 -> 2018-09-18 18:45 UTC (705 min)
+  archive: 2018-09-23 20:30 -> 2018-09-23 21:30 UTC (60 min)
+  archive: first reading 2018-09-06 00:00, last reading 2018-10-01 00:00 UTC
+  archive: 196 values are marked ESTIMATED; the plot draws them like measured values
+  live   : 2018-09-17 22:30 -> 2018-09-18 16:45 UTC (1095 min)
+  live   : 2018-09-19 02:30 -> 2018-09-19 18:45 UTC (975 min)
+  live   : 2018-09-24 11:30 -> 2018-09-24 13:45 UTC (135 min)
+  live   : first reading 2018-09-06 00:00, last reading 2018-09-30 23:45 UTC
+  live inside archive gap starting 2018-09-17 22:00: 2 readings, about 6% coverage, 0.00 to 0.00 ft (highest at 2018-09-17 22:15)
+  live inside archive gap starting 2018-09-18 07:00: 8 readings, about 17% coverage, 0.00 to 0.00 ft (highest at 2018-09-18 16:45)
+  live inside archive gap starting 2018-09-23 20:30: 3 readings, about 75% coverage, 13.61 to 13.65 ft (highest at 2018-09-23 21:00)
+  live   : range 0.00 to 35.95 ft (highest at 2018-09-17 22:00 UTC); archive max 38.30 ft
+  LONE reading 2018-09-18 07:00 (38.30 ft): whole break 09-17 22:00 -> 09-18 18:45 (1245 min); live inside: 10 readings, about 12% coverage, 0.00 to 0.00 ft
+  off chart: 42 reading(s) below the chart, first 0.00 ft at 2018-09-17 22:15 UTC

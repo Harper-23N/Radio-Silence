@@ -1,0 +1,4 @@
+c074  2017_irma  02290928
+  archive: 2017-09-10 23:30 -> 2017-09-27 20:30 UTC (24300 min)
+  archive: first reading 2017-09-07 00:00, last reading 2017-10-02 00:00 UTC
+  live   : NO LIVE VALUES (no NWS ID)
