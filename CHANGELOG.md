@@ -262,3 +262,5 @@ Cases rechecked: c001-c025 were all labeled or reviewed after the first 11/29 pr
 - Flagged because only one expected hourly reading appears to be missing, so no_failure is also arguable.
 - Used a one-off plot with --gap-min 61.
 - Checked all 150 cases for mostly or partly hourly reporting (more than 10% of spacings): only c043, c135 and c138. c043 is unaffected (no live values). Handle c138 the same way as c135.
+
+11/30: Completed the earlier-case check for the c072 lone-reading change (c001–c071, cases with LONE lines; check run by Claude after all cases were labeled). Test for regular spacing: at least three consecutive equal intervals of 30 min or more. Matches in c013, c016, c034, c038, c043 and c053; no label changes. A few readings in c004, c036, c041 and c043 could not be tested this way. Updated the c016 reason to remove a gap caused by regular spacing.
