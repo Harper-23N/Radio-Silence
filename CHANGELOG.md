@@ -238,7 +238,7 @@ Cases rechecked: c001-c025 were all labeled or reviewed after the first 11/29 pr
 11/30: c110 (after viewing began)
 - Coverage problem: live readings often arrive at uneven intervals (such as 3 and 27 min, or 5 and 25 min). The script's 5-min median likely understates coverage. For the 1/3 gap it showed 25%; Claude's rough estimate using the average interval (about 14.5 min) was about 73%. I did not use the 25% for this label.
 - Used a one-off plot with --gap-min 59 instead of the protocol's 20, because most of the live line was unreadable.
-- UNDER_READ: the literal wording could match because the river had not peaked yet. 
+- UNDER_READ: the literal wording could match because the river had not peaked yet.  I did not apply it because the live feed tracked the archive through the crest on the plot.
 - This was already an open issue; protocol wording unchanged.
 - Flagged for the rise start, the exactly 60-min gap and the UNDER_READ wording.
 - Claude identified the coverage problem
