@@ -346,3 +346,7 @@ on c022, c089, c111 and c157. c101, c133 and the Florence 9/24 gaps are not veri
 - (a) Archive-dark gauge-events where live had data: 149/217 = 68.7% [62.2, 74.5]. Treating the one LIVE_PRESENT row with a long overlapping live gap (Ian 02135200) as SILENT: 148/217 = 68.2%.
 - (b) Live gaps >= 60 min the archive did not share (LIVE_ONLY / (LIVE_ONLY + ARCHIVE_GAP_OVERLAP); 7 UNKNOWN left out): 706/821 = 86.0% raw; 223/335 = 66.6% [61.4, 71.4] after removing 16 shared ingest clusters (490 gaps). Per gauge-event 123/189 = 65.1% [58.0, 71.5]. At 90 and 120 min: 59.9% and 60.9%.
 - Found: 79% of live gaps are exactly 75 min; Hour 42's 80% bar cannot be reached in 8 of 17 events (needed > gauges with a live series), so it excluded nothing.
+
+## 2026-12-02
+
+- Hour 62: added code/prevalence_table.py; wrote data/table1_prevalence.csv and figs/f_prevalence.png (Figure 1, Table 1). Dev 20 ft+ bin 41/117 dark (v2), test 20/108; USGS data pulled 27 Nov 2026. No rule or bin changes.
