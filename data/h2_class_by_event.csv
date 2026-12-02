@@ -1,0 +1,26 @@
+6783 gauge-events in the census
+273 archive-dark rows
+live_class
+LIVE_PRESENT    71
+SILENT          68
+FROZEN          45
+NO_LIVE_DATA    43
+UNDER_READ      20
+UNRESOLVED      13
+IMPLAUSIBLE     13
+Name: count, dtype: int64
+live_class                            FROZEN  IMPLAUSIBLE  LIVE_PRESENT  NO_LIVE_DATA  SILENT  UNDER_READ  UNRESOLVED
+event                                                                                                                
+2017_irma                                 11            4            13            11      10           0           4
+2018_florence                              8            2             4             2      16           8           2
+2018_june_july_ia_flood                    0            0             3             0       0           1           0
+2021_ida                                  10            2            18            13      20           4           5
+2022_december_2023_january_ca_flood        3            0             5             2       1           6           1
+2022_ian                                   7            2            14            10      15           0           0
+2023_december_east_coast_cyclone           1            0             1             0       1           0           0
+2023_idalia                                0            0             0             1       0           0           0
+2024_debby                                 4            2             9             2       5           0           1
+2024_july_nm_flood_ruidoso_post_fire       0            0             1             1       0           0           0
+2024_june_ia_flood                         1            0             1             0       0           1           0
+2024_november_sc_flood                     0            0             1             1       0           0           0
+2025_june_tx_flash_flood_noaa_part_b       0            1             1             0       0           0           0
