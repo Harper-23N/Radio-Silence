@@ -335,3 +335,14 @@ Error rates (code/precision_miss_ci.py, written by Claude; Wilson intervals chec
 
 11/30 note added 12/1 to the 11/30 entry above: the 8/27 Ida live gaps are the same time (about 01:15-02:45 UTC)
 on c022, c089, c111 and c157. c101, c133 and the Florence 9/24 gaps are not verified.
+
+## 2026-12-01
+- H2 , live vs archive at census scale. New code/h2_ci.py, code/h2_live_only_outages.py; new data/h2_class_by_event.csv, data/h2_live_only_outages.csv. No existing code or data changed.
+- Census: 6,783 gauge-events, 273 archive-dark (dark1h == 1), 17 events. live_class among the 273: LIVE_PRESENT 71, SILENT 68, FROZEN 45, NO_LIVE_DATA 43, UNDER_READ 20, UNRESOLVED 13, IMPLAUSIBLE 13.
+- H2 "wrong but alive" (FROZEN + UNDER_READ + IMPLAUSIBLE) = 78 of 230 dark gauges with live data (NO_LIVE_DATA excluded) = 33.9%, 95% Wilson CI 28.1-40.3%. Sensitivity: 78/217 (also excluding UNRESOLVED) = 35.9% [29.9, 42.5]; 78/273 = 28.6% [23.5, 34.2]. Pilot was 16/33 (48%).
+- Live-only outages (live_only_gap_count > 0): 552 of 6,783 raw, before the Hour 61 network-wide gap exclusion. 517 archive-healthy, 35 archive-dark. Ida is 343 of the 552, so most are probably Iowa State ingest gaps, not gauge failures.
+
+- Hour 61 (archive vs reality). New: code/archive_vs_reality.py, code/plot_six_cases.py; data/archive_vs_reality.csv, data/ingest_clusters.csv, data/six_cases.csv, figs/six_cases/. No existing code or data changed.
+- (a) Archive-dark gauge-events where live had data: 149/217 = 68.7% [62.2, 74.5]. Treating the one LIVE_PRESENT row with a long overlapping live gap (Ian 02135200) as SILENT: 148/217 = 68.2%.
+- (b) Live gaps >= 60 min the archive did not share (LIVE_ONLY / (LIVE_ONLY + ARCHIVE_GAP_OVERLAP); 7 UNKNOWN left out): 706/821 = 86.0% raw; 223/335 = 66.6% [61.4, 71.4] after removing 16 shared ingest clusters (490 gaps). Per gauge-event 123/189 = 65.1% [58.0, 71.5]. At 90 and 120 min: 59.9% and 60.9%.
+- Found: 79% of live gaps are exactly 75 min; Hour 42's 80% bar cannot be reached in 8 of 17 events (needed > gauges with a live series), so it excluded nothing.
