@@ -16,7 +16,7 @@ Definitions (bins and rule as in the pilot figure figs/f2_dose.png; do not chang
 Checked 2 Dec: every test row is USGS site type ST (data/raw/_census_log.csv), and census_live.csv holds the
 17 test floods only. Development rows come from the dev census files; on GitHub 369 of 387 are
 'unverified_window', so the dev bars need the dev census re-run on your computer first. Cross-check for the
-dev 20 ft+ bin under the v2 rule: 41 of 116 (data/census_v1_v2.csv, 22 Nov).
+dev 20 ft+ bin under the v2 rule: 41 of 117 at recomputed rise (Hour 48 run; pilot 28 of 116).
   All CIs are 95% Wilson, treating gauges as independent (they are not: gauges in one flood are correlated;
   the flood-level analysis comes later), so say "unclustered" in the caption.
 Only gauges with status ok and a rise_ft are counted; rows dropped are printed.
@@ -66,6 +66,11 @@ def load_dev():
               f"census on your computer (needs data/raw/) before trusting the dev bars.")
     d = d[d.archive_status == "ok"]
     d = d.assign(set="dev", dark=d.v2_dark1h, live_class=d.v2_live_class)
+    miss = (d.dark == 1) & d.live_class.isna()
+    if miss.any():
+        print(f"note: {int(miss.sum())} dev dark gauge(s) have no v2_live_class (no live file or unverified window); "
+              f"counted as UNRESOLVED")
+        d.loc[miss, "live_class"] = "UNRESOLVED"
     return d[["set", "event", "site", "rise_ft", "dark", "live_class"]], bad
 
 
@@ -117,7 +122,7 @@ for s_ in ("dev", "test"):
         print(f"{s_}: live failed among dark gauges (minus NO_LIVE_DATA), all bins: {k}/{n} = {k/n:.1%} "
               f"[{lo:.1%}, {hi:.1%}]")
 dev20 = t1[(t1.set == "dev") & (t1.rise_bin == "20 ft or more")]
-print(f"dev 20 ft+ here: {int(dev20.dark.iloc[0])} of {int(dev20.gauges.iloc[0])}; v2 cross-check from 22 Nov: 41 of 116"
+print(f"dev 20 ft+ here: {int(dev20.dark.iloc[0])} of {int(dev20.gauges.iloc[0])}; v2 cross-check (Hour 48 run): 41 of 117"
       " (they should match once the dev census is complete)")
 
 # big-rise floods (Hour 75 needs enough of them)
