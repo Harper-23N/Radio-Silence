@@ -1,0 +1,16 @@
+metric,variant,unit,k,n,share,ci_lo,ci_hi
+a_live_had_data,headline,gauge-event,149,217,0.6866,0.6221,0.7447
+a_live_had_data,doubtful_live_present_as_silent,gauge-event,148,217,0.682,0.6174,0.7404
+b_before_ingest_removal,min_gap_60min,gap,706,821,0.8599,0.8345,0.882
+b_before_ingest_removal,min_gap_60min,gauge-event,552,608,0.9079,0.8823,0.9284
+b_after_ingest_removal,min_gap_60min,gap,223,335,0.6657,0.6135,0.7141
+b_after_ingest_removal,min_gap_60min,gauge-event,123,189,0.6508,0.5804,0.7151
+b_before_ingest_removal,min_gap_90min,gap,95,154,0.6169,0.5381,0.6899
+b_before_ingest_removal,min_gap_90min,gauge-event,55,99,0.5556,0.4574,0.6495
+b_after_ingest_removal,min_gap_90min,gap,88,147,0.5986,0.5179,0.6744
+b_after_ingest_removal,min_gap_90min,gauge-event,48,93,0.5161,0.416,0.615
+b_before_ingest_removal,min_gap_120min,gap,88,140,0.6286,0.5461,0.7042
+b_before_ingest_removal,min_gap_120min,gauge-event,53,94,0.5638,0.463,0.6596
+b_after_ingest_removal,min_gap_120min,gap,81,133,0.609,0.5241,0.6878
+b_after_ingest_removal,min_gap_120min,gauge-event,46,88,0.5227,0.4196,0.6239
+b_strong_clusters_only,min_gap_60min,gap,266,378,0.7037,0.6558,0.7475

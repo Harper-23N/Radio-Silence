@@ -1,0 +1,9 @@
+label,kind,event,site,nwsli,gap_start,gap_h,note
+L1,live-only outage,2022_december_2023_january_ca_flood,11261100,SSHC1,2023-01-09T22:30:00Z,4.25,"LIVE_ONLY, not in a shared cluster"
+L2,live-only outage,2021_ida,03378550,WADI3,2021-08-29T15:15:00Z,2.25,"LIVE_ONLY, not in a shared cluster"
+L3,live-only outage,2024_debby,03023100,MEDP1,2024-08-02T14:15:00Z,2.25,"LIVE_ONLY, not in a shared cluster"
+A1,archive-only gap,2017_irma,02301900,SOCF1,2017-09-11 07:15,14.0,"dark1h=1, live_class=LIVE_PRESENT"
+A2,archive-only gap,2024_june_ia_flood,06602190,ECLI4,2024-06-18 21:00,1.0,"dark1h=1, live_class=LIVE_PRESENT"
+A3,archive-only gap,2025_june_tx_flash_flood_noaa_part_b,08168913,CMOT2,2025-06-12 09:15,1.25,"dark1h=1, live_class=LIVE_PRESENT"
+K1,removed small cluster,2021_ida,03313000,FNYK2,2021-08-31T23:00:00Z,1.25,"cluster 08-31 23:00 UTC, 6 gauges, Hour 42 silent share 0.013"
+K2,removed small cluster,2021_ida,02374745,BCNA1,2021-09-01T02:45:00Z,1.25,"cluster 09-01 02:45 UTC, 18 gauges, Hour 42 silent share 0.041"
