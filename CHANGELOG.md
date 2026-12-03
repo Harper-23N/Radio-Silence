@@ -462,3 +462,4 @@ Correction: the 2026-12-02 "feature table (Hour 64)" entry is Hour 65 in GaugeDa
 - Groups: crest above vs not above the prior record. The log-rank test is Hour 70.
 - Limitation: the group uses the archived crest, which can be understated for gauges that failed, so some failed gauges may be put in the "not above" group. Gauges whose crest is above the record also tend to have bigger rises, so the curves partly reflect rise size.
 - code/survival_km.py written by Claude (Anthropic).
+- lifelines could not be installed (needs pandas < 3, no build for Python 3.15), so survival_km.py computes Kaplan-Meier itself (product-limit, Greenwood log-log CI); checked against lifelines 0.30 on the same data.
