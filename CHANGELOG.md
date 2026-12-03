@@ -427,3 +427,10 @@ Correction: the 2026-12-02 "feature table (Hour 64)" entry is Hour 65 in GaugeDa
 - Secondary: reached_op_max 20.7 [9.8, 43.9] (45 gauges, all with mid-flood limit changes; exploratory).
 - Stage model: reached_flood_stage 1.34 [0.61, 2.93] (2060 rows).
 - Not the H1 verdict (Hour 75, test floods only).
+
+## 2026-12-03 - Hour 67 decisions (before fitting)
+- Same rows and predictors as the Hour 66 primary model, plus C(event) fixed effects; errors still clustered by flood.
+- Floods where every model row has the same fail value carry no within-flood information and cannot be fitted; they are dropped and listed.
+- The conclusion "holds" if the rise and above_record odds ratios stay above 1 with CIs excluding 1. A big shrink in the rise OR would mean part of the Hour 66 effect comes from differences between floods; reported in Results B either way.
+- If the model does not converge, it is reported as not estimable.
+- code/fit_fixed_effects.py written by Claude (Anthropic).
