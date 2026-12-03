@@ -357,7 +357,7 @@ on c022, c089, c111 and c157. c101, c133 and the Florence 9/24 gaps are not veri
 
 12/2/2026: Hour 64, logistic regression toy example (fake data, odds ratio, seed and sample-size check).
 
-## 2026-12-02 - feature table (Hour 64)
+## 2026-12-02 - feature table (Hour 65)
 - Added code/make_features.py and data/features.csv.
 - fail = archive-dark AND live class SILENT, FROZEN, UNDER_READ or IMPLAUSIBLE; no archive gap = 0; LIVE_PRESENT = 0; no usable live class = blank. Based on the research plan's real-time wording and procedure. prereg.md does not define failure.
 - Live-only failures are not counted (limitation).
@@ -398,3 +398,16 @@ Counts are dev (of 387) / test (of 6775).
 - The 37 dark1h differences from the Hour 20 file reflect rule-code changes since then; features.csv takes dark flags from census_dev_merged.csv.
 - Supersedes the 2026-12-03 "dev metadata to be pulled" line.
 - Last-reading-vs-flood-stage column not built; defined only for dark gauges, so not usable as a predictor.
+
+AI disclosure: code/make_features.py, code/site_meta_dev.py and code/check_rerun.py were written by Claude (Anthropic); I ran them and checked the outputs.
+
+## 2026-12-03 - Hour 66 decisions (before fitting)
+- Primary model (the one reported as Table 2): fail ~ log1p(rise_ft) + max_rise_1h_ft + log10_area + above_record (guide formula), dev + test floods, errors clustered by flood.
+- Secondary models (exploratory): main + reached_op_max (equipment limit, for H5); main + reached_op_max + reached_flood_stage (blank for most rows).
+- Check: the primary model refit on test floods only. Dev fail uses hand-reviewed live classes where they exist; test uses automatic classes, so pooling mixes the two.
+- Rows missing any model variable are dropped; rows and failures used are reported.
+- If a model does not converge, it is reported as not estimable. No predictors are added or removed after seeing results.
+- Known bias: peak and rise come from the archive (including USGS-inserted crests). Gauges dark through the crest with no inserted crest have understated peaks, which is more likely for failed gauges, so above_record, reached_op_max and rise may be biased toward no effect.
+- About 24 floods (20 in the flood-stage model) is few for clustered errors; CIs may be slightly too narrow.
+- Table 2 describes what predicts failure. The H1 verdict comes later (Hour 75), from test floods only, using the 20 ft+ vs under-5 ft comparison.
+- code/fit_main_model.py written by Claude (Anthropic).
