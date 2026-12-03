@@ -350,3 +350,7 @@ on c022, c089, c111 and c157. c101, c133 and the Florence 9/24 gaps are not veri
 ## 2026-12-02
 
 - Hour 62: added code/prevalence_table.py; wrote data/table1_prevalence.csv and figs/f_prevalence.png (Figure 1, Table 1). Dev 20 ft+ bin 41/117 dark (v2), test 20/108; USGS data pulled 27 Nov 2026. No rule or bin changes.
+
+- Hour 63: added code/darkwatch_review.py; wrote data/darkwatch_episodes.csv, darkwatch_events.csv (0 candidates), darkwatch_cadence.csv. v2 duplicates: kept newest reading per (site, poll).
+
+12/2/2026, after viewing the Hour 60 result: Results A reports H2 as 78/217 = 35.9% (95% Wilson CI [29.8–42.5]), leaving NO_LIVE_DATA and UNRESOLVED out of the denominator, the same base as measure (a) (149/217) and closer to the H2 wording "among those with live data". The committed Hour 60 result, 78/230 = 33.9% (28.1–40.3), counted the 13 UNRESOLVED as not failed. The H2 verdict (supported) is the same under both; both are reported.
