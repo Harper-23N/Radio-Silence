@@ -71,7 +71,7 @@ f = f.merge(hand.drop_duplicates(K), on=K, how="left")
 
 f = f.rename(columns={"med_int_min": "report_interval_min", "dark": "archive_dark", "cls": "live_class"})
 out = f[K + ["dev_test", "region", "fail", "rise_ft", "max_rise_1h_ft", "log10_area", "report_interval_min",
-             "ft_above_record", "above_record", "op_max_ft", "reached_op_max", "flood_stage_ft", "reached_flood_stage",
+            "prior_record_ft", "ft_above_record", "above_record", "op_max_ft", "reached_op_max", "flood_stage_ft", "reached_flood_stage",
          "archive_dark", "live_class", "hand_label"]]
 out = out.astype({"archive_dark": "Int64"}).sort_values(["dev_test", "event", "site"])
 out.to_csv("data/features.csv", index=False)

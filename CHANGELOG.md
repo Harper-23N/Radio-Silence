@@ -357,7 +357,7 @@ on c022, c089, c111 and c157. c101, c133 and the Florence 9/24 gaps are not veri
 
 12/2/2026: Hour 64, logistic regression toy example (fake data, odds ratio, seed and sample-size check).
 
-## 2026-12-02 - feature table (Hour 66)
+## 2026-12-02 - feature table (Hour 64)
 - Added code/make_features.py and data/features.csv.
 - fail = archive-dark AND live class SILENT, FROZEN, UNDER_READ or IMPLAUSIBLE; no archive gap = 0; LIVE_PRESENT = 0; no usable live class = blank. Based on the research plan's real-time wording and procedure. prereg.md does not define failure.
 - Live-only failures are not counted (limitation).
@@ -372,3 +372,17 @@ on c022, c089, c111 and c157. c101, c133 and the Florence 9/24 gaps are not veri
 ## 2026-12-02 - clarification of prereg.md (file not edited)
 - "big rise >= 20 ft" under "Gauges included" defines a big rise. It does not exclude those gauges.
 - Written after test-flood results had been viewed.
+
+## 2026-12-03 - missing values
+Counts are dev (of 387) / test (of 6775).
+- fail 25 / 56: archive-dark with no usable live class. Dropped from models.
+- log10_area 166 / 491 and region 166 / 18: test = blank in site_meta.csv; dev = only filled if the gauge also appears in a test flood.
+- prior_record_ft, ft_above_record, above_record 387 / 1417: dev not pulled; test = no usable earlier peak or held for datum review.
+- op_max_ft, reached_op_max 276 / 878: no usable published limit, or blanked because it changed around the flood.
+- flood_stage_ft, reached_flood_stage 323 / 4514: no flood stage found in the metadata used.
+- Rule: no filling or imputing. Each model drops rows missing any of its own variables and reports rows and failures used.
+- Main model on current data: test only, 5183 of 6775 rows, 115 of 146 failures.
+- Flood stage: not in the main model (blank for most test rows); secondary model only. This differs from the research plan.
+- fail differs from the guide ("any live or archive failure"); definition recorded on 2026-12-02.
+- Written after test-flood failure counts had been viewed.
+- Dev metadata to be pulled before Hour 66.
