@@ -475,3 +475,8 @@ Correction: the 2026-12-02 "feature table (Hour 64)" entry is Hour 65 in GaugeDa
 - Test 2: log-rank stratified by flood (compares gauges only within the same flood); floods with only one group or no failures carry no comparison and are skipped.
 - Report both. If neither shows a difference, say so plainly.
 - lifelines unavailable (Python 3.15); code/logrank.py (written by Claude, Anthropic) checked against lifelines' logrank_test.
+
+## 2026-12-03 - Hour 70 results
+- Log-rank: chi2 4.35, p = 0.037; above-record gauges had 7.05 more failures than expected (185 gauges, 46 failed, 14 floods).
+- Stratified by flood: chi2 3.68, p = 0.055; 5.80 more than expected (9 floods with both groups and a failure).
+- Same direction in both; the flood-aware test is borderline, so H1b is suggestive, not conclusive. Consistent with the Hour 66 above_record OR (4.2).

@@ -1,0 +1,3 @@
+test,gauges,failures,floods,observed_minus_expected_above_record,chi2,p
+log-rank (guide),185,46,14,7.05,4.348,0.0371
+stratified by flood,185,46,9,5.8,3.684,0.055
