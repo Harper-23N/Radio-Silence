@@ -448,3 +448,9 @@ Correction: the 2026-12-02 "feature table (Hour 64)" entry is Hour 65 in GaugeDa
 - E: excluding gauges with any USGS-inserted value (stands in for "inserted-crest-only cases"). Dev inserted counts from census_mine_dev_rerun.csv.
 - "Holds" = rise-type OR above 1 with 95% CI excluding 1. Non-converged variants reported as not estimable.
 - code/robustness.py written by Claude (Anthropic).
+
+## 2026-12-03 - Hour 68 results
+- Rise effect holds in all 5 variants (data/table_robustness.csv). B reproduces the Hour 66 test-only fit (3.252).
+- C 3-h gaps (test): rise 5.33 [2.14, 13.30], above record 6.35 [2.54, 15.87]; 83 failures. Stronger than B.
+- D share of prior record: log2 share 1.52 [1.18, 1.96] per doubling; above record 4.25 [2.03, 8.90].
+- E no inserted values: rise 2.83 [1.25, 6.40], above record 2.70 [1.62, 4.53]; only 60 of 148 failures remain (inserted crests mostly fall in failure gaps).
