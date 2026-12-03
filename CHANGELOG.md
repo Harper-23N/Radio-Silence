@@ -386,3 +386,12 @@ Counts are dev (of 387) / test (of 6775).
 - fail differs from the guide ("any live or archive failure"); definition recorded on 2026-12-02.
 - Written after test-flood failure counts had been viewed.
 - Dev metadata to be pulled before Hour 66.
+
+## 2026-12-03 - development metadata
+- Added code/site_meta_dev.py and data/site_meta_dev.csv: drainage area, HUC, equipment limit, flood stage and prior record for the 387 development gauge-events, using the same rules as site_meta.py. site_meta.csv unchanged.
+- Development stage series: the series bbox_pull.py kept for multi-series gauges; otherwise the only series with readings in the census window. 0 not identified.
+- Filled: drainage area 376/387, prior record 352/387, op max 363/387, flood stage 131/387.
+- features.csv now uses these for development rows; limits and flood stage are matched to flood dates, replacing the current-day values from gauge_thresholds_usgs.csv. The Hour 25 exclusions for 4 gauges no longer apply.
+- Development max_rise_1h_ft and reporting interval still come from stations_7floods_v3.csv.
+- Supersedes the 2026-12-03 "dev metadata to be pulled" line.
+- Last-reading-vs-flood-stage column not built; defined only for dark gauges, so not usable as a predictor.
