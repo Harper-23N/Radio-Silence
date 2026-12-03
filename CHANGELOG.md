@@ -454,3 +454,11 @@ Correction: the 2026-12-02 "feature table (Hour 64)" entry is Hour 65 in GaugeDa
 - C 3-h gaps (test): rise 5.33 [2.14, 13.30], above record 6.35 [2.54, 15.87]; 83 failures. Stronger than B.
 - D share of prior record: log2 share 1.52 [1.18, 1.96] per doubling; above record 4.25 [2.03, 8.90].
 - E no inserted values: rise 2.83 [1.25, 6.40], above record 2.70 [1.62, 4.53]; only 60 of 148 failures remain (inserted crests mostly fall in failure gaps).
+
+## 2026-12-03 - Hour 69 decisions (before running)
+- Kaplan-Meier on big-rise gauges (rise >= 20 ft), dev + test, fail not blank, above_record known.
+- Time = feet risen above the pre-flood level (window max - rise). Failed: at the last reading before the dark gap. Not failed: censored at the crest (rise_ft).
+- Last reading: test from census_live.csv; dev from census_mine_dev_rerun.csv when its gap matches the v2 gap, otherwise read from the raw file (3 gauges).
+- Groups: crest above vs not above the prior record. The log-rank test is Hour 70.
+- Limitation: the group uses the archived crest, which can be understated for gauges that failed, so some failed gauges may be put in the "not above" group. Gauges whose crest is above the record also tend to have bigger rises, so the curves partly reflect rise size.
+- code/survival_km.py written by Claude (Anthropic).
