@@ -357,7 +357,7 @@ on c022, c089, c111 and c157. c101, c133 and the Florence 9/24 gaps are not veri
 
 12/2/2026: Hour 64, logistic regression toy example (fake data, odds ratio, seed and sample-size check).
 
-## 2026-12-02 - feature table (Hour 65)
+## 2026-12-02 - feature table (Hour 64)
 - Added code/make_features.py and data/features.csv.
 - fail = archive-dark AND live class SILENT, FROZEN, UNDER_READ or IMPLAUSIBLE; no archive gap = 0; LIVE_PRESENT = 0; no usable live class = blank. Based on the research plan's real-time wording and procedure. prereg.md does not define failure.
 - Live-only failures are not counted (limitation).
@@ -401,6 +401,14 @@ Counts are dev (of 387) / test (of 6775).
 
 AI disclosure: code/make_features.py, code/site_meta_dev.py and code/check_rerun.py were written by Claude (Anthropic); I ran them and checked the outputs.
 
+## 2026-12-03 - fix: equipment limit and flood stage (Hour 65)
+- Bug: make_features.py blanked any limit or flood stage that changed during the flood. All 45 gauges whose peak reached their limit (16 dev, 29 test) had a mid-flood change, so reached_op_max was 0 for every gauge.
+- New rule: keep the value in effect at flood start; blank only if entered after the flood started. New columns op_max_changed_in_flood and flood_stage_changed_in_flood.
+- reached_op_max and op_max_changed_in_flood almost coincide (45 of 49 changed limits were reached), likely because USGS updated limits after floods exceeded them. Not usable as a sensitivity check; ask USGS.
+- Found while testing the Hour 66 script on fake outcomes; no real model results had been seen.
+
+Correction: the 2026-12-02 "feature table (Hour 64)" entry is Hour 65 in GaugeDark_Research_Guide_1.
+
 ## 2026-12-03 - Hour 66 decisions (before fitting)
 - Primary model (the one reported as Table 2): fail ~ log1p(rise_ft) + max_rise_1h_ft + log10_area + above_record (guide formula), dev + test floods, errors clustered by flood.
 - Secondary models (exploratory): main + reached_op_max (equipment limit, for H5); main + reached_op_max + reached_flood_stage (blank for most rows).
@@ -411,3 +419,4 @@ AI disclosure: code/make_features.py, code/site_meta_dev.py and code/check_rerun
 - About 24 floods (20 in the flood-stage model) is few for clustered errors; CIs may be slightly too narrow.
 - Table 2 describes what predicts failure. The H1 verdict comes later (Hour 75), from test floods only, using the 20 ft+ vs under-5 ft comparison.
 - code/fit_main_model.py written by Claude (Anthropic).
+

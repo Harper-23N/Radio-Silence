@@ -1,4 +1,4 @@
-"""Hour 66 DRAFT (AI-written, Claude, 2 Dec 2026): build data/features.csv, one row per gauge-event.
+"""build data/features.csv, one row per gauge-event.
 
 Run from the project folder:   python code/make_features.py
 
@@ -25,11 +25,14 @@ HUC2 = {"01": "New England", "02": "Mid-Atlantic", "03": "South Atlantic-Gulf", 
 
 def load_meta(name):
     m = read(name)
-    # blank a limit or flood stage that changed during the flood or was entered after it started
+    # keep the value in effect when the flood started; blank it only if it was entered after the flood began.
+    # A limit or stage that changed DURING the flood keeps its start-of-flood value and is flagged.
+    notes = m.notes.fillna("")
     for col in ["op_max_ft", "flood_stage_ft"]:
-        bad = m.notes.fillna("").str.contains(f"{col}: (?:period boundary during flood|entered after event start)")
-        m.loc[bad, col] = np.nan
-    return m[K + ["huc", "drainage_area_sqmi", "prior_record_ft", "op_max_ft", "flood_stage_ft"]]
+        m.loc[notes.str.contains(f"{col}: entered after event start"), col] = np.nan
+        m[col.replace("_ft", "_changed_in_flood")] = notes.str.contains(f"{col}: period boundary during flood").astype(int)
+    return m[K + ["huc", "drainage_area_sqmi", "prior_record_ft", "op_max_ft", "flood_stage_ft",
+                  "op_max_changed_in_flood", "flood_stage_changed_in_flood"]]
 
 # test floods
 t = read("census_live.csv")
@@ -46,7 +49,8 @@ d = d.merge(pilot, on=K, how="left", validate="1:1")
 d = d.merge(load_meta("site_meta_dev.csv"), on=K, how="left", validate="1:1")
 
 cols = K + ["dev_test", "dark", "cls", "rise_ft", "max_ft", "max_rise_1h_ft", "med_int_min",
-            "huc", "drainage_area_sqmi", "prior_record_ft", "op_max_ft", "flood_stage_ft"]
+            "huc", "drainage_area_sqmi", "prior_record_ft", "op_max_ft", "flood_stage_ft",
+            "op_max_changed_in_flood", "flood_stage_changed_in_flood"]
 f = pd.concat([d[cols], t[cols]], ignore_index=True)
 
 f["fail"] = np.where(f.dark == 0, 0, np.where(f.cls.isin(FAILED), 1, np.where(f.cls == "LIVE_PRESENT", 0, np.nan)))
@@ -64,7 +68,8 @@ f = f.merge(hand.drop_duplicates(K), on=K, how="left")
 
 f = f.rename(columns={"med_int_min": "report_interval_min", "dark": "archive_dark", "cls": "live_class"})
 out = f[K + ["dev_test", "region", "fail", "rise_ft", "max_rise_1h_ft", "log10_area", "report_interval_min",
-             "prior_record_ft", "ft_above_record", "above_record", "op_max_ft", "reached_op_max", "flood_stage_ft", "reached_flood_stage",
+             "prior_record_ft", "ft_above_record", "above_record", "op_max_ft", "reached_op_max", "op_max_changed_in_flood", "flood_stage_ft", "reached_flood_stage",
+         "flood_stage_changed_in_flood",
          "archive_dark", "live_class", "hand_label"]]
 out = out.astype({"archive_dark": "Int64"}).sort_values(["dev_test", "event", "site"])
 out.to_csv("data/features.csv", index=False)
