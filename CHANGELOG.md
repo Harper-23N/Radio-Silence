@@ -434,3 +434,8 @@ Correction: the 2026-12-02 "feature table (Hour 64)" entry is Hour 65 in GaugeDa
 - The conclusion "holds" if the rise and above_record odds ratios stay above 1 with CIs excluding 1. A big shrink in the rise OR would mean part of the Hour 66 effect comes from differences between floods; reported in Results B either way.
 - If the model does not converge, it is reported as not estimable.
 - code/fit_fixed_effects.py written by Claude (Anthropic).
+
+## 2026-12-03 - Hour 67 results
+- Fixed effects: 5398 rows, 148 failures, 15 floods; 9 floods with no failures dropped (113 rows).
+- OR [95% CI], Hour 66 -> fixed effects: rise 3.99 [2.23, 7.12] -> 3.15 [1.77, 5.60]; above record 4.22 [2.22, 8.00] -> 3.90 [2.21, 6.88]; area 0.78 -> 0.85 [0.68, 1.07]; 1-h rise 0.93 -> 0.99.
+- Conclusion holds under the pre-set rule. Rise shrinks modestly: part of the Hour 66 effect is between floods. Area effect weak (CI includes 1 here and in the test-only check).
