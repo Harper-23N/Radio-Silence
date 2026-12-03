@@ -468,3 +468,10 @@ Correction: the 2026-12-02 "feature table (Hour 64)" entry is Hour 65 in GaugeDa
 - 185 big-rise gauges, 46 failed; 3 dev last readings read from raw files, none dropped. figs/km_feet_risen.png, data/survival_big_rise.csv.
 - Still reporting at 10/20/30/40 ft risen: crest not above record (99 gauges, 17 failed) 0.98/0.95/0.77/0.56; above record (86 gauges, 29 failed) 0.98/0.87/0.59/0.45.
 - Drop-out mostly after ~20 ft; the above-record curve falls faster. 40 ft values rest on few gauges. No test yet (Hour 70).
+
+## 2026-12-03 - Hour 70 decisions (before running)
+- H1b (gauges fail more once the river goes above the prior record) is from the guide, not my research plan: reported as a secondary analysis.
+- Test 1: log-rank test on the Hour 69 curves (above vs not above prior record). Ignores clustering by flood, so its p-value is too optimistic.
+- Test 2: log-rank stratified by flood (compares gauges only within the same flood); floods with only one group or no failures carry no comparison and are skipped.
+- Report both. If neither shows a difference, say so plainly.
+- lifelines unavailable (Python 3.15); code/logrank.py (written by Claude, Anthropic) checked against lifelines' logrank_test.
