@@ -439,3 +439,12 @@ Correction: the 2026-12-02 "feature table (Hour 64)" entry is Hour 65 in GaugeDa
 - Fixed effects: 5398 rows, 148 failures, 15 floods; 9 floods with no failures dropped (113 rows).
 - OR [95% CI], Hour 66 -> fixed effects: rise 3.99 [2.23, 7.12] -> 3.15 [1.77, 5.60]; above record 4.22 [2.22, 8.00] -> 3.90 [2.21, 6.88]; area 0.78 -> 0.85 [0.68, 1.07]; 1-h rise 0.93 -> 0.99.
 - Conclusion holds under the pre-set rule. Rise shrinks modestly: part of the Hour 66 effect is between floods. Area effect weak (CI includes 1 here and in the test-only check).
+
+## 2026-12-03 - Hour 68 decisions (before fitting)
+- Robustness of the Hour 66 primary model; all variants in data/table_robustness.csv, including any that look worse.
+- A: baseline, all floods. B: baseline, test floods (should reproduce the Hour 66 test-only fit).
+- C: 3-hour gaps, test floods only (development has no v2 3-hour flag). fail counts only if the archive gap was >= 3 h; 1-3 h gaps become 0, including 18 gauges with a 1-3 h gap and no live record (blank in the main model). Uses the live class found for the >= 1 h gap. Compared with B.
+- D: rise as share of prior record = rise / (prior record - pre-flood level), log2, replacing log1p(rise). "rise / prior record" was not used because stage datums are arbitrary. Rows with share <= 0 dropped. above_record is kept; it equals share > 1.
+- E: excluding gauges with any USGS-inserted value (stands in for "inserted-crest-only cases"). Dev inserted counts from census_mine_dev_rerun.csv.
+- "Holds" = rise-type OR above 1 with 95% CI excluding 1. Non-converged variants reported as not estimable.
+- code/robustness.py written by Claude (Anthropic).
