@@ -354,3 +354,21 @@ on c022, c089, c111 and c157. c101, c133 and the Florence 9/24 gaps are not veri
 - Hour 63: added code/darkwatch_review.py; wrote data/darkwatch_episodes.csv, darkwatch_events.csv (0 candidates), darkwatch_cadence.csv. v2 duplicates: kept newest reading per (site, poll).
 
 12/2/2026, after viewing the Hour 60 result: Results A reports H2 on the with-live-data base, 78/217 = 35.9% (95% Wilson CI 29.9-42.5), leaving NO_LIVE_DATA and UNRESOLVED out of the denominator. This is the same base as measure (a) (149/217) and closer to the H2 wording "among those with live data". The Hour 60 headline, 78/230 = 33.9% (28.1-40.3), counted the 13 UNRESOLVED as not failed, and 78/217 was already listed there as a sensitivity. The H2 verdict (supported) is the same under all bases; all are reported.
+
+12/2/2026: Hour 64, logistic regression toy example (fake data, odds ratio, seed and sample-size check).
+
+## 2026-12-02 - feature table (Hour 66)
+- Added code/make_features.py and data/features.csv.
+- fail = archive-dark AND live class SILENT, FROZEN, UNDER_READ or IMPLAUSIBLE; no archive gap = 0; LIVE_PRESENT = 0; no usable live class = blank. Based on the research plan's real-time wording and procedure. prereg.md does not define failure.
+- Live-only failures are not counted (limitation).
+- Added op_max_ft, flood_stage_ft, reached_op_max, reached_flood_stage. "Reached" = highest archived value at or above the limit or stage.
+- Test floods: a limit or flood stage that changed during the flood or was entered after it started is blank.
+- Development floods: limits and flood stage are current values from gauge_thresholds_usgs.csv. Limits for 08104590, 03466500, 08072050 and 03463300 are blank (Hour 25).
+- Development max_rise_1h_ft and report interval come from stations_7floods_v3.csv (pilot values).
+- Development rows have no prior record yet, so they are not in the main model.
+- Gauges dark before the crest may show as not reaching a record, limit or stage (limitation).
+- These choices were made after test-flood failure counts had been viewed, including a split by above_record.
+
+## 2026-12-02 - clarification of prereg.md (file not edited)
+- "big rise >= 20 ft" under "Gauges included" defines a big rise. It does not exclude those gauges.
+- Written after test-flood results had been viewed.
