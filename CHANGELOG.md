@@ -463,3 +463,8 @@ Correction: the 2026-12-02 "feature table (Hour 64)" entry is Hour 65 in GaugeDa
 - Limitation: the group uses the archived crest, which can be understated for gauges that failed, so some failed gauges may be put in the "not above" group. Gauges whose crest is above the record also tend to have bigger rises, so the curves partly reflect rise size.
 - code/survival_km.py written by Claude (Anthropic).
 - lifelines could not be installed (needs pandas < 3, no build for Python 3.15), so survival_km.py computes Kaplan-Meier itself (product-limit, Greenwood log-log CI); checked against lifelines 0.30 on the same data.
+
+## 2026-12-03 - Hour 69 results
+- 185 big-rise gauges, 46 failed; 3 dev last readings read from raw files, none dropped. figs/km_feet_risen.png, data/survival_big_rise.csv.
+- Still reporting at 10/20/30/40 ft risen: crest not above record (99 gauges, 17 failed) 0.98/0.95/0.77/0.56; above record (86 gauges, 29 failed) 0.98/0.87/0.59/0.45.
+- Drop-out mostly after ~20 ft; the above-record curve falls faster. 40 ft values rest on few gauges. No test yet (Hour 70).
