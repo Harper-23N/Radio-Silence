@@ -1,0 +1,7 @@
+term,model,floods_used,odds_ratio,ci_low,ci_high,p_clustered,rows,failures,floods
+np.log1p(rise_ft),stage,all,2.538,1.118,5.763,0.026,2060,53,20
+max_rise_1h_ft,stage,all,1.063,0.936,1.208,0.3446,2060,53,20
+log10_area,stage,all,0.968,0.759,1.236,0.7973,2060,53,20
+above_record,stage,all,2.711,0.684,10.746,0.1558,2060,53,20
+reached_op_max,stage,all,15.586,2.973,81.701,0.0012,2060,53,20
+reached_flood_stage,stage,all,1.34,0.612,2.934,0.4645,2060,53,20

@@ -420,3 +420,10 @@ Correction: the 2026-12-02 "feature table (Hour 64)" entry is Hour 65 in GaugeDa
 - Table 2 describes what predicts failure. The H1 verdict comes later (Hour 75), from test floods only, using the 20 ft+ vs under-5 ft comparison.
 - code/fit_main_model.py written by Claude (Anthropic).
 
+## 2026-12-03 - Hour 66 results
+- All 4 models converged. Files: data/table2_main.csv (Table 2), table2_main_test.csv, table2_secondary.csv, table2_stage.csv.
+- Primary (5511 rows, 148 failures, 24 floods), clustered OR [95% CI]: log1p(rise) 3.99 [2.23, 7.12]; max 1-h rise 0.93 [0.81, 1.06]; log10 area 0.78 [0.61, 0.99]; above record 4.22 [2.22, 8.00].
+- Test-only check: rise 3.25 [1.50, 7.07]; above record 5.08 [2.38, 10.87]; area 0.84 [0.64, 1.10]. Same direction; area not significant.
+- Secondary: reached_op_max 20.7 [9.8, 43.9] (45 gauges, all with mid-flood limit changes; exploratory).
+- Stage model: reached_flood_stage 1.34 [0.61, 2.93] (2060 rows).
+- Not the H1 verdict (Hour 75, test floods only).
