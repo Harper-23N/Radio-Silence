@@ -392,6 +392,9 @@ Counts are dev (of 387) / test (of 6775).
 - Development stage series: the series bbox_pull.py kept for multi-series gauges; otherwise the only series with readings in the census window. 0 not identified.
 - Filled: drainage area 376/387, prior record 352/387, op max 363/387, flood stage 131/387.
 - features.csv now uses these for development rows; limits and flood stage are matched to flood dates, replacing the current-day values from gauge_thresholds_usgs.csv. The Hour 25 exclusions for 4 gauges no longer apply.
-- Development max_rise_1h_ft and reporting interval still come from stations_7floods_v3.csv.
+- Re-ran run_census.py on the 7 development floods (3 Dec) with current code; saved as data/census_mine_dev_rerun.csv. data/census_mine.csv (Hour 20 record) kept unchanged.
+- Development max_rise_1h_ft and reporting interval now come from census_mine_dev_rerun.csv. Matches the pilot table (median difference 0.00 ft; 3 gauges > 0.5 ft).
+- The re-run found 763 development gauges (was 394); the extras are not in features.csv. Cause to check (likely a later re-download with larger boxes).
+- The 37 dark1h differences from the Hour 20 file reflect rule-code changes since then; features.csv takes dark flags from census_dev_merged.csv.
 - Supersedes the 2026-12-03 "dev metadata to be pulled" line.
 - Last-reading-vs-flood-stage column not built; defined only for dark gauges, so not usable as a predictor.

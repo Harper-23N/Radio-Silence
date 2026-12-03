@@ -40,8 +40,8 @@ t = t.merge(load_meta("site_meta.csv"), on=K, how="left", validate="1:1")
 d = read("census_dev_merged.csv")
 d = d[d.archive_status == "ok"].assign(dev_test="dev", dark=lambda x: x.v2_dark1h,
                                        cls=lambda x: x.reviewed_live_class.fillna(x.v2_live_class))
-# census_mine.csv has max_rise_1h_ft = 0 for nearly every development gauge, so use the pilot table (AI-computed)
-pilot = read("stations_7floods_v3.csv")[K + ["med_int_min", "max_rise_1h_ft"]]
+# development 1-h rise and reporting interval from my own census, re-run 3 Dec with current code
+pilot = read("census_mine_dev_rerun.csv")[K + ["med_int_min", "max_rise_1h_ft"]]
 d = d.merge(pilot, on=K, how="left", validate="1:1")
 d = d.merge(load_meta("site_meta_dev.csv"), on=K, how="left", validate="1:1")
 
