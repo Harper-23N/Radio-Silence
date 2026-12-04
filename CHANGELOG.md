@@ -512,9 +512,3 @@ Ian check: 3 of the small-rise failures were 75-min gaps about five days before 
 - Failures with last reading below own limit: test 123/128 (96%), dev 25/28. Crest never reached limit: test 112/128, dev 21/28.
 - Failures at/above NWS flood stage: test 19/46, dev 10/15 (pilot 11/14).
 - Sensitivity without changed limits: not estimable (no gauges left at the limit), as expected.
-
-## 2026-12-04 - Hour 73 results
-- Figure 2 (figs/fig2_forest.png/.pdf): forest plot of the Table 2 main model (data/table2_main.csv), flood-clustered 95% CIs. Figure 3 (figs/fig3_km.png/.pdf): Kaplan-Meier curves, crest above vs within prior record (data/survival_big_rise.csv), with plain and flood-stratified log-rank p (data/logrank_results.csv).
-- Made by code/make_figs_2_3.py (written by AI). It reads the saved result files and does not refit, so the figures match Table 2 and Hours 69-70. lifelines does not install on Python 3.15, so it reuses the Kaplan-Meier function from survival_km.py.
-- Colour-blind check with code/cvd_check.py (daltonlens, written by AI) instead of the Coblis website, so it can be re-run: curves and markers stay distinct under protan, deutan and tritan simulation (figs/fig2_forest_cvd.png, figs/fig3_km_cvd.png). Okabe-Ito colours; KM lines also solid vs dashed.
-- Figures committed in 16bd1cb. No result or rule changes.
