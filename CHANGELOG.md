@@ -496,6 +496,8 @@ Correction: the 2026-12-02 "feature table (Hour 64)" entry is Hour 65 in GaugeDa
 - Dot plot: figs/loeo_rise_or.png (code/plot_loeo.py).
 - Largest moves: without 2022_ian 5.05 (up), without 2018_florence 3.31 (down). Appendix v0 (paper/appendix_v0.docx) holds the LOEO plot, robustness, fixed-effects and log-rank table.
 
+Ian check: 3 of the small-rise failures were 75-min gaps about five days before the crest (02198500 has no gap over 60 min in the raw file; cause not found). Consistent with short off-rise gaps counting as failures; 3-h variant (Hour 68) is the check. No rule change.
+
 ## 2026-12-03 - Hour 72 decisions (before running)
 - H5 test with code/h5_limits.py (written by AI): failure rate when the crest reached the equipment limit vs not (dev and test, flood-clustered OR); among failures, share with last reading below own limit, share whose crest never reached it, share at/above NWS flood stage; sensitivity without limits that changed during the flood.
 - H5 rule (Part 4), applied on test floods in this order: (1) Unresolved if fewer than 10 test gauges reach their limit, or many limits look post-flood; (2) otherwise Supported or Contradicted as written.
