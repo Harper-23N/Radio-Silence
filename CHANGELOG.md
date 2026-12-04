@@ -502,3 +502,10 @@ Correction: the 2026-12-02 "feature table (Hour 64)" entry is Hour 65 in GaugeDa
 - "Failures below the limit" = last reading before the dark gap below the gauge's own limit (as in the pilot's "stopped reporting below it").
 - Known before running (from the limits only, not failure data): all 29 test gauges that reached their limit had a mid-flood limit change, so H5 is expected to be unresolved whatever the failure numbers show, and the sensitivity check has no gauges left at the limit (not estimable).
 - Descriptive shares and the clustered OR are reported either way.
+
+## 2026-12-03 - Hour 72 results
+- H5 verdict: UNRESOLVED under the pre-set rule (28/28 test gauges reaching their limit had a mid-flood limit change). Descriptive shares only.
+- Test: failed 16/28 (57%) when the crest reached the limit vs 112/5860 (2%) when not (unadjusted clustered OR 68.4 [28.9, 162.3]; exploratory). Dev: 7/10 vs 21/319.
+- Failures with last reading below own limit: test 123/128 (96%), dev 25/28. Crest never reached limit: test 112/128, dev 21/28.
+- Failures at/above NWS flood stage: test 19/46, dev 10/15 (pilot 11/14).
+- Sensitivity without changed limits: not estimable (no gauges left at the limit), as expected.
