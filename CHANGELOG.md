@@ -494,6 +494,7 @@ Correction: the 2026-12-02 "feature table (Hour 64)" entry is Hour 65 in GaugeDa
 - No refit has a CI including 1 (lowest lower bound 1.75, without Florence), so no flood decides the result.
 - Without Harvey: 3.97. Without Ida (largest, 2559 rows): 4.75.
 - Dot plot: figs/loeo_rise_or.png (code/plot_loeo.py).
+- Largest moves: without 2022_ian 5.05 (up), without 2018_florence 3.31 (down). Appendix v0 (paper/appendix_v0.docx) holds the LOEO plot, robustness, fixed-effects and log-rank table.
 
 ## 2026-12-03 - Hour 72 decisions (before running)
 - H5 test with code/h5_limits.py (written by AI): failure rate when the crest reached the equipment limit vs not (dev and test, flood-clustered OR); among failures, share with last reading below own limit, share whose crest never reached it, share at/above NWS flood stage; sensitivity without limits that changed during the flood.
