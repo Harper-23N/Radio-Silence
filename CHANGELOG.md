@@ -493,3 +493,12 @@ Correction: the 2026-12-02 "feature table (Hour 64)" entry is Hour 65 in GaugeDa
 - 24 refits, all converged (data/loeo.csv). Rise OR range 3.31 (without 2018_florence) to 5.05 (without 2022_ian); all-floods 3.99.
 - No refit has a CI including 1 (lowest lower bound 1.75, without Florence), so no flood decides the result.
 - Without Harvey: 3.97. Without Ida (largest, 2559 rows): 4.75.
+- Dot plot: figs/loeo_rise_or.png (code/plot_loeo.py).
+
+## 2026-12-03 - Hour 72 decisions (before running)
+- H5 test with code/h5_limits.py (written by AI): failure rate when the crest reached the equipment limit vs not (dev and test, flood-clustered OR); among failures, share with last reading below own limit, share whose crest never reached it, share at/above NWS flood stage; sensitivity without limits that changed during the flood.
+- H5 rule (Part 4), applied on test floods in this order: (1) Unresolved if fewer than 10 test gauges reach their limit, or many limits look post-flood; (2) otherwise Supported or Contradicted as written.
+- "Many limits look post-flood" = more than half of the test gauges that reached their limit had the limit change during the flood.
+- "Failures below the limit" = last reading before the dark gap below the gauge's own limit (as in the pilot's "stopped reporting below it").
+- Known before running (from the limits only, not failure data): all 29 test gauges that reached their limit had a mid-flood limit change, so H5 is expected to be unresolved whatever the failure numbers show, and the sensitivity check has no gauges left at the limit (not estimable).
+- Descriptive shares and the clustered OR are reported either way.
