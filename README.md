@@ -1,4 +1,4 @@
-# GaugeDark: Round 57 bundle (17 Nov 2026)
+# RadioSilence: (17 Nov 2026)
 
 Pilot work produced by Claude (AI) on 16-17 Nov 2026 for the GaugeDark research guide. **Re-run everything yourself** (Week 2 of the guide, after your forms are signed in Week 1) before using any number. Keep this bundle, and your AI prompt log, for ISEF Form 2A.
 
