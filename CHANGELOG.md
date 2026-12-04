@@ -488,3 +488,8 @@ Correction: the 2026-12-02 "feature table (Hour 64)" entry is Hour 65 in GaugeDa
 - Non-converged fits reported as not estimable.
 - code/loeo.py written by Claude (Anthropic).
 - Committed after running loeo.py (results seen before the commit); the decisions above were written before running.
+
+## 2026-12-03 - Hour 71 results
+- 24 refits, all converged (data/loeo.csv). Rise OR range 3.31 (without 2018_florence) to 5.05 (without 2022_ian); all-floods 3.99.
+- No refit has a CI including 1 (lowest lower bound 1.75, without Florence), so no flood decides the result.
+- Without Harvey: 3.97. Without Ida (largest, 2559 rows): 4.75.
