@@ -480,3 +480,11 @@ Correction: the 2026-12-02 "feature table (Hour 64)" entry is Hour 65 in GaugeDa
 - Log-rank: chi2 4.35, p = 0.037; above-record gauges had 7.05 more failures than expected (185 gauges, 46 failed, 14 floods).
 - Stratified by flood: chi2 3.68, p = 0.055; 5.80 more than expected (9 floods with both groups and a failure).
 - Same direction in both; the flood-aware test is borderline, so H1b is suggestive, not conclusive. Consistent with the Hour 66 above_record OR (4.2).
+
+## 2026-12-03 - Hour 71 decisions (before running)
+- Leave-one-flood-out: Hour 66 primary model refit 24 times, each time without one flood; same rows, formula and flood-clustered errors.
+- Recorded for each: rows and failures left, rise OR and 95% CI (data/loeo.csv).
+- If dropping one flood makes the rise CI include 1, that flood is named in the paper.
+- Non-converged fits reported as not estimable.
+- code/loeo.py written by Claude (Anthropic).
+- Committed after running loeo.py (results seen before the commit); the decisions above were written before running.
