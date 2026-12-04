@@ -514,13 +514,7 @@ Ian check: 3 of the small-rise failures were 75-min gaps about five days before 
 - Sensitivity without changed limits: not estimable (no gauges left at the limit), as expected.
 
 ## 2026-12-04 - Hour 73 results
-<<<<<<< Updated upstream
 - Figure 2 (figs/fig2_forest.png/.pdf): forest plot of the Table 2 main model (data/table2_main.csv), flood-clustered 95% CIs. Figure 3 (figs/fig3_km.png/.pdf): Kaplan-Meier curves, crest above vs within prior record (data/survival_big_rise.csv), with plain and flood-stratified log-rank p (data/logrank_results.csv).
 - Made by code/make_figs_2_3.py (written by AI). It reads the saved result files and does not refit, so the figures match Table 2 and Hours 69-70. lifelines does not install on Python 3.15, so it reuses the Kaplan-Meier function from survival_km.py.
 - Colour-blind check with code/cvd_check.py (daltonlens, written by AI) instead of the Coblis website, so it can be re-run: curves and markers stay distinct under protan, deutan and tritan simulation (figs/fig2_forest_cvd.png, figs/fig3_km_cvd.png). Okabe-Ito colours; KM lines also solid vs dashed.
 - Figures committed in 16bd1cb. No result or rule changes.
-=======
-- Figure 2 (figs/fig2_forest.*) and Figure 3 (figs/fig3_km.*) made by code/make_figs_2_3.py (written by AI) from data/table2_main.csv, survival_big_rise.csv and logrank_results.csv; no refitting.
-- Colour-blind check with code/cvd_check.py (daltonlens): readable under protan, deutan and tritan simulation (figs/*_cvd.png).
-- lifelines does not install on Python 3.15, so the script reuses the KM function from survival_km.py. No result changes.
->>>>>>> Stashed changes
