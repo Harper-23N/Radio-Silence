@@ -526,3 +526,7 @@ Ian check: 3 of the small-rise failures were 75-min gaps about five days before 
 - detector_spec.md v0: inputs limited to data available at time t; outputs OK or ALARM (SILENT, FROZEN, UNDER_READ, IMPLAUSIBLE) every 15 min; starting thresholds to be tuned on dev floods only and locked in thresholds.json before any test flood is replayed.
 - Success rule = H3 (Part 4), unchanged.
 - Decision: lead time = crest time at next downstream gauge minus alarm time, so positive = alarm came first (the guide had the opposite sign).
+
+## 2026-12-04 - Hour 79 silence rule
+- silent_alarm uses 2 x usual interval (spec and guide); the pilot gd_live_rules.py used 3x.
+- Hunt test expects 09:50 UTC with a 15-min floor (09:35 last reading + 15 min). The guide's 09:45 is the no-floor value. Iowa State's inserted 37.52 ft crest at 10:10 UTC is removed, as in Hour 26.
