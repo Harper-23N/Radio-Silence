@@ -541,3 +541,10 @@ Ian check: 3 of the small-rise failures were 75-min gaps about five days before 
 - Tried 48 settings (data/frozen_tuning_dev.csv). Chosen: within 0.10 ft for >= 2 h (4+ readings), rise 0.5 ft in 3 h before, and >= 3 ft above the 24-h low (in flood). 8/10 caught, 0/20 calm low-flow, 4.98 false alarms per 100 calm gauge-days.
 - Rejected 0.25 ft / 1 h: 9/10 caught but 42.81 false alarms per 100 gauge-days.
 - Limitation: 71 of 290 healthy gauges still get a false alarm (flat natural crests); the upstream-neighbour check should address this. Chosen on only 10 FROZEN gauges, so the test floods will show whether it holds.
+
+## 2026-12-05 - Hour 81 implausible rule (dev floods only)
+- implausible_alarm added to gd_detect.py (from gd_live_rules.implausible_alarms): negative (< -0.5 ft), above ceiling = max(op max, prior record) + 2 ft (guide), one-step spike > 15 ft that comes back.
+- Unit tests (test_implausible.py): 1310.71 and negative alarm; Kerrville flash rise does not (its 94.5 ft error at 09:30 UTC does).
+- Dev run 1 (guide rule): 70 episodes, 11 real water. All 11 were record floods climbing past the ceiling gradually (e.g. WCAN7 ceiling 11.03 ft, crest 22.87 ft). Change: above-ceiling must also be > 15 ft above the last good reading. Run 2: 58 episodes, 0 real water, about 1 real error lost.
+- Checked the 22 negative episodes by eye: 9 were error codes (-91 to -961 ft), SSLS1 and NFSN7 were sudden one-reading drops (glitches), but BSJT2 and JCIT2 sit steadily at -0.5 to -0.7 ft (real low water). Change: a negative must also be > 1 ft below the last good reading, or below -50 ft. Run 3: 49 episodes, all confirmed wrong, 0 real water.
+- Unit tests added for both changes (gradual record flood; steady low flow below 0 vs sudden drop).

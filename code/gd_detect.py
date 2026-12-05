@@ -1,4 +1,4 @@
-"""RadioSilence real-time detector (Hours 79-80+): silent_alarm, frozen_alarm. Spec: paper/detector_spec.md.
+"""RadioSilence real-time detector (Hours 79-81+): silent_alarm, frozen_alarm, implausible_alarm. Spec: paper/detector_spec.md.
 
 Every rule takes (series, now) and uses ONLY readings at or before `now`, as if running live.
 series: pandas Series of stage (ft), indexed by reading time (tz-aware UTC DatetimeIndex),
@@ -119,8 +119,63 @@ def frozen_alarm(series, now, upstream=None, n=FROZEN_N, min_flat_h=FROZEN_MIN_F
             "rising_before": bool(rising_before), "upstream_rising": bool(upstream_rising)}
 
 
+# ---------------- IMPLAUSIBLE (Hour 81) ----------------
+NEG_FT = -0.5            # below this = suspicious, but only counts if it is also a sudden drop ...
+NEG_DROP_FT = 1.0        # ... of more than this below the last good reading (dev floods: some gauges
+                         # really sit at -0.5 to -0.7 ft at low flow, e.g. BSJT2, JCIT2) ...
+NEG_ERROR_FT = -50.0     # ... or below this, which is always an error code (e.g. -657.56)
+CEILING_MARGIN_FT = 2.0  # ceiling = max(operational maximum, prior record) + this (pilot P9 lesson)
+NO_CEILING_FT = 150.0    # no ceiling known: impossible if this far above the 24-h median
+SPIKE_FT = 15.0          # one-reading jump bigger than this ...
+CEILING_JUMP_FT = 15.0   # above the ceiling only counts if > this above the last good reading (dev floods:
+                         # record floods climb past the ceiling gradually; errors leap there in one step)
+SPIKE_BACK_FT = 5.0      # ... that comes back to within this of the reading before it
+CHECK_WINDOW_MIN = 15    # implausible_alarm looks at readings that arrived in the last 15 min (one replay step)
+
+
+def implausible_flags(series, now=None, op_max=None, prior_record=None):
+    """Every impossible reading up to `now`, each timed at the first moment it was knowable.
+    why: 'negative' (< NEG_FT AND > NEG_DROP_FT below the last good reading, or < NEG_ERROR_FT), 'above_ceiling' (> max(op_max, prior_record) + CEILING_MARGIN_FT AND
+    > CEILING_JUMP_FT above the last good reading),
+    'far_above_normal' (no ceiling known: > 24-h median + NO_CEILING_FT), or 'spike' (jump > SPIKE_FT
+    that comes straight back; only known when the next reading arrives, so timed at that reading).
+    Returns a list of dicts: reason, why, fired_at, reading_at, stage_ft, ceiling_ft."""
+    s = series.dropna().sort_index() if now is None else _past(series, now)
+    known = [x for x in (op_max, prior_record) if x is not None and pd.notna(x)]
+    ceiling = max(known) + CEILING_MARGIN_FT if known else None
+    t, v, out = s.index, s.to_numpy(dtype=float), []
+    last_ok = None                                      # last reading that was not flagged
+    for i in range(len(v)):
+        why = None
+        if v[i] < NEG_FT and (v[i] < NEG_ERROR_FT or (last_ok is not None and last_ok - v[i] > NEG_DROP_FT)):
+            why = "negative"
+        elif ceiling is not None and v[i] > ceiling and (last_ok is None or v[i] - last_ok > CEILING_JUMP_FT):
+            why = "above_ceiling"
+        elif ceiling is None:
+            day = v[(t >= t[i] - pd.Timedelta(hours=24)) & (t < t[i])]
+            if len(day) >= 4 and v[i] > np.median(day) + NO_CEILING_FT:
+                why = "far_above_normal"
+        if why:
+            out.append({"reason": "IMPLAUSIBLE", "why": why, "fired_at": t[i], "reading_at": t[i],
+                        "stage_ft": round(float(v[i]), 2), "ceiling_ft": ceiling})
+        elif 0 < i < len(v) - 1 and abs(v[i] - v[i - 1]) > SPIKE_FT and abs(v[i + 1] - v[i - 1]) < SPIKE_BACK_FT:
+            out.append({"reason": "IMPLAUSIBLE", "why": "spike", "fired_at": t[i + 1], "reading_at": t[i],
+                        "stage_ft": round(float(v[i]), 2), "ceiling_ft": ceiling})
+        else:
+            last_ok = v[i]
+    return out
+
+
+def implausible_alarm(series, now, op_max=None, prior_record=None, window_min=CHECK_WINDOW_MIN):
+    """ALARM 'IMPLAUSIBLE' at time `now` if an impossible reading became knowable in the last window_min
+    minutes (see implausible_flags). Returns None (OK) or the earliest such flag."""
+    since = now - pd.Timedelta(minutes=window_min)
+    hits = [f for f in implausible_flags(series, now, op_max, prior_record) if since < f["fired_at"] <= now]
+    return hits[0] if hits else None
+
+
 if __name__ == "__main__":
-    # Self-test on made-up 15-minute data (the Hunt test comes next, in Hour 79 step 3).
+    # Self-test on made-up 15-minute data (real-gauge tests: test_gd_detect.py).
     t0 = pd.Timestamp("2025-07-04 00:00", tz="UTC")
     q = pd.Timedelta(minutes=15)
     calm = [2.0 + 0.01 * (i % 3) for i in range(40)]
