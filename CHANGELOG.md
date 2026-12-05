@@ -530,3 +530,8 @@ Ian check: 3 of the small-rise failures were 75-min gaps about five days before 
 ## 2026-12-04 - Hour 79 silence rule
 - silent_alarm uses 2 x usual interval (spec and guide); the pilot gd_live_rules.py used 3x.
 - Hunt test expects 09:50 UTC with a 15-min floor (09:35 last reading + 15 min). The guide's 09:45 is the no-floor value. Iowa State's inserted 37.52 ft crest at 10:10 UTC is removed, as in Hour 26.
+
+## 2026-12-04 - Hour 79 silence floor chosen (dev floods only)
+- Downloaded dev live feeds (code/pull_live_dev.py): 348 saved, 11 no live record. 324 dev gauge-floods usable.
+- data/silence_floor_dev.csv: false alarms per 100 calm gauge-days 1.41 / 0.43 / 0.32 and failures caught 11 / 10 / 9 of 34 for 15 / 30 / 60-min floors.
+- Chosen: 30 min. Cuts false alarms by 70% vs 15 min for one fewer catch; 60 min gains little and delays every alarm 30 min (Hunt 10:35, after the estimated crest). No test flood used.

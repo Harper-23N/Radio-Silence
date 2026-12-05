@@ -1,0 +1,4 @@
+floor_min,calm_gauges,calm_gauge_days,false_alarms,false_per_100_gauge_days,calm_gauges_with_alarm,failed_gauges,failed_caught
+15,290,1847.9,26,1.41,9,34,11
+30,290,1847.9,8,0.43,6,34,10
+60,290,1847.9,6,0.32,4,34,9
