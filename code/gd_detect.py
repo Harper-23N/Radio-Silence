@@ -9,7 +9,7 @@ import pandas as pd
 
 RISE_FT = 0.5          # X: rise needed in the hour before going quiet (pilot's best balance)
 INTERVAL_MULT = 2      # silence = more than 2 x the usual reporting interval (spec)
-MIN_GAP_MIN = 15       # silence floor in minutes; choose 15, 30 or 60 on development floods (Hour 79)
+MIN_GAP_MIN = 30       # silence floor, chosen on dev floods 4 Dec 2026 (data/silence_floor_dev.csv)
 RISE_WINDOW_MIN = 60   # "the hour before going quiet"
 MIN_SPAN_MIN = 45      # need readings covering at least 45 of those 60 min to judge a rise
 
