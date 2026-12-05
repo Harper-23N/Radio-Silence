@@ -521,3 +521,8 @@ Ian check: 3 of the small-rise failures were 75-min gaps about five days before 
 
 ## 2026-12-04 - Hour 75 K3
 - H1 SUPPORTED on test floods (Part 4 rule unchanged): OR 17.41 [9.43, 32.14], 8 floods with big rises (minimum 8). data/k3_h1_results.csv.
+
+## 2026-12-04 - Hour 78 detector spec (before building)
+- detector_spec.md v0: inputs limited to data available at time t; outputs OK or ALARM (SILENT, FROZEN, UNDER_READ, IMPLAUSIBLE) every 15 min; starting thresholds to be tuned on dev floods only and locked in thresholds.json before any test flood is replayed.
+- Success rule = H3 (Part 4), unchanged.
+- Decision: lead time = crest time at next downstream gauge minus alarm time, so positive = alarm came first (the guide had the opposite sign).

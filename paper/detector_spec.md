@@ -1,0 +1,38 @@
+# RadioSilence detector specification (v0, 4 Dec 2026)
+
+**Purpose.** Flag, in real time, when a river gauge stops giving usable data during a flood.
+It reports what the gauge is doing; it does not forecast floods or replace official warnings.
+
+## Inputs (only what was available at time t)
+- The gauge's own readings up to t: stage (ft) and time received (live feed, not the later USGS archive).
+- Its usual reporting interval: median gap between its past readings.
+- Upstream and downstream neighbours' readings up to t (from neighbours.csv).
+- Fixed facts known in advance: USGS operational maximum, the gauge's normal (pre-flood) stage.
+- Never used: future readings, the later archive, survey crests USGS inserted afterwards.
+
+## Output, every 15 minutes, per gauge
+`OK`, or `ALARM` + reason + time. One alarm per episode; it clears when normal readings return.
+
+| Reason | Fires when (starting values; tuned on development floods only) |
+|---|---|
+| SILENT | No reading for more than 2x the usual interval (floor 15, 30 or 60 min, chosen on dev floods) AND stage rose >= 0.5 ft in the hour before going quiet |
+| FROZEN | Last 8 readings vary by < 0.05 ft AND (gauge was rising before OR an upstream neighbour is rising) |
+| UNDER_READ | Upstream neighbour rose > 10 ft in the last T hours (T = travel time) but this gauge rose < 0.3x that |
+| IMPLAUSIBLE | Reading < -0.5 ft, > 1 ft above operational maximum (or > 150 ft above normal if none), or a one-reading spike > 15 ft that comes straight back (timed at the next reading) |
+
+## How it is judged
+- **Failure episode** = a hand- or rule-labelled failure during the rise or crest. **Hit** = an alarm in the episode's first 2 hours.
+- **Episode precision** = alarm episodes that are hits / all alarm episodes. **Recall** = failure episodes caught / all failure episodes.
+- **False alarms per 100 gauge-days** of calm (non-flood) data.
+- **Lead time** = time the crest reaches the next downstream gauge minus alarm time (positive = alarm came first); report the median.
+- **Baselines:** plain missing-data flag (any gap >= 1 h), range check (outside historical min-max), silence rule alone.
+
+## Success rule (H3, set before testing)
+On TEST floods, with thresholds locked beforehand:
+- **Supported:** precision >= 0.6 AND recall >= 0.6, AND detector F1 beats the plain flag in >= 95% of flood-bootstrap resamples.
+- **Contradicted:** F1 beats the silence-only rule or plain flag in < 50% of resamples.
+- **Unresolved:** anything in between; explain why with the error analysis.
+
+## Fairness rules
+Thresholds are tuned on development floods only, written to thresholds.json, committed and marked LOCKED
+in the logbook before any test flood is replayed. Test results are reported whatever they show.
