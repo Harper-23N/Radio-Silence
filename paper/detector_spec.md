@@ -16,7 +16,7 @@ It reports what the gauge is doing; it does not forecast floods or replace offic
 | Reason | Fires when (starting values; tuned on development floods only) |
 |---|---|
 | SILENT | No reading for more than 2x the usual interval (floor 30 min, chosen on dev floods 4 Dec 2026; see data/silence_floor_dev.csv) AND stage rose >= 0.5 ft in the hour before going quiet |
-| FROZEN | Last 8 readings vary by < 0.05 ft AND (gauge was rising before OR an upstream neighbour is rising) |
+| FROZEN | Readings stay within 0.10 ft for at least 2 h (4+ readings) AND the stage is at least 3 ft above the lowest reading in the previous 24 h AND (gauge rose >= 0.5 ft in the 3 h before OR an upstream neighbour is rising) (chosen on dev floods 4 Dec 2026; see data/frozen_tuning_dev.csv) |
 | UNDER_READ | Upstream neighbour rose > 10 ft in the last T hours (T = travel time) but this gauge rose < 0.3x that |
 | IMPLAUSIBLE | Reading < -0.5 ft, > 1 ft above operational maximum (or > 150 ft above normal if none), or a one-reading spike > 15 ft that comes straight back (timed at the next reading) |
 

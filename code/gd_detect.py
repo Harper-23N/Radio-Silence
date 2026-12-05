@@ -1,10 +1,11 @@
-"""RadioSilence real-time detector (Hour 79+). Spec: paper/detector_spec.md.
+"""RadioSilence real-time detector (Hours 79-80+): silent_alarm, frozen_alarm. Spec: paper/detector_spec.md.
 
 Every rule takes (series, now) and uses ONLY readings at or before `now`, as if running live.
 series: pandas Series of stage (ft), indexed by reading time (tz-aware UTC DatetimeIndex),
         from the live feed (not the later USGS archive). NaN stages are ignored.
 Thresholds here are STARTING values. Tune on development floods only, then lock in thresholds.json.
 """
+import numpy as np
 import pandas as pd
 
 RISE_FT = 0.5          # X: rise needed in the hour before going quiet (pilot's best balance)
@@ -57,6 +58,65 @@ def silent_alarm(series, now, rise_ft=RISE_FT, mult=INTERVAL_MULT, min_gap_min=M
             "last_reading_at": last_t, "last_stage_ft": round(float(last_v), 2),
             "rise_ft": round(float(rise), 2), "silent_min": round(silent_min, 1),
             "threshold_min": round(threshold, 1)}
+
+
+# ---------------- FROZEN (Hour 80) ----------------
+FROZEN_N = 4               # at least 4 flat readings ...
+FROZEN_MIN_FLAT_H = 2      # ... over at least 2 hours (chosen on dev floods 4 Dec 2026, data/frozen_tuning_dev.csv)
+FROZEN_TOL_FT = 0.10       # "flat" = within 0.10 ft
+FROZEN_RISE_FT = 0.5
+FROZEN_RISE_WINDOW_H = 3
+FROZEN_IN_FLOOD_FT = 3.0   # flat stage at least 3 ft above the lowest reading in the 24 h before
+FROZEN_BASE_WINDOW_H = 24
+
+
+def _rose(s, end_time, rise_ft, window_h):
+    """True if stage at end_time is >= rise_ft above the lowest reading in the window_h hours before it."""
+    w = s[(s.index >= end_time - pd.Timedelta(hours=window_h)) & (s.index <= end_time)]
+    return len(w) >= 2 and (w.iloc[-1] - w.min()) >= rise_ft
+
+
+def frozen_alarm(series, now, upstream=None, n=FROZEN_N, min_flat_h=FROZEN_MIN_FLAT_H,
+                 tol_ft=FROZEN_TOL_FT, rise_ft=FROZEN_RISE_FT, window_h=FROZEN_RISE_WINDOW_H,
+                 in_flood_ft=FROZEN_IN_FLOOD_FT, base_window_h=FROZEN_BASE_WINDOW_H):
+    """ALARM 'FROZEN' at time `now` if all hold:
+      1. the latest readings have stayed within tol_ft (max - min) for at least n readings
+         (and, if min_flat_h is set, for at least that many hours),
+      2. the gauge was rising before the flat stretch began (>= rise_ft in the window_h hours before it),
+         OR an upstream neighbour is rising now (>= rise_ft in the last window_h hours), and
+      3. (if in_flood_ft > 0) the flat stage is >= in_flood_ft above the lowest reading in the
+         base_window_h hours before the flat stretch, i.e. the river is in flood, not at low flow.
+    upstream: optional Series for the upstream neighbour (same format); None until neighbours.csv exists.
+    Returns None (OK) or a dict: reason, fired_at (first moment the conditions were knowable),
+    flat_since, stage_ft, flat_readings, flat_h, rising_before, upstream_rising.
+    """
+    s = _past(series, now)
+    if len(s) < n + 1:
+        return None
+    rev = s.to_numpy()[::-1]               # the flat stretch: back as far as it stays within tol_ft
+    spread = np.maximum.accumulate(rev) - np.minimum.accumulate(rev)
+    k = int(len(rev)) if (spread < tol_ft).all() else int(np.argmax(spread >= tol_ft))
+    if k < n:
+        return None
+    flat_since = s.index[-k]
+    flat_h = (s.index[-1] - flat_since).total_seconds() / 3600
+    if min_flat_h is not None and flat_h < min_flat_h:
+        return None
+    if in_flood_ft and not _rose(s, flat_since, in_flood_ft, base_window_h):
+        return None
+    rising_before = _rose(s, flat_since, rise_ft, window_h)
+    upstream_rising = False
+    if upstream is not None:
+        u = _past(upstream, now)
+        upstream_rising = _rose(u, now, rise_ft, window_h) if len(u) else False
+    if not (rising_before or upstream_rising):
+        return None
+    fired = s.index[-k + n - 1]
+    if min_flat_h is not None:
+        fired = max(fired, s.index[s.index >= flat_since + pd.Timedelta(hours=min_flat_h)][0])
+    return {"reason": "FROZEN", "fired_at": fired, "flat_since": flat_since,
+            "stage_ft": round(float(s.iloc[-1]), 2), "flat_readings": k, "flat_h": round(flat_h, 2),
+            "rising_before": bool(rising_before), "upstream_rising": bool(upstream_rising)}
 
 
 if __name__ == "__main__":

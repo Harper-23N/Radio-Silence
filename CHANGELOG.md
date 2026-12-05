@@ -535,3 +535,9 @@ Ian check: 3 of the small-rise failures were 75-min gaps about five days before 
 - Downloaded dev live feeds (code/pull_live_dev.py): 348 saved, 11 no live record. 324 dev gauge-floods usable.
 - data/silence_floor_dev.csv: false alarms per 100 calm gauge-days 1.41 / 0.43 / 0.32 and failures caught 11 / 10 / 9 of 34 for 15 / 30 / 60-min floors.
 - Chosen: 30 min. Cuts false alarms by 70% vs 15 min for one fewer catch; 60 min gains little and delays every alarm 30 min (Hunt 10:35, after the estimated crest). No test flood used.
+
+## 2026-12-04 - Hour 80 frozen rule (dev floods only)
+- frozen_alarm added to gd_detect.py. Guide's start (8 readings within 0.05 ft, rising 0.5 ft before) caught 4/10 of my FROZEN gauges, fired on 2 of 20 calm low-flow gauges and gave 9.15 false alarms per 100 calm gauge-days.
+- Tried 48 settings (data/frozen_tuning_dev.csv). Chosen: within 0.10 ft for >= 2 h (4+ readings), rise 0.5 ft in 3 h before, and >= 3 ft above the 24-h low (in flood). 8/10 caught, 0/20 calm low-flow, 4.98 false alarms per 100 calm gauge-days.
+- Rejected 0.25 ft / 1 h: 9/10 caught but 42.81 false alarms per 100 gauge-days.
+- Limitation: 71 of 290 healthy gauges still get a false alarm (flat natural crests); the upstream-neighbour check should address this. Chosen on only 10 FROZEN gauges, so the test floods will show whether it holds.
