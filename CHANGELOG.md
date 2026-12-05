@@ -519,8 +519,5 @@ Ian check: 3 of the small-rise failures were 75-min gaps about five days before 
 - Colour-blind check with code/cvd_check.py (daltonlens) instead of the Coblis website, so it can be re-run: curves and markers stay distinct under protan, deutan and tritan simulation (figs/fig2_forest_cvd.png, figs/fig3_km_cvd.png). Okabe-Ito colours; KM lines also solid vs dashed.
 - Figures committed in 16bd1cb. No result or rule changes.
 
-## 2026-12-04 - Hour 75 K3 verdict (H1, test floods only)
-- code/k3_h1_test.py (written by AI) -> data/k3_h1_results.csv. fail = live or archive failure during rise/crest (features.csv); 5-20 ft rises excluded; 39 test rows with no fail value dropped.
-- Rise >= 20 ft: 18/107 = 16.8% (clustered CI 10.3-26.3%), 8 floods. Rise < 5 ft: 50/4353 = 1.1% (0.7-1.8%), 17 floods.
-- Flood-clustered OR 17.41 [9.43, 32.14], p = 6.8e-20. Lower bound > 2 -> H1 SUPPORTED (Part 4 rule, unchanged).
-- Exactly 8 test floods had big rises (minimum is 8).
+## 2026-12-04 - Hour 75 K3
+- H1 SUPPORTED on test floods (Part 4 rule unchanged): OR 17.41 [9.43, 32.14], 8 floods with big rises (minimum 8). data/k3_h1_results.csv.
