@@ -1,0 +1,3 @@
+group,failed,gauges,floods,rate_pct,ci_lo_clustered,ci_hi_clustered,ci_lo_wilson,ci_hi_wilson,odds_ratio,or_ci_lo,or_ci_hi,p_clustered,floods_with_big_rises,verdict
+rise 20 ft or more,18,107,8,16.822,10.27,26.328,10.914,25.03,17.405,9.427,32.137,0.0,8,SUPPORTED
+rise under 5 ft,50,4353,17,1.149,0.718,1.832,0.872,1.511,17.405,9.427,32.137,0.0,8,SUPPORTED
