@@ -548,3 +548,10 @@ Ian check: 3 of the small-rise failures were 75-min gaps about five days before 
 - Dev run 1 (guide rule): 70 episodes, 11 real water. All 11 were record floods climbing past the ceiling gradually (e.g. WCAN7 ceiling 11.03 ft, crest 22.87 ft). Change: above-ceiling must also be > 15 ft above the last good reading. Run 2: 58 episodes, 0 real water, about 1 real error lost.
 - Checked the 22 negative episodes by eye: 9 were error codes (-91 to -961 ft), SSLS1 and NFSN7 were sudden one-reading drops (glitches), but BSJT2 and JCIT2 sit steadily at -0.5 to -0.7 ft (real low water). Change: a negative must also be > 1 ft below the last good reading, or below -50 ft. Run 3: 49 episodes, all confirmed wrong, 0 real water.
 - Unit tests added for both changes (gradual record flood; steady low flow below 0 vs sudden drop).
+
+## 2026-12-05 - Hour 83 under-read rule (dev floods only)
+- under_read_alarm added. Guide's literal rule (no travel time) fired at Center Point 11:15 UTC, before the wave arrived; added a travel-time lag, a sustained upstream rise, and ignoring implausible upstream readings (Kerrville 94.5 ft error).
+- travel_times.py: crest lag per neighbour pair from dev floods (32 measured, 137 estimated from each flood's median speed; 2 lags < 1 km/h dropped). Rough: Center Point estimated 2.33 h vs ~0.75 h observed on 4 Jul 2025.
+- Tried 81 settings (data/under_read_tuning_dev.csv). Changed only R (10 -> 15 ft): false alarms per 100 calm gauge-days 1.78 -> 0.65 (10 -> 4 of 96 healthy gauges). Kept F 0.3, 1 h, travel x1: R 15 with any F and x0.5-1.5 gives 0.49-0.81, so the extra changes were driven by Center Point alone (overfitting risk).
+- Center Point caught at 14:00 UTC (1.5 h after the crest); with travel x0.5 it would be 12:45 (sensitivity check).
+- Limitation: only 1 catchable labelled under-read gauge (08074000's straight-line filled values are not an upstream mismatch). Stage, not flow, is compared.

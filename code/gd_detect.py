@@ -1,4 +1,4 @@
-"""RadioSilence real-time detector (Hours 79-81+): silent_alarm, frozen_alarm, implausible_alarm. Spec: paper/detector_spec.md.
+"""RadioSilence real-time detector (Hours 79-83+): silent_alarm, frozen_alarm, implausible_alarm, under_read_alarm. Spec: paper/detector_spec.md.
 
 Every rule takes (series, now) and uses ONLY readings at or before `now`, as if running live.
 series: pandas Series of stage (ft), indexed by reading time (tz-aware UTC DatetimeIndex),
@@ -172,6 +172,58 @@ def implausible_alarm(series, now, op_max=None, prior_record=None, window_min=CH
     since = now - pd.Timedelta(minutes=window_min)
     hits = [f for f in implausible_flags(series, now, op_max, prior_record) if since < f["fired_at"] <= now]
     return hits[0] if hits else None
+
+
+# ---------------- UNDER_READ (Hour 83) ----------------
+UR_RISE_FT = 15.0     # R: upstream neighbour rose more than this ...
+UR_WINDOW_H = 1.0     # ... within a window this long ...
+UR_TRAVEL_H = 1.0     # ... ending one travel time ago (fallback when a pair has no travel time; 0 = guide's literal rule)
+UR_TRAVEL_MULT = 1.0  # use travel_h from data/travel_times.csv x this (x0.5 = sensitivity check only)
+UR_FRACTION = 0.3     # F: this gauge rose less than this fraction of the upstream rise over the last window
+                      # Only R changed from the guide (10 -> 15 ft), on false alarms over 96 healthy dev gauges,
+                      # 5 Dec 2026 (data/under_read_tuning_dev.csv)
+UR_FRESH_MIN = 30     # this gauge must have reported in the last 30 min (if not, that is the silence rule's job)
+
+
+def _rise(s, start, end, sustained=False):
+    """Rise within [start, end]: last reading minus the lowest reading in that window (None if < 2 readings).
+    sustained=True uses the lower of the last two readings, so a single bad reading cannot make a rise
+    (Kerrville's live feed went 1.74 -> 94.5 -> 12.59 -> 1.82 ft on 4 Jul 2025)."""
+    w = s[(s.index >= start) & (s.index <= end)]
+    if len(w) < 2:
+        return None
+    top = min(w.iloc[-1], w.iloc[-2]) if sustained else w.iloc[-1]
+    return float(top - w.min())
+
+
+def under_read_alarm(series, now, upstream, travel_h=UR_TRAVEL_H, window_h=UR_WINDOW_H, rise_ft=UR_RISE_FT,
+                     fraction=UR_FRACTION, upstream_op_max=None, upstream_prior_record=None):
+    """ALARM 'UNDER_READ' at time `now` if all hold:
+      1. the upstream neighbour rose > rise_ft within the window_h hours ending travel_h hours ago
+         (sustained over its last two readings; readings flagged by implausible_flags are ignored),
+      2. this gauge is still reporting (a reading in the last UR_FRESH_MIN minutes), and
+      3. this gauge rose < fraction x that upstream rise within the last window_h hours.
+    travel_h = time for water to go from the upstream gauge to this one (per gauge pair; from dev floods).
+    travel_h = 0 is the guide's literal rule (same window for both), which fires early in fast floods.
+    Returns None (OK) or a dict: reason, fired_at, stage_ft, upstream_rise_ft, rise_ft, ratio.
+    """
+    s = _past(series, now)
+    u = _past(upstream, now) if upstream is not None else None
+    if u is None or len(s) < 2 or len(u) < 2:
+        return None
+    if (now - s.index[-1]).total_seconds() / 60 > UR_FRESH_MIN:
+        return None
+    bad = {f["reading_at"] for f in implausible_flags(u, None, upstream_op_max, upstream_prior_record)}
+    u = u[~u.index.isin(list(bad))]
+    lag, win = pd.Timedelta(hours=travel_h), pd.Timedelta(hours=window_h)
+    up = _rise(u, now - lag - win, now - lag, sustained=True)
+    if up is None or up <= rise_ft:
+        return None
+    me = _rise(s, now - win, now)
+    if me is None or me >= fraction * up:
+        return None
+    return {"reason": "UNDER_READ", "fired_at": now, "stage_ft": round(float(s.iloc[-1]), 2),
+            "upstream_rise_ft": round(up, 2), "rise_ft": round(me, 2), "ratio": round(me / up, 2)}
 
 
 if __name__ == "__main__":
