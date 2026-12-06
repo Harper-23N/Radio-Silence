@@ -616,3 +616,21 @@ Ian check: 3 of the small-rise failures were 75-min gaps about five days before 
   Kerrville -> Center Point (training max 14.65 ft) peaks at 23.6 ft when Kerrville reaches 20 ft, and would
   give about 11.8 ft at the 4 Jul 2025 Kerrville crest of 34.29 ft (survey 39.61 ft). Quadratic coefficients
   are kept in vg_models.json for a sensitivity check only.
+
+  ## Hours 95-98 (6 Dec 2026): virtual gauge on test floods, K5
+- K5 UNRESOLVED. On 417 test pair-floods (12 floods) the fitted model's median |crest error| was 1.51 ft
+  (95% flood-bootstrap CI 1.31-2.12), meeting the 2 ft / 3 ft limits, but it beat both hold-last-value and naive
+  transfer in only 66% of pairs (rule: 80%). Error grows with rise size: 1.37 ft (< 10 ft), 1.69 ft (10-20 ft),
+  5.37 ft (> 20 ft).
+- 90% intervals were too narrow: 63.9% of hidden points and 60.2% of crests inside. Training residuals
+  understate error on new floods, worst at crests.
+- Center Point 4 Jul 2025: estimate 57.92 ft vs survey 39.61 ft (+18.31 ft, 15 min late); live feed ~21 ft.
+  Kerrville reached 2.3x its highest training stage, so the model was extrapolating.
+- No test pair rose faster than 3 ft/h on average (max 2.84, median 0.26), so the speed breakdown has two groups.
+
+## Hour 101 (6 Dec 2026): test run
+- Locked detector and baselines run once on 17 test floods (6,775 gauge-floods; 5,339 with live data), 448 min.
+  Output committed before scoring. Detector code unchanged since e49d6fe, thresholds since ab836e9
+  (test_run_info.json records the later commit at the end of the run).
+- DarkWatch live evaluation (21 Nov-6 Dec 2026, 166 gauges): 1 alarm (FROZEN, 11023000), a false alarm by
+  the USGS record (river really was flat near its crest).
