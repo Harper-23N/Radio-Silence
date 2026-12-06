@@ -57,7 +57,7 @@ def summarize(path, peak):
     d = d[pd.to_numeric(d.value_ft, errors="coerce").notna()]
     if d.empty:
         return 0, 0.0, False
-    t = pd.to_datetime(d.time_utc, utc=True).sort_values()
+    t = pd.to_datetime(d.time_utc, utc=True, format="ISO8601", errors="coerce").dropna().sort_values()
     gaps = t.diff().dt.total_seconds().fillna(0) / 3600
     cover = float(gaps[gaps <= 2].sum())           # count only gaps of 2 h or less as covered time
     return len(d), round(cover, 1), bool((t.dt.date == peak).any())

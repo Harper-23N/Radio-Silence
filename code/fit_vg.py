@@ -35,11 +35,13 @@ def grid(path):
     """Series on a 15-min grid over the file's 3-day window; NaN where readings are > 90 min apart."""
     d = pd.read_csv(path)
     v = pd.to_numeric(d.value_ft, errors="coerce")
-    s = pd.Series(v.values, index=pd.to_datetime(d.time_utc, utc=True)).dropna()
+    s = pd.Series(v.values, index=pd.to_datetime(d.time_utc, utc=True, format="ISO8601", errors="coerce"))
+    s = s[s.index.notna()].dropna()
     s = s.groupby(level=0).mean().sort_index()
+    s.index = s.index.as_unit("ns")                    # pandas 3 may store microseconds; asi8 below must be ns
     if len(s) < 2:
         return None
-    g = pd.date_range(s.index[0].ceil("15min"), s.index[-1].floor("15min"), freq=STEP)
+    g = pd.date_range(s.index[0].ceil("15min"), s.index[-1].floor("15min"), freq=STEP).as_unit("ns")
     if len(g) < 2:
         return None
     t = s.index.asi8.astype("float64")
