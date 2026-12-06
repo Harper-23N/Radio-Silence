@@ -649,3 +649,7 @@ Ian check: 3 of the small-rise failures were 75-min gaps about five days before 
   real live-feed problem: 719/720 IMPLAUSIBLE values removed or corrected by USGS, 66 real live silences outside
   rise/crest, 5 stuck feeds. Genuinely false: 123, nearly all FROZEN on flat rivers (122/132). Without SILENT: 85%.
   One gauge (Debby 03078000) gives 91 episodes from a glitch repeating every 8 h.
+
+## 6 Dec 2026: paper files
+- Renamed the virtual-gauge working list to paper/limitations_notes.md; paper/limitations.md is now the Hour 114
+  Limitations section.
