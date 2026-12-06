@@ -594,3 +594,14 @@ Ian check: 3 of the small-rise failures were 75-min gaps about five days before 
 - After the fix: 12 episodes on 7 gauges, 0.86 per 100 gauge-days (SILENT 2 = 0.14, FROZEN 0 = 0.00, IMPLAUSIBLE 10 = 0.72).
 - All IMPLAUSIBLE alarms were real impossible readings (-131.39, -99.99, 422.76, 615 ft; TMRN4 one per day at 10:00 UTC): sensor errors on calm days, not false detections. SILENT's 2 followed small 0.5 ft rises (genuinely false: 0.14 per 100 gauge-days).
 - Pre-fix calm results (data/calm_stress_*_prefix.csv) were rebuilt from the console output of the first run, because the files were overwritten by the post-fix rerun.
+
+## Hours 89-91 (5 Dec 2026)
+- Hour 89: Guadalupe 4 July 2025 timeline with the locked detector (paper/guadalupe_timeline.md). Replayed Hunt,
+  Kerrville, Center Point, Comfort: Kerrville IMPLAUSIBLE 4:30 am CDT, Hunt SILENT 5:05 am CDT; no locked alarm at
+  Center Point or Comfort.
+- Hour 90: detector methods (paper/methods_detector_v0.md) and flowchart (figs/fig_detector_flowchart.png,
+  code/make_flowchart.py).
+- Hour 91: pytest setup (pytest.ini), code/test_locked.py (code matches thresholds.json; Hunt fires 10:05 UTC),
+  out-of-date docstrings fixed in gd_detect.py. All tests pass.
+- Note on dev scores: thresholds.json stores the dev scores from the lock (F1 0.40); after the post-lock FROZEN bug
+  fix, which changed no thresholds, dev F1 was 0.41 (data/baselines_dev.csv). Use the post-fix numbers in Results.
