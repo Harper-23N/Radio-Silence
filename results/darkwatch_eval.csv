@@ -1,0 +1,2 @@
+site,nwsli,watched_for,time_series_id,rule,episode,new_episode,fired_at_utc,poll_utc,silence_start,stage_ft,max_poll_gap_min,detail,verdict,note
+11023000,FSNC1,california,18a7f528ea1a4c4ea67bf5d1ab14a257,FROZEN,1,True,2026-12-02 06:15:00+00:00,2026-12-02 06:37:00+00:00,2026-12-02 03:15:00+00:00,11.13,29906418.443,stuck near 11.13 ft for 3.0 h (4 readings),FALSE_ALARM,USGS record also flat (0.04 ft): the river really was flat
