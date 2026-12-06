@@ -644,3 +644,8 @@ Ian check: 3 of the small-rise failures were 75-min gaps about five days before 
 - Fewer false alarms than on dev floods (0.99 vs 2.27 per 100 calm gauge-days); median lead 6.6 h when it hit.
   Ingest-gap sensitivity check: same conclusion.
 - Error analysis: 189 of 213 failure episodes missed; 918 of 952 alarm episodes false.
+## Hour 104 post-hoc (6 Dec 2026): false alarms checked against the archive
+- Exploratory, after scoring; does not change K4. 790 of 913 checkable "false" alarm episodes (87%) flagged a
+  real live-feed problem: 719/720 IMPLAUSIBLE values removed or corrected by USGS, 66 real live silences outside
+  rise/crest, 5 stuck feeds. Genuinely false: 123, nearly all FROZEN on flat rivers (122/132). Without SILENT: 85%.
+  One gauge (Debby 03078000) gives 91 episodes from a glitch repeating every 8 h.
