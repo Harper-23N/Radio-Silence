@@ -76,6 +76,21 @@ def _rose(s, end_time, rise_ft, window_h):
     return len(w) >= 2 and (w.iloc[-1] - w.min()) >= rise_ft
 
 
+_BAD_CACHE = {}
+
+
+def _bad_readings(series, op_max, prior_record, now):
+    """Times of readings up to `now` that implausible_flags marks (known at `now`). Cached per series, because
+    replay calls this every 15 min on the same series; flags of past readings never change later."""
+    key = (id(series), len(series), series.index[0] if len(series) else None,
+           series.index[-1] if len(series) else None, op_max, prior_record)
+    if key not in _BAD_CACHE:
+        if len(_BAD_CACHE) > 64:
+            _BAD_CACHE.clear()
+        _BAD_CACHE[key] = [(f["fired_at"], f["reading_at"]) for f in implausible_flags(series, None, op_max, prior_record)]
+    return [r for fired, r in _BAD_CACHE[key] if fired <= now]
+
+
 def frozen_alarm(series, now, upstream=None, n=FROZEN_N, min_flat_h=FROZEN_MIN_FLAT_H,
                  tol_ft=FROZEN_TOL_FT, rise_ft=FROZEN_RISE_FT, window_h=FROZEN_RISE_WINDOW_H,
                  in_flood_ft=FROZEN_IN_FLOOD_FT, base_window_h=FROZEN_BASE_WINDOW_H, op_max=None, prior_record=None):
@@ -94,6 +109,10 @@ def frozen_alarm(series, now, upstream=None, n=FROZEN_N, min_flat_h=FROZEN_MIN_F
     flat_since, stage_ft, flat_readings, flat_h, rising_before, upstream_rising.
     """
     s = _past(series, now)
+    if op_max is not None or prior_record is not None:   # post-lock bug fix (5 Dec 2026, found on calm data):
+        bad = _bad_readings(series, op_max, prior_record, now)   # ignore readings IMPLAUSIBLE already flags,
+        if bad:                                                  # e.g. -657 ft, so they cannot fake a rise
+            s = s[~s.index.isin(bad)]
     if len(s) < n + 1:
         return None
     rev = s.to_numpy()[::-1]               # the flat stretch: back as far as it stays within tol_ft

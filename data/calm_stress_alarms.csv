@@ -1,0 +1,17 @@
+site,nwsli,rule,episode,new_episode,fired_at_utc,detail
+02421000,CATA1,SILENT,1,True,2026-10-10 04:45:00+00:00,"last reading 2.34 ft at 04:15, rose 0.55 ft in the hour before; silent > 30 min"
+01573849,HEIP1,SILENT,1,True,2026-10-11 17:00:00+00:00,"last reading 2.87 ft at 16:30, rose 0.53 ft in the hour before; silent > 30 min"
+02336910,NATG1,IMPLAUSIBLE,1,True,2026-10-08 14:30:00+00:00,negative: -99.99 ft at 14:30 (ceiling 62.0 ft)
+02336910,NATG1,IMPLAUSIBLE,2,True,2026-10-09 14:00:00+00:00,negative: -10.0 ft at 14:00 (ceiling 62.0 ft)
+02082585,ROKN7,IMPLAUSIBLE,1,True,2026-10-13 14:15:00+00:00,above_ceiling: 422.76 ft at 14:15 (ceiling 33.7 ft)
+02312000,TRBF1,IMPLAUSIBLE,1,True,2026-10-02 00:00:00+00:00,above_ceiling: 49.37 ft at 00:00 (ceiling 33.1 ft)
+02312000,TRBF1,IMPLAUSIBLE,1,False,2026-10-07 14:45:00+00:00,above_ceiling: 49.45 ft at 14:45 (ceiling 33.1 ft)
+02312000,TRBF1,IMPLAUSIBLE,1,False,2026-10-13 18:45:00+00:00,above_ceiling: 52.5 ft at 18:45 (ceiling 33.1 ft)
+02312000,TRBF1,IMPLAUSIBLE,1,False,2026-10-15 22:45:00+00:00,above_ceiling: 53.28 ft at 22:45 (ceiling 33.1 ft)
+02312000,TRBF1,IMPLAUSIBLE,1,False,2026-10-28 04:45:00+00:00,above_ceiling: 54.51 ft at 04:45 (ceiling 33.1 ft)
+01643590,LBUV2,IMPLAUSIBLE,1,True,2026-10-03 00:36:00+00:00,negative: -21.6 ft at 00:36 (ceiling 15.1 ft)
+01643590,LBUV2,IMPLAUSIBLE,2,True,2026-10-12 20:26:00+00:00,negative: -131.39 ft at 20:26 (ceiling 15.1 ft)
+01643590,LBUV2,IMPLAUSIBLE,3,True,2026-10-14 14:06:00+00:00,above_ceiling: 23.47 ft at 14:06 (ceiling 15.1 ft)
+01408500,TMRN4,IMPLAUSIBLE,1,True,2026-10-02 10:00:00+00:00,above_ceiling: 615.0 ft at 10:00 (ceiling 17.0 ft)
+01408500,TMRN4,IMPLAUSIBLE,2,True,2026-10-03 10:00:00+00:00,above_ceiling: 506.0 ft at 10:00 (ceiling 17.0 ft)
+01408500,TMRN4,IMPLAUSIBLE,3,True,2026-10-04 10:00:00+00:00,above_ceiling: 438.0 ft at 10:00 (ceiling 17.0 ft)

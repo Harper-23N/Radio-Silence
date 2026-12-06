@@ -1,0 +1,5 @@
+rule,alarm_episodes,gauges_with_alarm,per_100_gauge_days
+SILENT,2,2,0.14
+FROZEN,0,0,0.0
+IMPLAUSIBLE,10,5,0.72
+ALL,12,7,0.86

@@ -581,3 +581,16 @@ Ian check: 3 of the small-rise failures were 75-min gaps about five days before 
 - baselines.py: locked detector vs plain missing-data flag (gap >= 1 h), range check (below operational minimum or above prior record), silence rule alone; scored with metrics.py.
 - F1: detector 0.40 (P 0.34, R 0.49, 2.27 false/100 calm gauge-days), plain flag 0.24, range check 0.30 (highest recall 0.63, 5.58 false/100), silence only 0.32 (P 0.53).
 - Flood bootstrap preview (1,000 resamples, dev only): detector F1 beats plain flag 99.7%, range check 96.1%, silence only 68.7%. Real H3 test is on test floods, once.
+
+## 2026-12-05 - Post-lock bug fix: FROZEN ignored error readings (before any test flood)
+- Found by the calm-data stress test (Hour 88): after one impossible reading (e.g. -657.5 ft), frozen_alarm's "in flood" and "rising before" checks measured from it, so normal flat readings looked like a 650 ft rise. Also in dev floods (OHBT2: -873.82 ft then a false FROZEN at 4.11 ft).
+- Fix: frozen_alarm ignores readings implausible_flags already marks. No thresholds changed; thresholds.json and the tag unchanged; no test flood used.
+- test_frozen.py: error reading no longer fakes a flood (191 -> 0 false alarms); Cypress Creek still caught at 128.05 ft; calm low flow quiet.
+- Dev baselines before -> after: DETECTOR alarm episodes 73 -> 70, precision 0.34 -> 0.36, recall 0.49 -> 0.49, F1 0.40 -> 0.41, false alarms per 100 calm gauge-days 2.27 -> 2.11. Bootstrap: beats plain flag 99.7% -> 99.8%, range check 96.1% -> 97.0%, silence only 68.7% -> 70.3% (before: data/baselines_dev_prefix.csv).
+
+## 2026-12-05 - Hour 88 calm-data stress test (locked detector)
+- calm_stress.py: Iowa State live feed, 1-31 Oct 2026 (chosen in advance), 50 random census gauges (seed 2026), 1,392 gauge-days; locked detector; every alarm counts as false; no re-tuning.
+- Before the FROZEN fix: 16 alarm episodes, 1.15 per 100 gauge-days (SILENT 2, FROZEN 4, IMPLAUSIBLE 10); all 4 FROZEN alarms followed an impossible negative reading (the bug).
+- After the fix: 12 episodes on 7 gauges, 0.86 per 100 gauge-days (SILENT 2 = 0.14, FROZEN 0 = 0.00, IMPLAUSIBLE 10 = 0.72).
+- All IMPLAUSIBLE alarms were real impossible readings (-131.39, -99.99, 422.76, 615 ft; TMRN4 one per day at 10:00 UTC): sensor errors on calm days, not false detections. SILENT's 2 followed small 0.5 ft rises (genuinely false: 0.14 per 100 gauge-days).
+- Pre-fix calm results (data/calm_stress_*_prefix.csv) were rebuilt from the console output of the first run, because the files were overwritten by the post-fix rerun.

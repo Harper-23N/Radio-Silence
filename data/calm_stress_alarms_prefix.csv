@@ -1,0 +1,17 @@
+site,nwsli,rule,fired_at_utc,detail,note
+02421000,CATA1,SILENT,2026-10-10 04:45:00+00:00,"last reading 2.34 ft at 04:15, rose 0.55 ft in the hour before; silent > 30 min",reconstructed from console output (pre-fix run)
+01573849,HEIP1,SILENT,2026-10-11 17:00:00+00:00,"last reading 2.87 ft at 16:30, rose 0.53 ft in the hour before; silent > 30 min",
+02336910,NATG1,IMPLAUSIBLE,2026-10-08 14:30:00+00:00,"negative: -99.99 ft at 14:30 (ceiling 62.0 ft)",
+02336910,NATG1,FROZEN,2026-10-08 16:45:00+00:00,"stuck near 5.48 ft for 2.0 h (9 readings)",bug: follows -99.99
+02336910,NATG1,IMPLAUSIBLE,2026-10-09 14:00:00+00:00,"negative: -10.0 ft at 14:00 (ceiling 62.0 ft)",
+02336910,NATG1,FROZEN,2026-10-09 16:15:00+00:00,"stuck near 5.37 ft for 2.0 h (9 readings)",bug: follows -10.0
+02082585,ROKN7,IMPLAUSIBLE,2026-10-13 14:15:00+00:00,"above_ceiling: 422.76 ft at 14:15 (ceiling 33.7 ft)",
+02312000,TRBF1,IMPLAUSIBLE,2026-10-02 00:00:00+00:00,"above_ceiling: 49.37 ft at 00:00 (ceiling 33.1 ft)",
+01643590,LBUV2,IMPLAUSIBLE,2026-10-03 00:36:00+00:00,"negative: -21.6 ft at 00:36 (ceiling 15.1 ft)",
+01643590,LBUV2,FROZEN,2026-10-03 02:46:00+00:00,"stuck near 0.43 ft for 2.17 h (27 readings)",bug: follows -21.6
+01643590,LBUV2,IMPLAUSIBLE,2026-10-12 20:26:00+00:00,"negative: -131.39 ft at 20:26 (ceiling 15.1 ft)",
+01643590,LBUV2,FROZEN,2026-10-13 17:01:00+00:00,"stuck near 0.6 ft for 2.17 h (27 readings)",bug: follows -131.39
+01643590,LBUV2,IMPLAUSIBLE,2026-10-14 14:06:00+00:00,"above_ceiling: 23.47 ft at 14:06 (ceiling 15.1 ft)",
+01408500,TMRN4,IMPLAUSIBLE,2026-10-02 10:00:00+00:00,"above_ceiling: 615.0 ft at 10:00 (ceiling 17.0 ft)",
+01408500,TMRN4,IMPLAUSIBLE,2026-10-03 10:00:00+00:00,"above_ceiling: 506.0 ft at 10:00 (ceiling 17.0 ft)",
+01408500,TMRN4,IMPLAUSIBLE,2026-10-04 10:00:00+00:00,"above_ceiling: 438.0 ft at 10:00 (ceiling 17.0 ft)",

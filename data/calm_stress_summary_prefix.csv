@@ -1,0 +1,5 @@
+rule,alarm_episodes,gauges_with_alarm,per_100_gauge_days,note
+SILENT,2,2,0.14,"pre-fix run 5 Dec 2026 (before FROZEN ignored implausible readings); reconstructed from console output; 50 gauges, 1392 gauge-days"
+FROZEN,4,2,0.29,"pre-fix; all 4 follow an implausible negative reading (the bug)"
+IMPLAUSIBLE,10,5,0.72,pre-fix
+ALL,16,7,1.15,pre-fix
