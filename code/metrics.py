@@ -97,21 +97,15 @@ def archive_crest(event, site, start, end):
     return None if d.empty else d.loc[d.v.idxmax(), "t"]
 
 
-def main():
-    if len(sys.argv) < 2:
-        sys.exit("usage: python code/metrics.py data/replay_<floods>.csv")
-    rp = Path(sys.argv[1])
-    r = pd.read_csv(rp, dtype={"site": str})
-    r["fired_at_utc"] = pd.to_datetime(r.fired_at_utc, utc=True)
-    floods = sorted(r.event.unique()) if len(r) else []
+def truth(floods):
+    """Labelled failure episodes, fail flags, calm live days and crest times for these (dev) floods."""
     f = pd.read_csv(DATA / "features.csv", dtype={"site": str})
-    f = f[f.event.isin(floods) | f.event.isin(sys.argv[2:])]
+    f = f[f.event.isin(floods)]
     if (f.dev_test == "test").any():
         sys.exit("Test floods are scored once, after thresholds are locked (Hour 88).")
     win = pd.read_csv(DATA / "census_archive_dev.csv", dtype={"site": str}).set_index(["event", "site"])
     live = pd.read_csv(DATA / "census_live_dev.csv", dtype={"site": str}).set_index(["event", "site"])
     lab = pd.read_csv(DATA / "my_live_labels.csv", dtype={"site": str}).set_index(["event", "site"])
-
     eps, skipped = [], {}
     for x in f[f.fail == 1].itertuples():
         key = (x.event, x.site)
@@ -126,12 +120,7 @@ def main():
                 eps.append({"event": x.event, "site": x.site, "start": pd.Timestamp(g["start_utc"]),
                             "end": pd.Timestamp(g["end_utc"]), "class": cls or "unknown"})
     episodes = pd.DataFrame(eps, columns=["event", "site", "start", "end", "class"])
-
     fail = {(x.event, x.site): x.fail for x in f.itertuples()}
-    r["fail"] = [fail.get((e, s)) for e, s in zip(r.event, r.site)]
-    alarms = r[r.fail.isin([0, 1])].copy()
-    alarms["episode"] = alarms.groupby(["event", "site", "rule"]).new_episode.transform(lambda s: s.astype(bool).cumsum())
-
     calm_days = 0.0
     for x in f[f.fail == 0].itertuples():
         if (x.event, x.site) in win.index:
@@ -142,17 +131,36 @@ def main():
     for e in episodes[["event", "site"]].drop_duplicates().itertuples():
         w = win.loc[(e.event, e.site)]
         crest[(e.event, e.site)] = archive_crest(e.event, e.site, pd.Timestamp(w.start_utc), pd.Timestamp(w.end_utc))
+    return {"episodes": episodes, "fail": fail, "calm_days": calm_days, "crest": crest, "skipped": skipped}
 
-    res = score(alarms, episodes, calm_days, crest)
+
+def prepare(replay_rows, fail):
+    """Replay rows -> alarms table for score(): keep gauges with fail 0/1, number episodes per rule."""
+    r = replay_rows.copy()
+    r["fired_at_utc"] = pd.to_datetime(r.fired_at_utc, utc=True)
+    r["fail"] = [fail.get((e, s)) for e, s in zip(r.event, r.site)]
+    a = r[r.fail.isin([0, 1])].copy()
+    if len(a):
+        a["episode"] = a.groupby(["event", "site", "rule"]).new_episode.transform(lambda s: s.astype(bool).cumsum())
+    return a
+
+
+def main():
+    if len(sys.argv) < 2:
+        sys.exit("usage: python code/metrics.py data/replay_<floods>.csv")
+    rp = Path(sys.argv[1])
+    r = pd.read_csv(rp, dtype={"site": str})
+    floods = sorted(r.event.unique()) if len(r) else []
+    t = truth(floods)
+    episodes, crest = t["episodes"], t["crest"]
+    res = score(prepare(r, t["fail"]), episodes, t["calm_days"], crest)
     out = pd.DataFrame(res).T
     print(f"floods: {', '.join(floods)}; failure episodes: {len(episodes)} on {episodes.site.nunique()} gauges "
-          f"(by class: {episodes['class'].value_counts().to_dict()}); left out: {skipped}")
-    print(f"calm live data: {calm_days:.0f} gauge-days; archive crest times found: "
+          f"(by class: {episodes['class'].value_counts().to_dict()}); left out: {t['skipped']}")
+    print(f"calm live data: {t['calm_days']:.0f} gauge-days; archive crest times found: "
           f"{sum(v is not None for v in crest.values())} of {len(crest)}")
     show = out.copy()
-    for c in ["precision", "recall", "f1"]:
-        show[c] = show[c].astype(float).round(2)
-    for c in ["false_per_100_calm_gauge_days", "median_delay_h", "median_lead_h"]:
+    for c in ["precision", "recall", "f1", "false_per_100_calm_gauge_days", "median_delay_h", "median_lead_h"]:
         show[c] = show[c].astype(float).round(2)
     print(show.to_string())
     dest = DATA / f"metrics_{rp.stem}.csv"

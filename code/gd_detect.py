@@ -63,10 +63,10 @@ def silent_alarm(series, now, rise_ft=RISE_FT, mult=INTERVAL_MULT, min_gap_min=M
 # ---------------- FROZEN (Hour 80) ----------------
 FROZEN_N = 4               # at least 4 flat readings ...
 FROZEN_MIN_FLAT_H = 2      # ... over at least 2 hours (chosen on dev floods 4 Dec 2026, data/frozen_tuning_dev.csv)
-FROZEN_TOL_FT = 0.10       # "flat" = within 0.10 ft
+FROZEN_TOL_FT = 0.05       # "flat" = within 0.05 ft (Hour 85: whole-detector F1 on all 7 dev floods)
 FROZEN_RISE_FT = 0.5
 FROZEN_RISE_WINDOW_H = 3
-FROZEN_IN_FLOOD_FT = 3.0   # flat stage at least 3 ft above the lowest reading in the 24 h before
+FROZEN_IN_FLOOD_FT = 6.0   # flat stage at least 6 ft above the lowest reading in the 24 h before (Hour 85)
 FROZEN_BASE_WINDOW_H = 24
 
 
@@ -233,6 +233,21 @@ def under_read_alarm(series, now, upstream, travel_h=UR_TRAVEL_H, window_h=UR_WI
         return None
     return {"reason": "UNDER_READ", "fired_at": now, "stage_ft": round(float(s.iloc[-1]), 2),
             "upstream_rise_ft": round(up, 2), "rise_ft": round(me, 2), "ratio": round(me / up, 2)}
+
+
+# ---------------- LOCKED DETECTOR (Hour 85) ----------------
+ACTIVE_RULES = ("SILENT", "FROZEN", "IMPLAUSIBLE")   # UNDER_READ left out: no hits on dev floods, F1 tie -> simpler
+
+
+def current_thresholds():
+    """Every setting the detector uses, as written to data/thresholds.json (write_thresholds.py)."""
+    names = ["RISE_FT", "INTERVAL_MULT", "MIN_GAP_MIN", "RISE_WINDOW_MIN", "MIN_SPAN_MIN",
+             "FROZEN_N", "FROZEN_MIN_FLAT_H", "FROZEN_TOL_FT", "FROZEN_RISE_FT", "FROZEN_RISE_WINDOW_H",
+             "FROZEN_IN_FLOOD_FT", "FROZEN_BASE_WINDOW_H",
+             "NEG_FT", "NEG_DROP_FT", "NEG_ERROR_FT", "CEILING_MARGIN_FT", "CEILING_JUMP_FT", "NO_CEILING_FT",
+             "SPIKE_FT", "SPIKE_BACK_FT", "SPIKE_MAX_GAP_MIN", "CHECK_WINDOW_MIN",
+             "UR_RISE_FT", "UR_WINDOW_H", "UR_TRAVEL_H", "UR_TRAVEL_MULT", "UR_FRACTION", "UR_FRESH_MIN"]
+    return {"active_rules": list(ACTIVE_RULES), **{n: globals()[n] for n in names}}
 
 
 if __name__ == "__main__":

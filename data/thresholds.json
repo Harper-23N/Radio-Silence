@@ -1,0 +1,56 @@
+{
+  "locked": true,
+  "locked_on": "2026-12-05",
+  "chosen_on": "all 7 development floods (harvey, texas, helene, vermont, kentucky, yellowstone, waverly)",
+  "criterion": "best whole-detector F1 (metrics.py); ties -> simpler / current value",
+  "dev_scores": {
+    "precision": 0.34,
+    "recall": 0.49,
+    "f1": 0.4,
+    "false_per_100_calm_gauge_days": 2.27,
+    "source": "data/frozen_combo_dev.csv (SILENT+IMPLAUSIBLE+FROZEN, tol 0.05 ft, 2 h, 6 ft)"
+  },
+  "evidence": [
+    "data/lock_tuning_dev.csv",
+    "data/frozen_combo_dev.csv",
+    "data/silence_floor_dev.csv",
+    "data/frozen_tuning_dev.csv",
+    "data/implausible_dev.csv",
+    "data/under_read_tuning_dev.csv"
+  ],
+  "thresholds": {
+    "active_rules": [
+      "SILENT",
+      "FROZEN",
+      "IMPLAUSIBLE"
+    ],
+    "RISE_FT": 0.5,
+    "INTERVAL_MULT": 2,
+    "MIN_GAP_MIN": 30,
+    "RISE_WINDOW_MIN": 60,
+    "MIN_SPAN_MIN": 45,
+    "FROZEN_N": 4,
+    "FROZEN_MIN_FLAT_H": 2,
+    "FROZEN_TOL_FT": 0.05,
+    "FROZEN_RISE_FT": 0.5,
+    "FROZEN_RISE_WINDOW_H": 3,
+    "FROZEN_IN_FLOOD_FT": 6.0,
+    "FROZEN_BASE_WINDOW_H": 24,
+    "NEG_FT": -0.5,
+    "NEG_DROP_FT": 1.0,
+    "NEG_ERROR_FT": -50.0,
+    "CEILING_MARGIN_FT": 2.0,
+    "CEILING_JUMP_FT": 15.0,
+    "NO_CEILING_FT": 150.0,
+    "SPIKE_FT": 15.0,
+    "SPIKE_BACK_FT": 5.0,
+    "SPIKE_MAX_GAP_MIN": 60,
+    "CHECK_WINDOW_MIN": 15,
+    "UR_RISE_FT": 15.0,
+    "UR_WINDOW_H": 1.0,
+    "UR_TRAVEL_H": 1.0,
+    "UR_TRAVEL_MULT": 1.0,
+    "UR_FRACTION": 0.3,
+    "UR_FRESH_MIN": 30
+  }
+}

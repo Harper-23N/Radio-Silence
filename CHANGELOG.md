@@ -568,3 +568,11 @@ Ian check: 3 of the small-rise failures were 75-min gaps about five days before 
 - Guadalupe: Hunt SILENT 10:05 UTC (5:05 am CDT); Kerrville IMPLAUSIBLE 94.5 ft 09:30; Center Point UNDER_READ 14:00; Center Point FROZEN 8 Jul 00:15 (known false alarm after reset).
 - Reading the texas + harvey log by eye (123 alarms) found three problems, fixed on dev data: (1) repeats of one problem counted as separate alarms -> same rule on same gauge within 6 h = one episode; (2) FROZEN fired on feeds stuck at 1310.71 ft -> frozen skips impossible levels (Hours 23-24 rule: that is IMPLAUSIBLE); (3) a spike "confirmed" by a reading 20 h later (NSBT2) -> next reading must arrive within 1 h.
 - Known weakness: FROZEN fires on slow, flat Harvey bayou crests.
+
+## 2026-12-05 - Hour 85 thresholds LOCKED (all 7 dev floods)
+- tune_lock_dev.py: baseline all four rules F1 0.24 (P 0.16, R 0.51, 6.95 false/100 calm gauge-days); 35 failure episodes, 1,898 calm gauge-days. Only FROZEN settings moved F1; others within 0.24-0.25 -> kept current values (ties -> simpler).
+- tune_frozen_combo_dev.py (decision rule set before running: keep FROZEN only if best F1 >= SILENT+IMPLAUSIBLE alone, 0.38): best FROZEN 0.05 ft, 2 h, 6 ft -> F1 0.40 -> FROZEN kept with these values (was 0.10 ft, 3 ft).
+- UNDER_READ left out of the locked detector (no hits; F1 0.40 with or without it).
+- Locked detector: SILENT + FROZEN + IMPLAUSIBLE. Dev scores: P 0.34, R 0.49, F1 0.40, 2.27 false alarms per 100 calm gauge-days. data/thresholds.json written from gd_detect.py; replay.py refuses test floods unless it is locked and matches.
+- Precision is a lower bound (live-only failures are not labelled).
+- Spec v1: "How it is judged" updated to match metrics.py (Hour 87). Lead time is now USGS crest time at the gauge minus alarm (was crest at the next downstream gauge, Hour 78), because many gauges have no downstream neighbour with data.
