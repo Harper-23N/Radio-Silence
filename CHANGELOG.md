@@ -634,3 +634,13 @@ Ian check: 3 of the small-rise failures were 75-min gaps about five days before 
   (test_run_info.json records the later commit at the end of the run).
 - DarkWatch live evaluation (21 Nov-6 Dec 2026, 166 gauges): 1 alarm (FROZEN, 11023000), a false alarm by
   the USGS record (river really was flat near its crest).
+
+  ## Hours 102-103 (6 Dec 2026): test scoring, K4
+- K4 CONTRADICTED. On 17 test floods (213 failure episodes on 130 gauges; 87,372 calm gauge-days) the locked
+  detector scored F1 0.06 (95% flood-bootstrap CI 0.04-0.10; precision 0.04, recall 0.11), against 0.40 on dev
+  floods. It beat the plain missing-data flag in 87.6% of resamples but the silence rule alone in only 18.2%
+  and the range check in 17.4% (rule: >= 50% against both silence-only and plain flag). All F1 differences'
+  95% intervals include 0.
+- Fewer false alarms than on dev floods (0.99 vs 2.27 per 100 calm gauge-days); median lead 6.6 h when it hit.
+  Ingest-gap sensitivity check: same conclusion.
+- Error analysis: 189 of 213 failure episodes missed; 918 of 952 alarm episodes false.
