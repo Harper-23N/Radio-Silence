@@ -4,6 +4,13 @@ Run from the project folder:
     python code/nldi_neighbours.py --dev     # development-flood gauges only (387 gauges, about 20 min)
     python code/nldi_neighbours.py           # all gauges in features.csv (4,215, about 3.5 h; resumable)
     python code/nldi_neighbours.py --check   # no internet: just print the Guadalupe check from the cache
+    python code/nldi_neighbours.py --fast    # all gauges, but far fewer requests (see below)
+
+--fast (added 5 Dec 2026 after long HTTP 429 waits): about 1 request per gauge instead of 3.
+  - Gauge coordinates come from data/site_meta.csv / site_meta_dev.csv instead of an NLDI request.
+  - Only upstream (UM) is requested. Downstream neighbours among my gauges are found by reversing the
+    upstream lists (if A lists B upstream, B has A downstream). Downstream replies already cached are used.
+  - Only gauges with a live-feed file in data/live/ are requested (the detector cannot run on the others).
 
 For each gauge it asks the Network-Linked Data Index (NLDI) for NWIS sites within 100 km along the river:
     https://api.water.usgs.gov/nldi/linked-data/nwissite/USGS-<site>/navigation/UM/nwissite?distance=100  (upstream mainstem)
@@ -38,12 +45,14 @@ GUADALUPE = [("08165500", "Hunt"), ("08166140", "Kerrville abv Bear Ck"), ("0816
              ("08166250", "Center Point"), ("08167000", "Comfort")]
 
 
-def fetch(site, mode):
-    """mode 'self', 'UM' or 'DM'. Returns the GeoJSON dict (cached), or None if the NLDI has no such site."""
+def fetch(site, mode, cached_only=False):
+    """mode 'self', 'UM' or 'DM'. Returns the GeoJSON dict (cached), or None if cached_only and not cached."""
     CACHE.mkdir(parents=True, exist_ok=True)
     path = CACHE / f"{site}_{mode}.json"
     if path.is_file():
         return json.loads(path.read_text(encoding="utf-8"))
+    if cached_only:
+        return None
     url = BASE.format(site=site) + ("?f=json" if mode == "self" else
                                     f"/navigation/{mode}/nwissite?distance={DISTANCE_KM}&f=json")
     req = urllib.request.Request(url, headers={"Accept": "application/json", "User-Agent": "RadioSilence student project"})
@@ -93,16 +102,35 @@ def km(a, b):
     return 6371.0 * 2 * math.asin(math.sqrt(h))
 
 
-def build(sites, census, offline=False):
+def local_coords():
+    """{site: (lon, lat, '')} from site_meta files (no NLDI request needed)."""
+    out = {}
+    for name in ("site_meta.csv", "site_meta_dev.csv"):
+        p = DATA / name
+        if p.is_file():
+            m = pd.read_csv(p, dtype={"site": str}).dropna(subset=["latitude", "longitude"])
+            for site, lat, lon in zip(m.site, m.latitude, m.longitude):
+                out[site] = (float(lon), float(lat), "")
+    return out
+
+
+def build(sites, census, offline=False, fast=False):
     rows, missing, failed = [], [], []
+    coords = local_coords() if fast else {}
     for i, site in enumerate(sites, 1):
-        if offline and not (CACHE / f"{site}_self.json").is_file():
+        if offline and not (fast and site in coords) and not (CACHE / f"{site}_self.json").is_file():
             continue
         try:
-            me = points(fetch(site, "self")).get(site)
-            replies = {} if me is None else {
-                mode: fetch(site, mode) for mode in ("UM", "DM")
-                if not (offline and not (CACHE / f"{site}_{mode}.json").is_file())}
+            me = coords.get(site) if fast else None
+            if me is None:
+                me = points(fetch(site, "self", cached_only=offline)).get(site)
+            replies = {}
+            if me is not None:
+                for mode in ("UM", "DM"):
+                    only_cache = offline or (fast and mode == "DM")
+                    r = fetch(site, mode, cached_only=only_cache)
+                    if r is not None:
+                        replies[mode] = r
         except (urllib.error.URLError, TimeoutError, OSError) as e:
             failed.append(site)
             print(f"  {site}: failed after {MAX_TRIES} tries ({e}); rerun later to fill it in", flush=True)
@@ -122,8 +150,23 @@ def build(sites, census, offline=False):
             print(f"  {i}/{len(sites)} gauges done", flush=True)
     if failed:
         print(f"{len(failed)} gauges failed (server busy); rerun the same command to fill them in", flush=True)
-    return pd.DataFrame(rows, columns=["site", "neighbour", "neighbour_name", "direction", "distance_km",
-                                       "rank", "in_census"]), missing
+    d = pd.DataFrame(rows, columns=["site", "neighbour", "neighbour_name", "direction", "distance_km",
+                                    "rank", "in_census"])
+    if fast and len(d):
+        d = add_reversed_downstream(d)
+    return d, missing
+
+
+def add_reversed_downstream(d):
+    """Add downstream rows among my gauges by reversing upstream rows, where no DM reply gave them."""
+    up = d[(d.direction == "upstream") & d.in_census]
+    rev = pd.DataFrame({"site": up.neighbour, "neighbour": up.site, "neighbour_name": "", "direction": "downstream",
+                        "distance_km": up.distance_km, "rank": 0, "in_census": True})
+    have = set(zip(d[d.direction == "downstream"].site, d[d.direction == "downstream"].neighbour))
+    rev = rev[[(a, b) not in have for a, b in zip(rev.site, rev.neighbour)]]
+    d = pd.concat([d, rev], ignore_index=True).sort_values(["site", "direction", "distance_km"])
+    d["rank"] = d.groupby(["site", "direction"]).cumcount() + 1
+    return d.reset_index(drop=True)
 
 
 def guadalupe_check(d):
@@ -140,13 +183,27 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--dev", action="store_true", help="development-flood gauges only")
     p.add_argument("--check", action="store_true", help="no internet: build from the cache and print the check")
+    p.add_argument("--fast", action="store_true", help="1 request per gauge: local coordinates, upstream only, "
+                                                        "only gauges with a live file")
     a = p.parse_args()
     f = pd.read_csv(DATA / "features.csv", dtype={"site": str})
     census = set(f.site)
     sites = sorted(set(f[f.dev_test == "dev"].site) if a.dev else census)
+    if a.fast:
+        ids = {}
+        for name in ("census_nwsli.csv", "census_live_dev.csv"):
+            if (DATA / name).is_file():
+                m = pd.read_csv(DATA / name, dtype=str)
+                ids.update({s_: n for s_, n in zip(m.site, m.nwsli) if isinstance(n, str) and n.strip()})
+        live = {s_ for e, s_ in zip(f.event, f.site)
+                if s_ in ids and (DATA / "live" / e / f"{ids[s_].strip().upper()}.csv").is_file()}
+        print(f"--fast: {len(live & set(sites))} of {len(sites)} gauges have a live file; only those are requested",
+              flush=True)
+        sites = sorted(live & set(sites))
     if not a.check:
-        print(f"{len(sites)} gauges; cached replies are reused; about {3 * PAUSE_S:.0f} s per new gauge", flush=True)
-    d, missing = build(sites, census, offline=a.check)
+        per = 1 if a.fast else 3
+        print(f"{len(sites)} gauges; cached replies are reused; about {per * PAUSE_S:.0f} s per new gauge", flush=True)
+    d, missing = build(sites, census, offline=a.check, fast=a.fast)
     d.to_csv(DATA / "neighbours.csv", index=False)
     print(f"\nwrote data/neighbours.csv: {len(d)} rows, {d.site.nunique()} gauges with at least one neighbour")
     if missing:

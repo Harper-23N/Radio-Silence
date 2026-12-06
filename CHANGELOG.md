@@ -549,6 +549,13 @@ Ian check: 3 of the small-rise failures were 75-min gaps about five days before 
 - Checked the 22 negative episodes by eye: 9 were error codes (-91 to -961 ft), SSLS1 and NFSN7 were sudden one-reading drops (glitches), but BSJT2 and JCIT2 sit steadily at -0.5 to -0.7 ft (real low water). Change: a negative must also be > 1 ft below the last good reading, or below -50 ft. Run 3: 49 episodes, all confirmed wrong, 0 real water.
 - Unit tests added for both changes (gradual record flood; steady low flow below 0 vs sudden drop).
 
+## 2026-12-05 - Hour 82 neighbours (NLDI)
+- code/nldi_neighbours.py: USGS NLDI upstream (UM) and downstream (DM) mainstem NWIS sites within 100 km; data/neighbours.csv. Guadalupe order verified (Hunt -> Kerrville abv Bear Ck -> Kerrville -> Center Point -> Comfort).
+- Distance is straight-line between gauges (NLDI gives no river distance); mainstem only.
+- HTTP 429 (rate limited) during the dev run: added 2 s pacing and back-off. For test-flood gauges added --fast: coordinates from site_meta.csv, upstream only (downstream among my gauges by reversing upstream lists), only gauges with a live file. Result: 3,511 gauges requested, 75,791 rows, 3,589 gauges with a neighbour (2,884 upstream, 3,454 downstream).
+- Gauges without a live file have no neighbours (the detector cannot run on them).
+- travel_times.py rerun so test gauges get travel times (still measured on dev floods only).
+
 ## 2026-12-05 - Hour 83 under-read rule (dev floods only)
 - under_read_alarm added. Guide's literal rule (no travel time) fired at Center Point 11:15 UTC, before the wave arrived; added a travel-time lag, a sustained upstream rise, and ignoring implausible upstream readings (Kerrville 94.5 ft error).
 - travel_times.py: crest lag per neighbour pair from dev floods (32 measured, 137 estimated from each flood's median speed; 2 lags < 1 km/h dropped). Rough: Center Point estimated 2.33 h vs ~0.75 h observed on 4 Jul 2025.
