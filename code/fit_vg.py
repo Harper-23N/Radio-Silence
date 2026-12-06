@@ -12,9 +12,10 @@ For each pair-flood (its own training floods, all before its test flood):
      upstream(t - lag) vs downstream(t), pooled over all training floods (as in the pilot's best_lag).
   3. Fit  linear:    D(t) = a + b * U(t - lag)
           quadratic: D(t) = a + b * U(t - lag) + c * U(t - lag)^2      (least squares, all training points)
-  4. Choose between them with leave-one-flood-out on the training floods: fit on the others, predict the
-     held-out flood's downstream crest, and keep the model with the smaller median absolute crest error
-     (linear if within 0.1 ft: simpler). The test flood is never used.
+  4. Use LINEAR for every pair (pre-test decision, Hour 94, 6 Dec 2026): of 155 pairs where the quadratic won
+     leave-one-flood-out, 104 curved downward and 62 turned over inside their own training range, so they
+     would predict a LOWER downstream stage for a bigger upstream flood. The quadratic is still fitted and
+     saved (with its leave-one-flood-out errors) for a sensitivity check; "quad_would_win" records the old rule.
   5. Save coefficients, lag, training RMSE and the residual 5th/95th percentiles (for Hour 103's intervals).
 """
 import json
@@ -159,13 +160,13 @@ def main():
             rows.append({"key": key, "pair_id": r.pair_id, "event": r.event, "role": r.role,
                          "n_floods": len(floods), "chosen": "", "note": "could not fit (no variation upstream)"})
             continue
-        quad_better = "quadratic" in lofo and lofo["quadratic"] < lofo["linear"] - TIE_FT
-        m["chosen"] = "quadratic" if quad_better else "linear"
+        m["quad_would_win"] = bool("quadratic" in lofo and lofo["quadratic"] < lofo["linear"] - TIE_FT)
+        m["chosen"] = "linear"                                  # pre-test decision: see docstring step 4
         models[key] = m
         c = m[m["chosen"]]
         rows.append({"key": key, "pair_id": r.pair_id, "event": r.event, "role": r.role, "n_floods": len(floods),
                      "lag_h": m["lag_h"], "lag_corr": m["lag_corr"], "travel_h_hour83": r.travel_h,
-                     "chosen": m["chosen"], "train_rmse_ft": c["train_rmse_ft"],
+                     "chosen": m["chosen"], "quad_would_win": m["quad_would_win"], "train_rmse_ft": c["train_rmse_ft"],
                      "lofo_median_abs_crest_err_ft": c["lofo_median_abs_crest_err_ft"], "note": ""})
         if n % 50 == 0:
             print(f"  {n}/{len(s)} pair-floods", flush=True)
@@ -176,7 +177,8 @@ def main():
     f = t[t.chosen != ""]
     print(f"\nfitted {len(f)} of {len(s)} pair-floods ({f.pair_id.nunique()} pairs); "
           f"not fitted: {len(t) - len(f)}")
-    print(f"chosen: {f.chosen.value_counts().to_dict()}")
+    print(f"chosen: {f.chosen.value_counts().to_dict()} (quadratic would have won under the old rule: "
+          f"{int(f.quad_would_win.fillna(False).astype(bool).sum())})")
     print(f"lag (h): median {f.lag_h.median():.2f}, at the 12 h limit: {int((f.lag_h >= 12).sum())}; "
           f"median lag correlation {f.lag_corr.median():.2f}")
     print(f"lag vs Hour 83 travel time: correlation {f[['lag_h', 'travel_h_hour83']].corr().iloc[0, 1]:.2f}")

@@ -605,3 +605,14 @@ Ian check: 3 of the small-rise failures were 75-min gaps about five days before 
   out-of-date docstrings fixed in gd_detect.py. All tests pass.
 - Note on dev scores: thresholds.json stores the dev scores from the lock (F1 0.40); after the post-lock FROZEN bug
   fix, which changed no thresholds, dev F1 was 0.41 (data/baselines_dev.csv). Use the post-fix numbers in Results.
+
+  ## Hour 94 (6 Dec 2026): virtual-gauge models, pre-test decision
+- Fitted all 451 pair-floods (355 pairs) on training floods only (code/fit_vg.py). Lag median 2.25 h (37 at the
+  12 h limit); lag vs Hour 83 travel time r = 0.49; linear models: training RMSE median 1.27 ft,
+  leave-one-flood-out crest error median 0.99 ft, 344 of 451 within 2 ft.
+- Decision, made before any test scoring: linear model for every pair. Under the planned rule, quadratic won in
+  155 pairs, but 104 curved downward and 62 turned over inside their own training range (code/check_quad.py,
+  data/vg_quad_check.csv), so they predict a lower downstream stage for a bigger upstream flood. Example:
+  Kerrville -> Center Point (training max 14.65 ft) peaks at 23.6 ft when Kerrville reaches 20 ft, and would
+  give about 11.8 ft at the 4 Jul 2025 Kerrville crest of 34.29 ft (survey 39.61 ft). Quadratic coefficients
+  are kept in vg_models.json for a sensitivity check only.
