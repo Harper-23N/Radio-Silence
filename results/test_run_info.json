@@ -1,0 +1,36 @@
+{
+ "run_at_utc": "2026-12-06T12:35:30+00:00",
+ "git_commit": "5e530a51121297a8a2f9720641eb68df2a2f20e2",
+ "git_tag_thresholds_locked": "ab836e92a2b6726fb288d6978556e3abfea48edd",
+ "thresholds_json_sha256": "9737554d2a58f952f2c8653fc139621b6c7dd9f900f08eeb9d5f945e006d0bfe",
+ "active_rules": [
+  "SILENT",
+  "FROZEN",
+  "IMPLAUSIBLE"
+ ],
+ "floods": [
+  "2017_irma",
+  "2017_july_az_flash_flood_noaa_part_b",
+  "2018_florence",
+  "2018_june_july_ia_flood",
+  "2018_june_mt_flood",
+  "2021_ida",
+  "2022_december_2023_january_ca_flood",
+  "2022_ian",
+  "2023_december_east_coast_cyclone",
+  "2023_idalia",
+  "2024_debby",
+  "2024_july_nm_flood_ruidoso_post_fire",
+  "2024_june_ia_flood",
+  "2024_november_sc_flood",
+  "2025_december_wa_id_or_mt_flood",
+  "2025_july_nm_flood_ruidoso_post_fire",
+  "2025_june_tx_flash_flood_noaa_part_b"
+ ],
+ "gauge_floods": 6775,
+ "status": {
+  "ok": 5339,
+  "no live data": 1436
+ },
+ "minutes": 448.1
+}
