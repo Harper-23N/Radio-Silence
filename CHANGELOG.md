@@ -555,3 +555,9 @@ Ian check: 3 of the small-rise failures were 75-min gaps about five days before 
 - Tried 81 settings (data/under_read_tuning_dev.csv). Changed only R (10 -> 15 ft): false alarms per 100 calm gauge-days 1.78 -> 0.65 (10 -> 4 of 96 healthy gauges). Kept F 0.3, 1 h, travel x1: R 15 with any F and x0.5-1.5 gives 0.49-0.81, so the extra changes were driven by Center Point alone (overfitting risk).
 - Center Point caught at 14:00 UTC (1.5 h after the crest); with travel x0.5 it would be 12:45 (sensitivity check).
 - Limitation: only 1 catchable labelled under-read gauge (08074000's straight-line filled values are not an upstream mismatch). Stage, not flow, is compared.
+
+## 2026-12-05 - Hour 84 replay harness (dev floods only)
+- code/replay.py: steps each dev gauge-flood every 15 min through all four rules with past data only; upstream = nearest neighbour with live data; known inserted readings (data/known_inserted_live.csv: Hunt 37.52 ft) removed.
+- Guadalupe: Hunt SILENT 10:05 UTC (5:05 am CDT); Kerrville IMPLAUSIBLE 94.5 ft 09:30; Center Point UNDER_READ 14:00; Center Point FROZEN 8 Jul 00:15 (known false alarm after reset).
+- Reading the texas + harvey log by eye (123 alarms) found three problems, fixed on dev data: (1) repeats of one problem counted as separate alarms -> same rule on same gauge within 6 h = one episode; (2) FROZEN fired on feeds stuck at 1310.71 ft -> frozen skips impossible levels (Hours 23-24 rule: that is IMPLAUSIBLE); (3) a spike "confirmed" by a reading 20 h later (NSBT2) -> next reading must arrive within 1 h.
+- Known weakness: FROZEN fires on slow, flat Harvey bayou crests.

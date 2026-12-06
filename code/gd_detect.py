@@ -1,4 +1,4 @@
-"""RadioSilence real-time detector (Hours 79-83+): silent_alarm, frozen_alarm, implausible_alarm, under_read_alarm. Spec: paper/detector_spec.md.
+"""RadioSilence real-time detector (Hours 79-84+): silent_alarm, frozen_alarm, implausible_alarm, under_read_alarm. Spec: paper/detector_spec.md.
 
 Every rule takes (series, now) and uses ONLY readings at or before `now`, as if running live.
 series: pandas Series of stage (ft), indexed by reading time (tz-aware UTC DatetimeIndex),
@@ -78,7 +78,7 @@ def _rose(s, end_time, rise_ft, window_h):
 
 def frozen_alarm(series, now, upstream=None, n=FROZEN_N, min_flat_h=FROZEN_MIN_FLAT_H,
                  tol_ft=FROZEN_TOL_FT, rise_ft=FROZEN_RISE_FT, window_h=FROZEN_RISE_WINDOW_H,
-                 in_flood_ft=FROZEN_IN_FLOOD_FT, base_window_h=FROZEN_BASE_WINDOW_H):
+                 in_flood_ft=FROZEN_IN_FLOOD_FT, base_window_h=FROZEN_BASE_WINDOW_H, op_max=None, prior_record=None):
     """ALARM 'FROZEN' at time `now` if all hold:
       1. the latest readings have stayed within tol_ft (max - min) for at least n readings
          (and, if min_flat_h is set, for at least that many hours),
@@ -87,6 +87,9 @@ def frozen_alarm(series, now, upstream=None, n=FROZEN_N, min_flat_h=FROZEN_MIN_F
       3. (if in_flood_ft > 0) the flat stage is >= in_flood_ft above the lowest reading in the
          base_window_h hours before the flat stretch, i.e. the river is in flood, not at low flow.
     upstream: optional Series for the upstream neighbour (same format); None until neighbours.csv exists.
+    op_max, prior_record: if given, a flat stretch at an impossible level (above max(op_max, prior_record)
+      + CEILING_MARGIN_FT, or below NEG_ERROR_FT, e.g. stuck at 1310.71 ft) is not FROZEN: by the Hours 23-24
+      rule it is IMPLAUSIBLE, which implausible_alarm reports (replay 5 Dec).
     Returns None (OK) or a dict: reason, fired_at (first moment the conditions were knowable),
     flat_since, stage_ft, flat_readings, flat_h, rising_before, upstream_rising.
     """
@@ -99,6 +102,10 @@ def frozen_alarm(series, now, upstream=None, n=FROZEN_N, min_flat_h=FROZEN_MIN_F
     if k < n:
         return None
     flat_since = s.index[-k]
+    level = float(s.iloc[-1])
+    known = [x for x in (op_max, prior_record) if x is not None and pd.notna(x)]
+    if level < NEG_ERROR_FT or (known and level > max(known) + CEILING_MARGIN_FT):
+        return None
     flat_h = (s.index[-1] - flat_since).total_seconds() / 3600
     if min_flat_h is not None and flat_h < min_flat_h:
         return None
@@ -129,7 +136,8 @@ NO_CEILING_FT = 150.0    # no ceiling known: impossible if this far above the 24
 SPIKE_FT = 15.0          # one-reading jump bigger than this ...
 CEILING_JUMP_FT = 15.0   # above the ceiling only counts if > this above the last good reading (dev floods:
                          # record floods climb past the ceiling gradually; errors leap there in one step)
-SPIKE_BACK_FT = 5.0      # ... that comes back to within this of the reading before it
+SPIKE_BACK_FT = 5.0      # ... that comes back to within this of the reading before it ...
+SPIKE_MAX_GAP_MIN = 60   # ... with the next reading arriving within this (else it is a gap, not a spike; replay 5 Dec)
 CHECK_WINDOW_MIN = 15    # implausible_alarm looks at readings that arrived in the last 15 min (one replay step)
 
 
@@ -158,7 +166,8 @@ def implausible_flags(series, now=None, op_max=None, prior_record=None):
         if why:
             out.append({"reason": "IMPLAUSIBLE", "why": why, "fired_at": t[i], "reading_at": t[i],
                         "stage_ft": round(float(v[i]), 2), "ceiling_ft": ceiling})
-        elif 0 < i < len(v) - 1 and abs(v[i] - v[i - 1]) > SPIKE_FT and abs(v[i + 1] - v[i - 1]) < SPIKE_BACK_FT:
+        elif (0 < i < len(v) - 1 and abs(v[i] - v[i - 1]) > SPIKE_FT and abs(v[i + 1] - v[i - 1]) < SPIKE_BACK_FT
+              and (t[i + 1] - t[i]).total_seconds() / 60 <= SPIKE_MAX_GAP_MIN):
             out.append({"reason": "IMPLAUSIBLE", "why": "spike", "fired_at": t[i + 1], "reading_at": t[i],
                         "stage_ft": round(float(v[i]), 2), "ceiling_ft": ceiling})
         else:
