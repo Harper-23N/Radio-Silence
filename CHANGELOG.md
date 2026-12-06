@@ -576,3 +576,8 @@ Ian check: 3 of the small-rise failures were 75-min gaps about five days before 
 - Locked detector: SILENT + FROZEN + IMPLAUSIBLE. Dev scores: P 0.34, R 0.49, F1 0.40, 2.27 false alarms per 100 calm gauge-days. data/thresholds.json written from gd_detect.py; replay.py refuses test floods unless it is locked and matches.
 - Precision is a lower bound (live-only failures are not labelled).
 - Spec v1: "How it is judged" updated to match metrics.py (Hour 87). Lead time is now USGS crest time at the gauge minus alarm (was crest at the next downstream gauge, Hour 78), because many gauges have no downstream neighbour with data.
+
+## 2026-12-05 - Hour 86 baselines (dev floods, locked detector)
+- baselines.py: locked detector vs plain missing-data flag (gap >= 1 h), range check (below operational minimum or above prior record), silence rule alone; scored with metrics.py.
+- F1: detector 0.40 (P 0.34, R 0.49, 2.27 false/100 calm gauge-days), plain flag 0.24, range check 0.30 (highest recall 0.63, 5.58 false/100), silence only 0.32 (P 0.53).
+- Flood bootstrap preview (1,000 resamples, dev only): detector F1 beats plain flag 99.7%, range check 96.1%, silence only 68.7%. Real H3 test is on test floods, once.
