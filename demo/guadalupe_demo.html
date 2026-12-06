@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RadioSilence: Guadalupe River, 4 July 2025</title>
+<style>
+:root{
+  --stone:#1d2723; --stone-2:#25312c; --rule:#38463f; --ink-light:#e9ede4; --ink-light-2:#a9b6ab; --ink-light-3:#7d8b80;
+  --paper:#eef1e6; --grid-minor:#e0e6da; --grid-major:#b9c8b3; --ink:#24302b; --pencil:#5f6d64;
+  --hunt:#1f63c9; --kerr:#d65a1a; --cp:#0a8a6c; --stamp:#c0262d; --case:#6d7a71; --brass:#c9a24a;
+  --serif:Charter,"Bitstream Charter","Sitka Heading","Sitka Text",Cambria,Georgia,serif;
+  --sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",sans-serif;
+  --stampface:"Arial Narrow","Roboto Condensed","Segoe UI Semibold","Helvetica Neue",Arial,sans-serif;
+  --grain-light:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .055 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  --grain-dark:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .2 0 0 0 0 .22 0 0 0 0 .18 0 0 0 .09 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--grain-light),var(--stone);color:var(--ink-light);font:15px/1.5 var(--sans);min-height:100vh}
+.wrap{max-width:1200px;margin:0 auto;padding:30px 28px 44px}
+.top{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:end;margin-bottom:24px}
+.mark{display:flex;align-items:center;gap:10px;color:var(--ink-light-2);font-size:13.5px;margin:0 0 12px}
+.mark svg{flex:none}
+h1{font:600 36px/1.1 var(--serif);letter-spacing:-.012em;margin:0 0 12px;max-width:17em}
+.lede{color:var(--ink-light-2);max-width:60ch;margin:0}
+.clock{text-align:right;border-left:1px solid var(--rule);padding-left:28px}
+.clock .time{font:500 62px/1 var(--serif);font-variant-numeric:tabular-nums;letter-spacing:-.025em}
+.clock .zone{color:var(--ink-light-2);font-size:14px;margin-top:8px}
+.bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+button,select{font:inherit;color:var(--ink-light);background:transparent;border:1px solid var(--rule);border-radius:6px;padding:7px 15px;cursor:pointer}
+button:hover,select:hover{border-color:var(--ink-light-3)}
+select option{color:#111}
+:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+#play{background:var(--ink-light);color:var(--stone);border-color:var(--ink-light);font-weight:600;min-width:108px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.seg button{border:0;border-radius:0;color:var(--ink-light-2);padding:7px 15px}
+.seg button + button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed="true"]{background:var(--stone-2);color:var(--ink-light);box-shadow:inset 0 -2px 0 var(--brass)}
+label.chk{display:flex;gap:8px;align-items:center;color:var(--ink-light-2);cursor:pointer}
+input[type=checkbox]{accent-color:var(--brass)}
+.track{position:relative;flex:1;min-width:260px;height:34px}
+.track input{position:absolute;inset:0;width:100%;margin:0;opacity:0;cursor:pointer}
+.rail{position:absolute;left:0;right:0;top:16px;height:2px;background:var(--rule)}
+.fill{position:absolute;left:0;top:16px;height:2px;background:var(--ink-light-2)}
+.knob{position:absolute;top:9px;width:4px;height:16px;margin-left:-2px;border-radius:1px;background:var(--ink-light)}
+.tick{position:absolute;top:22px;width:7px;height:7px;margin-left:-3.5px;transform:rotate(45deg);background:var(--stamp)}
+.tick.case{background:transparent;border:1px solid var(--ink-light-3)}
+.tick.sun{background:var(--brass);border-radius:50%;transform:none}
+.track input:focus-visible ~ .knob{outline:2px solid var(--brass);outline-offset:3px}
+
+/* the recorder strip */
+.strip{position:relative;margin:18px 0 0;background:var(--grain-dark),var(--paper);border-radius:3px;padding:22px 0;
+  box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 18px 40px -18px rgba(0,0,0,.6)}
+.strip::before,.strip::after{content:"";position:absolute;left:10px;right:10px;height:10px;
+  background:radial-gradient(circle,var(--stone) 3.2px,transparent 3.8px) 0 50%/20px 10px repeat-x}
+.strip::before{top:6px}.strip::after{bottom:6px}
+.chart{position:relative}
+canvas{display:block;width:100%;height:440px}
+.tip{position:absolute;pointer-events:none;background:#fbfcf7;color:var(--ink);border:1px solid var(--grid-major);border-radius:2px;padding:8px 11px;font-size:13px;display:none;white-space:nowrap;box-shadow:2px 3px 0 rgba(36,48,43,.15)}
+.tip b{display:block;margin-bottom:3px;font-weight:600}
+.tip i{display:inline-block;width:12px;height:2px;margin-right:7px;vertical-align:middle}
+
+.gauges{display:grid;grid-template-columns:repeat(3,1fr);margin-top:22px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.g{padding:14px 20px 16px;position:relative}
+.g:first-child{padding-left:0}
+.g + .g{border-left:1px solid var(--rule)}
+.g .name{display:flex;align-items:center;gap:9px;font-weight:600}
+.g .name i{width:16px;height:2px}
+.g .where{color:var(--ink-light-3);font-size:13px;font-weight:400}
+.g .stage{font:500 34px/1.1 var(--serif);font-variant-numeric:tabular-nums;margin-top:6px}
+.g .stage small{font:400 14px var(--sans);color:var(--ink-light-2);margin-left:5px}
+.g .status{font-size:13.5px;color:var(--ink-light-2);margin-top:3px;min-height:21px}
+.g .status.bad{color:#f08a7e}
+.lower{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;margin-top:28px}
+h2{font:600 19px/1.3 var(--serif);margin:0 0 12px}
+.entry{display:grid;grid-template-columns:78px 1fr;gap:14px;padding:12px 0;border-top:1px solid var(--rule)}
+.entry .t{font:500 17px/1.3 var(--serif);font-variant-numeric:tabular-nums}
+.entry .r{display:inline-block;font:700 12.5px/1 var(--stampface);letter-spacing:.04em;text-transform:uppercase;color:#f08a7e;border:1.5px solid currentColor;border-radius:3px;padding:3px 6px 2px;margin-bottom:5px;transform:rotate(-1.5deg)}
+.entry.case .r{color:var(--ink-light-3);border-style:dashed;transform:none}
+.entry.case{color:var(--ink-light-2)}
+.entry.new .r{animation:thunk .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes thunk{from{transform:scale(1.5) rotate(-6deg);opacity:0}to{transform:rotate(-1.5deg);opacity:1}}
+.empty{color:var(--ink-light-3);margin:0;padding:12px 0;border-top:1px solid var(--rule)}
+.about{color:var(--ink-light-2);font-size:14px}
+.about p{margin:0 0 10px;max-width:62ch}
+.about b{color:var(--ink-light);font-weight:600}
+details{margin-top:16px;font-size:13px;color:var(--ink-light-2)}
+summary{cursor:pointer}
+table{border-collapse:collapse;margin-top:6px;font-variant-numeric:tabular-nums}
+td,th{padding:3px 12px;border-bottom:1px solid var(--rule);text-align:right}
+th:first-child,td:first-child{text-align:left}
+@media (max-width:860px){.top,.lower{grid-template-columns:1fr}.clock{text-align:left;border-left:0;padding-left:0}
+ .gauges{grid-template-columns:1fr}.g,.g:first-child{padding-left:0}.g + .g{border-left:0;border-top:1px solid var(--rule)}h1{font-size:29px}.clock .time{font-size:46px}}
+@media (prefers-reduced-motion: reduce){.entry.new .r{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="mark"><svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><path d="M1 9 C4 9 5 3 8 3 S11 11 14 11 S17 6 18 6" fill="none" stroke="#c9a24a" stroke-width="1.8" stroke-linecap="round"/><path d="M18 6 h3" stroke="#c9a24a" stroke-width="1.8" stroke-dasharray="1 2" stroke-linecap="round"/></svg>RadioSilence replay</p>
+      <h1>Guadalupe River, the morning of 4&nbsp;July&nbsp;2025</h1>
+      <p class="lede">Three gauges report through the night as a forecaster received them. The detector, locked on 5 December 2026, checks each one every few minutes using only what had already arrived.</p>
+    </div>
+    <div class="clock"><div class="time" id="clock">1:00</div><div class="zone" id="zone">am, Central Daylight Time</div></div>
+  </header>
+
+  <div class="bar">
+    <button id="play" aria-label="Play">&#9654;&ensp;Play</button>
+    <select id="speed" aria-label="Playback speed"><option value="1">1&times;</option><option value="2" selected>2&times;</option><option value="4">4&times;</option></select>
+    <div class="track"><div class="rail"></div><div class="fill" id="fill"></div><div id="ticks"></div><div class="knob" id="knob"></div>
+      <input id="slider" type="range" aria-label="Replay time"></div>
+  </div>
+  <div class="bar">
+    <div class="seg" role="group" aria-label="What to show">
+      <button id="vLive" aria-pressed="true">What the forecaster saw</button>
+      <button id="vArch" aria-pressed="false">What really happened</button>
+    </div>
+    <label class="chk"><input type="checkbox" id="caseStudy"> Show the Center Point case study</label>
+  </div>
+
+  <div class="strip"><div class="chart"><canvas id="c" role="img" aria-label="Gage height of Hunt, Kerrville and Center Point through the morning"></canvas><div class="tip" id="tip"></div></div></div>
+
+  <div class="gauges" id="gauges"></div>
+
+  <div class="lower">
+    <section aria-live="polite"><h2>Detector alarms</h2><div id="feed"></div></section>
+    <section class="about">
+      <h2>What you are looking at</h2>
+      <p><b>What the forecaster saw</b> is the live NWS feed as archived by Iowa State. Hunt's 37.52&nbsp;ft value is left out: USGS added it later from a survey, and the gauge never sent it.</p>
+      <p><b>What really happened</b> is the USGS record pulled on 16 November 2026. Open circles are crests USGS added later from surveys.</p>
+      <p>Traces pass through every reading without overshooting it. This replays one past flood: it shows what the detector would have added, and when. It does not show that a warning would have gone out sooner, or that anyone would have acted on it.</p>
+      <details><summary>Readings table</summary><div id="tbl"></div></details>
+    </section>
+  </div>
+</div>
+
+<script>
+const LIVE = {"hunt": [[1751608800, 7.68], [1751609100, 7.68], [1751609400, 7.69], [1751609700, 7.69], [1751610000, 7.7], [1751610300, 7.71], [1751610600, 7.71], [1751610900, 7.72], [1751611200, 7.75], [1751611500, 7.78], [1751611800, 7.83], [1751612100, 7.89], [1751612400, 7.98], [1751612700, 8.13], [1751613000, 8.27], [1751613300, 8.4], [1751613600, 8.54], [1751613900, 8.7], [1751614200, 8.82], [1751614500, 8.93], [1751614800, 9.0], [1751615100, 9.06], [1751615400, 9.15], [1751615700, 9.41], [1751616000, 10.1], [1751616300, 11.03], [1751616600, 11.93], [1751616900, 13.03], [1751617200, 13.99], [1751617500, 14.94], [1751617800, 15.9], [1751618100, 16.81], [1751618400, 17.52], [1751618700, 18.39], [1751619000, 19.35], [1751619300, 20.3], [1751619600, 21.11], [1751619900, 21.99], [1751620200, 22.85], [1751620500, 23.73], [1751620800, 24.7], [1751621100, 26.92], [1751621400, 28.21], [1751621700, 29.45]], "kerrville": [[1751608800, 0.7], [1751609700, 0.79], [1751610600, 0.84], [1751611500, 0.89], [1751612400, 0.95], [1751613300, 1.04], [1751614200, 1.15], [1751615100, 1.28], [1751616000, 1.47], [1751616900, 1.64], [1751617800, 1.71], [1751618700, 1.73], [1751619600, 1.74], [1751620500, 1.74], [1751621400, 94.5], [1751622300, 12.59], [1751623200, 1.82], [1751624100, 1.82], [1751625000, 5.16], [1751625900, 9.17], [1751626800, 14.61], [1751627700, 26.09], [1751628600, 32.2], [1751629500, 34.29], [1751630400, 34.08], [1751631300, 31.81], [1751632200, 27.75], [1751633100, 23.34], [1751634000, 17.63], [1751634900, 14.66], [1751635800, 13.31], [1751636700, 12.05], [1751637600, 11.41], [1751638500, 11.38], [1751639400, 11.59], [1751640300, 11.78], [1751641200, 11.76], [1751642100, 11.76], [1751643000, 12.63], [1751643900, 13.86], [1751644800, 15.07]], "centerpoint": [[1751608800, 3.22], [1751609700, 3.25], [1751610600, 3.29], [1751611500, 3.32], [1751612400, 3.36], [1751613300, 3.41], [1751614200, 3.47], [1751615100, 3.57], [1751616000, 3.67], [1751616900, 3.76], [1751617800, 3.84], [1751618700, 3.92], [1751619600, 4.0], [1751620500, 4.08], [1751621400, 4.18], [1751622300, 4.26], [1751623200, 4.34], [1751624100, 4.41], [1751625000, 4.48], [1751625900, 4.58], [1751626800, 4.66], [1751627700, 6.16], [1751628600, 14.25], [1751629500, 18.75], [1751630400, 20.74], [1751631300, 21.28], [1751632200, 30.51], [1751633100, 21.03], [1751634000, 20.59], [1751634900, 20.15], [1751635800, 19.75], [1751636700, 19.49], [1751637600, 19.49], [1751638500, 19.42], [1751639400, 19.61], [1751640300, 19.08], [1751641200, 17.97], [1751642100, 16.74], [1751643000, 15.69], [1751643900, 14.71], [1751644800, 13.91]]}, ARCH = {"hunt": [[1751605200, 7.64], [1751605800, 7.68], [1751606400, 7.68], [1751607000, 7.68], [1751607600, 7.67], [1751608200, 7.67], [1751608800, 7.68], [1751609400, 7.69], [1751610000, 7.7], [1751610600, 7.71], [1751611200, 7.75], [1751611800, 7.83], [1751612400, 7.98], [1751613000, 8.27], [1751613600, 8.54], [1751614200, 8.82], [1751614800, 9], [1751615400, 9.15], [1751616000, 10.1], [1751616600, 11.93], [1751617200, 13.99], [1751617800, 15.9], [1751618400, 17.52], [1751619000, 19.35], [1751619600, 21.11], [1751620200, 22.85], [1751620800, 24.7], [1751621400, 28.21], [1751621700, 29.45], [1751623800, 37.52]], "kerrville": [[1751605200, 0.39], [1751606100, 0.4], [1751607000, 0.43], [1751607900, 0.53], [1751608800, 0.7], [1751609700, 0.79], [1751610600, 0.84], [1751611500, 0.89], [1751612400, 0.95], [1751613300, 1.04], [1751614200, 1.15], [1751615100, 1.28], [1751616000, 1.47], [1751616900, 1.64], [1751617800, 1.71], [1751618700, 1.74], [1751619600, 1.74], [1751620500, 1.75], [1751621400, 1.78], [1751622300, 1.82], [1751623200, 1.82], [1751624100, 5.16], [1751625000, 9.17], [1751625900, 14.6], [1751626800, 26.06], [1751627700, 32.16], [1751628600, 34.29], [1751629500, 34.03], [1751630400, 31.75], [1751631300, 27.7], [1751632200, 23.24], [1751633100, 19.08], [1751634000, 15.05], [1751634900, 13.7], [1751635800, 12.43], [1751636700, 11.79], [1751637600, 11.78], [1751638500, 12.03], [1751639400, 12.24], [1751640300, 12.24], [1751641200, 12.28]], "centerpoint": [[1751605200, 3.05], [1751606100, 3.1], [1751607000, 3.14], [1751607900, 3.18], [1751608800, 3.22], [1751609700, 3.25], [1751610600, 3.29], [1751611500, 3.32], [1751612400, 3.36], [1751613300, 3.41], [1751614200, 3.47], [1751615100, 3.57], [1751616000, 3.67], [1751616900, 3.76], [1751617800, 3.84], [1751618700, 3.92], [1751619600, 4], [1751620500, 4.08], [1751621400, 4.18], [1751622300, 4.26], [1751623200, 4.34], [1751624100, 4.41], [1751625000, 4.48], [1751625900, 4.58], [1751626800, 4.66], [1751627700, 6.16], [1751632200, 39.61]]};
+const H = 3600, T0 = Date.UTC(2025,6,4,6,0)/1000, T1 = Date.UTC(2025,6,4,16,0)/1000;
+const SUNRISE = Date.UTC(2025,6,4,11,37)/1000;            // about 6:37 am CDT in Kerrville
+const GAUGES = [
+  {key:"hunt", name:"Hunt", where:"upstream", col:"--hunt"},
+  {key:"kerrville", name:"Kerrville", where:"downstream", col:"--kerr"},
+  {key:"centerpoint", name:"Center Point", where:"farther down", col:"--cp"},
+];
+const SURVEY = [{key:"hunt", t:Date.UTC(2025,6,4,10,10)/1000, v:37.52, label:"Hunt crest 37.52 ft (survey)"},
+                {key:"centerpoint", t:Date.UTC(2025,6,4,12,30)/1000, v:39.61, label:"Center Point crest 39.61 ft (survey)"}];
+const ALARMS = [
+  {key:"kerrville", t:Date.UTC(2025,6,4,9,30)/1000, v:44, rule:"Impossible reading", stamp:"IMPOSSIBLE", text:"Kerrville sent 94.5 ft, far above its 62 ft ceiling."},
+  {key:"hunt", t:Date.UTC(2025,6,4,10,5)/1000, v:29.45, rule:"Gauge went silent", stamp:"SILENT", text:"Hunt sent nothing for 30 minutes after rising 12.6 ft in an hour. Its last reading was 29.45 ft at 4:35 am."},
+  {key:"centerpoint", t:Date.UTC(2025,6,4,14,0)/1000, v:19.5, rule:"Under-reading", stamp:"UNDER-READ?", case:true, text:"Case study only, not part of the locked detector: Center Point held near 19.5 ft while Kerrville upstream had risen about 17 ft."},
+];
+const YMAX = 45, CEIL = {kerrville:62};
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = id => document.getElementById(id);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+let t = T0, playing = false, view = "live", hoverT = null, last = 0, inks = [], seen = new Set();
+
+const local = s => { const d = new Date((s - 5*H)*1000); let h = d.getUTCHours(), m = d.getUTCMinutes();
+  return {hm:`${h % 12 || 12}:${String(m).padStart(2,"0")}`, ap:h < 12 ? "am" : "pm"}; };
+const fmt = s => { const l = local(s); return `${l.hm} ${l.ap}`; };
+const show = a => !a.case || $("caseStudy").checked;
+function series(key){ if (view === "live") return LIVE[key];
+  const ins = SURVEY.filter(s => s.key === key).map(s => s.t); return ARCH[key].filter(p => !ins.includes(p[0])); }
+function lastAt(key, s){ const d = series(key).filter(p => p[0] <= s); return d.length ? d[d.length-1] : null; }
+
+// monotone cubic (Fritsch-Carlson): a smooth trace that never overshoots a reading
+function monotone(ctx, P){
+  const n = P.length; if (n < 2) return; const dx = [], m = [], tg = new Array(n);
+  for (let i = 0; i < n-1; i++){ dx[i] = P[i+1][0]-P[i][0]; m[i] = (P[i+1][1]-P[i][1])/dx[i]; }
+  tg[0] = m[0]; tg[n-1] = m[n-2];
+  for (let i = 1; i < n-1; i++) tg[i] = (m[i-1]*m[i] <= 0) ? 0 : 3*(dx[i-1]+dx[i]) / ((2*dx[i]+dx[i-1])/m[i-1] + (dx[i]+2*dx[i-1])/m[i]);
+  ctx.moveTo(P[0][0], P[0][1]);
+  for (let i = 0; i < n-1; i++){ const h = dx[i]/3;
+    ctx.bezierCurveTo(P[i][0]+h, P[i][1]+h*tg[i], P[i+1][0]-h, P[i+1][1]-h*tg[i+1], P[i+1][0], P[i+1][1]); }
+}
+// a rubber stamp: double rule, condensed caps, a little rotation, uneven ink
+function stamp(ctx, cx, cy, text, sub, color, dashed, rot, k, base = 1){
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot); const s = base * (k === undefined ? 1 : 1 + 0.5*(1-k));
+  ctx.scale(s, s); ctx.globalAlpha = (k === undefined ? 1 : Math.min(1, k*1.6)) * 0.9;
+  ctx.font = `700 15px ${css("--stampface")}`; const w1 = ctx.measureText(text).width;
+  ctx.font = `600 10.5px ${css("--stampface")}`; const w2 = ctx.measureText(sub).width;
+  const w = Math.max(w1, w2) + 22, h = 38;
+  ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.setLineDash(dashed ? [4,3] : []);
+  ctx.beginPath(); ctx.roundRect(-w/2, -h/2, w, h, 4); ctx.stroke();
+  ctx.lineWidth = 0.8; ctx.beginPath(); ctx.roundRect(-w/2 + 3, -h/2 + 3, w - 6, h - 6, 2); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle = color; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+  ctx.font = `700 15px ${css("--stampface")}`; ctx.fillText(text, 0, 1);
+  ctx.font = `600 10.5px ${css("--stampface")}`; ctx.fillText(sub, 0, 13);
+  ctx.globalCompositeOperation = "destination-out"; ctx.globalAlpha = .22;            // worn ink
+  for (let i = 0; i < 26; i++){ const r = ((i*37) % 11)/10 + .4; ctx.beginPath();
+    ctx.arc(((i*53) % w) - w/2, ((i*29) % h) - h/2, r, 0, 7); ctx.fill(); }
+  ctx.restore();
+}
+
+const cv = $("c"), ctx = cv.getContext("2d"), M = {l:56, r:132, t:70, b:52};
+let geo = {};
+function size(){ const r = cv.getBoundingClientRect(), dpr = devicePixelRatio || 1;
+  if (cv.width !== Math.round(r.width*dpr)){ cv.width = r.width*dpr; cv.height = r.height*dpr; }
+  ctx.setTransform(dpr,0,0,dpr,0,0); return r; }
+function draw(now){
+  const r = size(), W = r.width, Hh = r.height, small = W < 600; M.r = small ? 96 : 132; M.l = small ? 44 : 56; M.t = small ? 104 : 70;
+  const pw = W - M.l - M.r, ph = Hh - M.t - M.b;
+  const x = s => M.l + (s - T0)/(T1 - T0)*pw, y = v => M.t + ph - Math.min(v, YMAX)/YMAX*ph;
+  geo = {pw}; ctx.clearRect(0,0,W,Hh);
+  // engineering grid: 1 ft and 15 min minor, 10 ft and 1 h major
+  ctx.lineWidth = 1;
+  for (let v = 0; v <= YMAX; v++){ ctx.strokeStyle = v % 10 ? css("--grid-minor") : css("--grid-major"); if (v % 5 && W < 600) continue;
+    ctx.beginPath(); ctx.moveTo(M.l, Math.round(y(v))+.5); ctx.lineTo(M.l+pw, Math.round(y(v))+.5); ctx.stroke(); }
+  for (let s = T0; s <= T1; s += 900){ ctx.strokeStyle = (s - T0) % H ? css("--grid-minor") : css("--grid-major"); if ((s - T0) % 1800 && W < 600) continue;
+    ctx.beginPath(); ctx.moveTo(Math.round(x(s))+.5, M.t); ctx.lineTo(Math.round(x(s))+.5, M.t+ph); ctx.stroke(); }
+  ctx.font = "12px " + css("--sans"); ctx.fillStyle = css("--pencil"); ctx.textBaseline = "middle"; ctx.textAlign = "right";
+  for (let v = 0; v <= 40; v += 10) ctx.fillText(v ? v : "0 ft", M.l - 9, y(v));
+  ctx.textAlign = "center"; ctx.textBaseline = "top";
+  for (let s = T0; s <= T1; s += (pw < 520 ? 3 : 2)*H) ctx.fillText(fmt(s), x(s), M.t + ph + 8);
+  // night and day, as a solid band under the axis
+  const by = M.t + ph + 28; ctx.fillStyle = css("--ink"); ctx.fillRect(M.l, by, x(SUNRISE) - M.l, 6);
+  ctx.fillStyle = css("--brass"); ctx.fillRect(x(SUNRISE), by, M.l + pw - x(SUNRISE), 6);
+  ctx.fillStyle = css("--pencil"); ctx.textAlign = "left"; ctx.textBaseline = "top"; ctx.font = "11.5px " + css("--sans");
+  ctx.fillText("dark", M.l, by + 9); ctx.fillText("sunrise, about 6:37 am", x(SUNRISE) + 4, by + 9);
+  // pen traces
+  const labels = [];
+  GAUGES.forEach(g => {
+    const col = css(g.col), d = series(g.key).filter(p => p[0] <= t); if (!d.length) return;
+    const segs = [[]]; d.forEach((p, i) => { if (i && p[0] - d[i-1][0] > H) segs.push([]); segs[segs.length-1].push([x(p[0]), y(p[1])]); });
+    ctx.save(); ctx.beginPath(); ctx.rect(M.l, M.t - 14, pw + 2, ph + 14); ctx.clip();
+    segs.forEach(sg => { if (sg.length < 2) return; ctx.beginPath(); monotone(ctx, sg);
+      ctx.strokeStyle = col; ctx.globalAlpha = .18; ctx.lineWidth = 5; ctx.lineJoin = ctx.lineCap = "round"; ctx.stroke();   // ink bleed
+      ctx.globalAlpha = 1; ctx.lineWidth = 2; ctx.stroke(); });
+    ctx.restore();
+    d.filter(p => p[1] > YMAX).forEach(p => { ctx.fillStyle = css("--stamp");
+      ctx.beginPath(); ctx.moveTo(x(p[0]), M.t - 12); ctx.lineTo(x(p[0]) - 6, M.t - 1); ctx.lineTo(x(p[0]) + 6, M.t - 1); ctx.fill();
+      ctx.fillStyle = css("--ink"); ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.font = "600 12px " + css("--sans");
+      ctx.fillText(`${p[1].toFixed(1)} ft, off the paper`, x(p[0]) + 9, M.t - 6); });
+    const lp = d[d.length-1], ly = y(Math.min(lp[1], YMAX)), silent = view === "live" && t - lp[0] > 1800;
+    if (silent){ ctx.setLineDash([1.5,4]); ctx.strokeStyle = col; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x(lp[0]) + 5, ly); ctx.lineTo(x(t), ly); ctx.stroke(); ctx.setLineDash([]); }
+    // pen nib riding on the index line
+    const nx = silent ? x(t) : x(lp[0]); ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(nx, ly); ctx.lineTo(nx + 9, ly - 5); ctx.lineTo(nx + 9, ly + 5); ctx.closePath(); ctx.fill();
+    labels.push({y: ly, x: nx + 14, text: g.name + (silent ? ", silent" : "")});
+  });
+  labels.sort((a,b) => a.y - b.y).forEach((l, i, A) => { if (i && l.y - A[i-1].y < 16) l.y = A[i-1].y + 16; });
+  labels.forEach(l => { ctx.fillStyle = css("--ink"); ctx.font = "600 12.5px " + css("--sans"); ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    ctx.fillText(l.text, Math.min(l.x, M.l + pw + 12), l.y); });
+  if (view === "arch") SURVEY.filter(s => s.t <= t).forEach(s => { const g = GAUGES.find(g => g.key === s.key);
+    ctx.strokeStyle = css(g.col); ctx.lineWidth = 2; ctx.fillStyle = css("--paper"); ctx.beginPath(); ctx.arc(x(s.t), y(s.v), 6, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = css("--pencil"); ctx.font = "italic 12px " + css("--serif"); ctx.textAlign = "right"; ctx.textBaseline = "middle"; ctx.fillText(s.label, x(s.t) - 11, y(s.v)); });
+  // index line (now)
+  ctx.strokeStyle = css("--ink"); ctx.lineWidth = 1.25; ctx.beginPath(); ctx.moveTo(x(t) + .5, M.t - 8); ctx.lineTo(x(t) + .5, M.t + ph); ctx.stroke();
+  // stamps above the plot, a tick on the paper edge where each fired
+  inks = inks.filter(p => now - p.start < 400);
+  ALARMS.filter(a => a.t <= t && show(a)).forEach((a, i) => {
+    const c = a.case ? css("--case") : css("--stamp"), lane = pw < 520 ? i % 3 : i % 2;
+    ctx.strokeStyle = c; ctx.globalAlpha = .55; ctx.lineWidth = 1; ctx.setLineDash([2,3]);
+    ctx.beginPath(); ctx.moveTo(x(a.t) + .5, pw < 520 ? 30 + lane*28 : 46); ctx.lineTo(x(a.t) + .5, M.t + ph); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
+    const p = inks.find(p => p.a === a), k = p ? (now - p.start)/400 : undefined;
+    const sm = pw < 520, sx = sm ? Math.max(M.l + 30, Math.min(M.l + pw - 20, x(a.t))) : Math.max(M.l + 40, Math.min(M.l + pw - 30, x(a.t) + (lane ? 62 : -10)));
+    stamp(ctx, sx, sm ? 16 + lane*28 : 24, a.stamp, fmt(a.t) + " " + GAUGES.find(g => g.key === a.key).name, c, a.case, [-0.06, 0.05, -0.03][i], k, sm ? 0.72 : 1);
+  });
+  if (hoverT !== null){ ctx.strokeStyle = css("--pencil"); ctx.globalAlpha = .6; ctx.setLineDash([3,4]); ctx.beginPath();
+    ctx.moveTo(x(hoverT) + .5, M.t); ctx.lineTo(x(hoverT) + .5, M.t + ph); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1; }
+}
+
+function gauges(){
+  $("gauges").innerHTML = GAUGES.map(g => {
+    const p = lastAt(g.key, t), age = p ? t - p[0] : null; let stage = "&ndash;", status = "No reading yet", bad = false;
+    if (p){ stage = `${p[1].toFixed(2)}<small>ft</small>`;
+      if (CEIL[g.key] && p[1] > CEIL[g.key] + 2){ status = `Impossible: above its ${CEIL[g.key]} ft ceiling`; bad = true; }
+      else if (age > 1800){ const m = Math.round(age/60), hm = `${m >= 60 ? Math.floor(m/60) + " h " : ""}${m % 60} min`;
+        status = view === "live" ? `Silent for ${hm}` : `No USGS record for ${hm}`; bad = true; }
+      else status = view === "live" ? "Reporting" : "Recorded"; }
+    return `<div class="g"><div class="name"><i style="background:var(${g.col})"></i>${g.name} <span class="where">${g.where}</span></div>
+      <div class="stage">${stage}</div><div class="status${bad ? " bad" : ""}">${status}</div></div>`; }).join("");
+}
+function feed(){
+  const items = ALARMS.filter(a => a.t <= t && show(a)).sort((a,b) => b.t - a.t), el = $("feed"), k = items.map(a => a.t).join();
+  if (el.dataset.k === k) return; const before = new Set((el.dataset.k || "").split(",")); el.dataset.k = k;
+  el.innerHTML = items.length ? items.map(a => `<div class="entry${a.case ? " case" : ""}${before.has(String(a.t)) ? "" : " new"}">
+      <div class="t">${fmt(a.t)}</div><div><span class="r">${a.rule}</span><br>${a.text}</div></div>`).join("")
+    : `<p class="empty">Nothing yet. Press play: the first alarm comes at 4:30 am.</p>`;
+}
+function table(){
+  if (!$("tbl").closest("details").open) return;
+  const rows = []; for (let s = T0; s <= t; s += 1800) rows.push(`<tr><td>${fmt(s)}</td>` + GAUGES.map(g => {
+    const p = lastAt(g.key, s); return `<td>${p && s - p[0] <= 1800 ? p[1].toFixed(2) : "&ndash;"}</td>`; }).join("") + "</tr>");
+  $("tbl").innerHTML = `<table><tr><th>Time (CDT)</th>${GAUGES.map(g => `<th>${g.name} (ft)</th>`).join("")}</tr>${rows.join("")}</table>`;
+}
+function ui(now){
+  const l = local(t); $("clock").textContent = l.hm; $("zone").textContent = `${l.ap}, Central Daylight Time`;
+  const f = (t - T0)/(T1 - T0)*100; $("fill").style.width = f + "%"; $("knob").style.left = f + "%"; $("slider").value = t;
+  ALARMS.forEach(a => { if (a.t <= t && show(a) && !seen.has(a)){ seen.add(a); if (playing && !reduce) inks.push({a, start:now}); } if (a.t > t) seen.delete(a); });
+  draw(now); gauges(); feed(); table();
+}
+function frame(now){
+  if (playing){ const dt = Math.min(0.1, (now - last)/1000); t = Math.min(T1, t + dt*900*+$("speed").value); if (t >= T1) stop(); }
+  last = now; ui(now); if (playing || inks.length) requestAnimationFrame(frame);
+}
+function play(){ if (t >= T1) t = T0; playing = true; $("play").innerHTML = "&#10073;&#10073;&ensp;Pause"; $("play").setAttribute("aria-label","Pause"); last = performance.now(); requestAnimationFrame(frame); }
+function stop(){ playing = false; $("play").innerHTML = "&#9654;&ensp;Play"; $("play").setAttribute("aria-label","Play"); }
+function jump(s){ stop(); t = Math.max(T0, Math.min(T1, s)); ui(performance.now()); }
+
+$("ticks").innerHTML = ALARMS.map(a => `<i class="tick${a.case ? " case" : ""}" data-case="${!!a.case}" style="left:${(a.t-T0)/(T1-T0)*100}%" title="${fmt(a.t)}: ${a.rule}"></i>`).join("")
+  + `<i class="tick sun" style="left:${(SUNRISE-T0)/(T1-T0)*100}%" title="Sunrise, about 6:37 am"></i>`;
+$("slider").min = T0; $("slider").max = T1; $("slider").step = 60;
+$("play").onclick = () => playing ? stop() : play();
+$("slider").oninput = e => jump(+e.target.value);
+$("vLive").onclick = () => { view = "live"; $("vLive").setAttribute("aria-pressed","true"); $("vArch").setAttribute("aria-pressed","false"); ui(performance.now()); };
+$("vArch").onclick = () => { view = "arch"; $("vArch").setAttribute("aria-pressed","true"); $("vLive").setAttribute("aria-pressed","false"); ui(performance.now()); };
+$("caseStudy").onchange = () => { document.querySelectorAll('.tick[data-case="true"]').forEach(e => e.style.display = $("caseStudy").checked ? "" : "none"); ui(performance.now()); };
+$("tbl").closest("details").ontoggle = () => ui(performance.now());
+document.addEventListener("keydown", e => { if (e.target.closest("select,input[type=checkbox]")) return;
+  if (e.code === "Space" && e.target.tagName !== "BUTTON"){ e.preventDefault(); playing ? stop() : play(); }
+  if (e.target.id !== "slider"){ if (e.key === "ArrowRight") jump(t + 300); if (e.key === "ArrowLeft") jump(t - 300); } });
+cv.addEventListener("mousemove", e => { const r = cv.getBoundingClientRect(), px = e.clientX - r.left, s = T0 + (px - M.l)/geo.pw*(T1 - T0), tip = $("tip");
+  if (s < T0 || s > t){ hoverT = null; tip.style.display = "none"; draw(performance.now()); return; }
+  hoverT = Math.round(s/60)*60;
+  tip.innerHTML = `<b>${fmt(hoverT)}</b>` + GAUGES.map(g => { const p = lastAt(g.key, hoverT), ok = p && hoverT - p[0] <= 1800;
+    return `<div><i style="background:var(${g.col})"></i>${g.name}: ${ok ? p[1].toFixed(2) + " ft" : (view === "live" ? "no reading" : "no record")}</div>`; }).join("");
+  tip.style.display = "block"; tip.style.left = Math.min(px + 16, r.width - tip.offsetWidth - 8) + "px"; tip.style.top = Math.max(8, e.clientY - r.top - tip.offsetHeight - 12) + "px";
+  draw(performance.now()); });
+cv.addEventListener("mouseleave", () => { hoverT = null; $("tip").style.display = "none"; draw(performance.now()); });
+addEventListener("resize", () => draw(performance.now()));
+$("caseStudy").onchange();
+</script>
+</body>
+</html>
