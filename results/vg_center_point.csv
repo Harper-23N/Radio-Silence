@@ -1,0 +1,2 @@
+model,lag_h,estimated_crest_ft,estimated_crest_utc,interval_90_ft,survey_crest_ft,survey_crest_utc,error_vs_survey_ft,timing_error_h,live_feed
+linear,1.25,57.92,2025-07-04 12:45:00+00:00,57.03 to 59.20,39.61,2025-07-04 12:30:00+00:00,18.31,0.25,"live feed peaked at 30.51 ft, then read about 19-21 ft"

@@ -1,0 +1,5 @@
+method,pairs,median_abs_crest_err_ft,median_crest_err_ft,median_rmse_ft,k5_verdict,k5_median_abs_crest_err_ci,k5_beats_both_share
+persist,421,8.75,-8.75,4.42,,,
+transfer,417,2.75,-1.86,1.74,,,
+regress,417,1.51,-0.08,1.8,UNRESOLVED,1.31-2.12,0.663
+oracle,421,0.0,0.0,1.88,,,
