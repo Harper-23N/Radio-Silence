@@ -90,7 +90,7 @@ def main():
         ax.text(gi, -0.16, f"n = {len(g)}", transform=ax.get_xaxis_transform(), ha="center", fontsize=7.5, color=INK2)
     ax.set_xticks(range(len(groups)), [g[2] for g in groups])
     ax.axhline(2, color=INK2, lw=0.8, ls=(0, (3, 2)), zorder=1)
-    ax.text(-0.5, 2.2, "2-ft target", va="bottom", ha="left", fontsize=7.5, color=INK2)
+    ax.text(1.01, 2, "2-ft\ntarget", transform=ax.get_yaxis_transform(), va="center", ha="left", fontsize=7, color=INK2)
     ax.set_ylabel("Median |crest error| (ft)")
     ax.set_title("A  Crest error on hidden rises", loc="left", fontsize=9.5, color=INK, fontweight="bold")
     ax.legend(frameon=False, fontsize=7.5, loc="upper left")
@@ -114,7 +114,7 @@ def main():
     bx.set_xlabel("Hours from the start of the rise")
     bx.set_ylabel("Gage height (ft)")
     bx.set_title(f"B  Example: {r.event}, {r.upstream} to {r.downstream}", loc="left", fontsize=9.5, color=INK, fontweight="bold")
-    bx.legend(frameon=False, fontsize=7, loc="upper left")
+    bx.legend(frameon=False, fontsize=7, loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=2)
     save(fig, "fig5_virtual")
 
     cap = (f"Figure 5. Virtual-gauge blank-out tests on {n_pairs} test pair-floods from {n_floods} held-out floods. "
@@ -124,7 +124,9 @@ def main():
            f"by size of rise; dashed line: the 2-ft target. (B) A typical case (fitted-model crest error "
            f"{r.crest_err_regress:+.2f} ft, closest to the median of {med_err:.2f} ft): truth, the fitted model with "
            f"its 90% prediction interval from training residuals, and the two simple methods. Models were fitted on "
-           f"earlier floods only (lag {s['lag_h']:.2f} h).")
+           f"earlier floods only (lag {s['lag_h']:.2f} h). Across all test pairs the 90% interval held "
+           f"{bo.coverage_90.mean():.0%} of hidden points and {bo.crest_in_interval.astype(float).mean():.0%} of crests, "
+           f"so it is too narrow.")
     (ROOT / "figs" / "fig5_virtual_caption.txt").write_text(cap, encoding="utf-8")
     print("wrote figs/fig5_virtual_caption.txt\n\n" + cap)
 
