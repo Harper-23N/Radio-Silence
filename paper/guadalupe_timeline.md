@@ -3,6 +3,7 @@
 Replay of the live feed (Iowa State HADS) with the locked detector (thresholds-locked, ab836e9),
 using only readings available at each moment. Times are CDT (UTC-5). Gauge readings from the
 live feed unless marked archive; crests marked "survey" were added by USGS afterwards.
+Archive values are from data/guadalupe_4jul2025_hydrographs.json (pulled 16 Nov 2026).
 
 | Time (CDT) | Gauge | What the data showed | Detector |
 |---|---|---|---|
