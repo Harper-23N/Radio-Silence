@@ -3,7 +3,8 @@
 Every rule takes (series, now) and uses ONLY readings at or before `now`, as if running live.
 series: pandas Series of stage (ft), indexed by reading time (tz-aware UTC DatetimeIndex),
         from the live feed (not the later USGS archive). NaN stages are ignored.
-Thresholds here are STARTING values. Tune on development floods only, then lock in thresholds.json.
+Thresholds are LOCKED (5 Dec 2026, git tag thresholds-locked, data/thresholds.json); tuned on 7 dev floods only.
+ACTIVE_RULES = SILENT, FROZEN, IMPLAUSIBLE. UNDER_READ is kept for the Center Point case study but is not used.
 """
 import numpy as np
 import pandas as pd
@@ -101,7 +102,7 @@ def frozen_alarm(series, now, upstream=None, n=FROZEN_N, min_flat_h=FROZEN_MIN_F
          OR an upstream neighbour is rising now (>= rise_ft in the last window_h hours), and
       3. (if in_flood_ft > 0) the flat stage is >= in_flood_ft above the lowest reading in the
          base_window_h hours before the flat stretch, i.e. the river is in flood, not at low flow.
-    upstream: optional Series for the upstream neighbour (same format); None until neighbours.csv exists.
+    upstream: optional Series for the nearest upstream neighbour (data/neighbours.csv), same format.
     op_max, prior_record: if given, a flat stretch at an impossible level (above max(op_max, prior_record)
       + CEILING_MARGIN_FT, or below NEG_ERROR_FT, e.g. stuck at 1310.71 ft) is not FROZEN: by the Hours 23-24
       rule it is IMPLAUSIBLE, which implausible_alarm reports (replay 5 Dec).
@@ -270,7 +271,7 @@ def current_thresholds():
 
 
 if __name__ == "__main__":
-    # Self-test on made-up 15-minute data (real-gauge tests: test_gd_detect.py).
+    # Self-test on made-up 15-minute data (real-gauge tests: code/test_*.py, run with python -I -m pytest).
     t0 = pd.Timestamp("2025-07-04 00:00", tz="UTC")
     q = pd.Timedelta(minutes=15)
     calm = [2.0 + 0.01 * (i % 3) for i in range(40)]
