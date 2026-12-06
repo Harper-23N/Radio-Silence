@@ -2,3 +2,4 @@ data/raw/
 code/__pycache__/
 data/live/
 data/nldi_cache/
+data/ncei_hads/
