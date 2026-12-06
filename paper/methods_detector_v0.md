@@ -10,10 +10,10 @@ Every 15 minutes, three locked rules checked each gauge. SILENT: no reading for 
 Thresholds were tuned on seven development floods only, choosing the setting with the best whole-detector F1 (ties went to the simpler setting). They were written to data/thresholds.json and locked on 5 Dec 2026 (git tag thresholds-locked) before any test flood was replayed. A later bug fix (FROZEN now skips impossible readings) changed no thresholds.
 
 ## Baselines
-The detector was compared with three simpler baselines: a plain missing-data flag (any gap of 1 h or more), a range check (any reading outside the gauge's historical minimum–maximum), and the silence rule alone.
+The detector was compared with three simpler baselines: a plain missing-data flag (any gap of 1 h or more), a range check (any reading below the gauge's USGS operational minimum or above its prior record stage), and the silence rule alone.
 
 ## Metrics
-A failure episode was an archive gap during a gauge's rise or crest whose live feed also failed. An alarm was a hit if it fired from 1 h before to 2 h after the episode began. Metrics were precision, recall, F1, false alarms per 100 calm gauge-days, and median delay and lead (crest time minus alarm time); F1 was compared with baselines across 1000 flood-bootstrap resamples.
+A failure episode was an archive gap during a gauge's rise or crest whose live feed also failed. An alarm was a hit if it fired from 1 h before to 2 h after the episode began. Metrics were precision, recall, F1, false alarms per 100 calm gauge-days, and median delay (alarm time minus episode start) and lead (crest time minus alarm time); F1 was compared with baselines across 1000 flood-bootstrap resamples.
 
 ## Figure: detector flowchart
 
