@@ -10,9 +10,11 @@ which favours large, well-surveyed floods; smaller or local floods are not repre
 used different site filters, so dev and test rates are not directly comparable. Failure labels came from one
 student; a second rater will check a sample (Cohen's kappa).
 
-**Detector.** Thresholds were tuned on only 7 floods and did not carry over. Scoring counted only archive gaps
-during the rise or crest, so real live-feed errors on otherwise healthy gauges counted as false alarms. The live
-evaluation covered 15 calm days and produced one alarm.
+**Detector.** Thresholds were tuned on only 7 floods and did not carry over, and no setting within 25% did much
+better. The under-read rule was documented but not locked, so the detector cannot catch a gauge that keeps sending
+plausible but wrong numbers, as Center Point did. Scoring counted only archive gaps during the rise or crest, so
+real live-feed errors on otherwise healthy gauges counted as false alarms. The live evaluation covered 15 calm days
+and produced one alarm.
 
 **Virtual gauge.** It uses one upstream gauge and stage only, ignoring rain and tributaries. It was tested on
 healthy gauges with archive upstream data, and on one real failure. Its 90% intervals were too narrow, and it
