@@ -125,8 +125,10 @@ def run_series(site, sid, rows, polls, up, lim):
 
 def poll_gap(site_polls, a, b):
     """Longest gap (min) between DarkWatch polls of this site from a to b."""
-    p = site_polls[(site_polls >= a) & (site_polls <= b)]
-    edges = np.r_[a.value, p.astype("int64"), b.value] if len(p) else np.r_[a.value, b.value]
+    p = pd.DatetimeIndex(site_polls).as_unit("ns")             # pandas 3 may store microseconds
+    a, b = pd.Timestamp(a).as_unit("ns"), pd.Timestamp(b).as_unit("ns")
+    p = p[(p >= a) & (p <= b)]
+    edges = np.r_[a.value, p.asi8, b.value]
     return float(np.diff(np.sort(edges)).max() / 6e10)
 
 
