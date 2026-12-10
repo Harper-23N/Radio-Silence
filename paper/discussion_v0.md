@@ -8,9 +8,9 @@ go dark sit on the rivers flooding worst, as Polz et al. (2023) found for microw
 signal in the heaviest rain.
 
 **Failure is often not silence (H2, supported).** Of 217 archive-dark gauge-events with live data, 78 (35.9%, CI
-29.9–42.5%) kept sending frozen, too-low or impossible values instead of going quiet. Removing silences shared
-across the network left the share essentially unchanged (33.9% to at most 34.2% on the source check's
-230 events). A missing-data flag cannot catch this, because data keep arriving.
+29.9–42.5%) kept sending frozen, too-low or impossible values instead of going quiet. Removing silences shared across the network did not change 
+it: under the source check's main rule, none of these silences was network-wide, and a stricter rule removed only 2. A missing-data flag cannot 
+catch this, because data keep arriving.
 
 **Answering "USGS already knows."** USGS does know gauges fail in floods: it reported about 98% of data recovered
 during the 2015 Texas floods (Fact Sheet 2016-3027) and counted 192 gauges damaged in Harvey, Irma and Maria. What
