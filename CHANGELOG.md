@@ -653,3 +653,5 @@ Ian check: 3 of the small-rise failures were 75-min gaps about five days before 
 ## 6 Dec 2026: paper files
 - Renamed the virtual-gauge working list to paper/limitations_notes.md; paper/limitations.md is now the Hour 114
   Limitations section.
+
+  10 Dec 2026, Hour 118 reproducibility run: the development live census (census_live_dev.csv, 2 Dec) predated the dev live-feed download (4 Dec, Hour 79), so 314 dev gauge-floods had no live data and 33 dark gauges were UNRESOLVED. Re-ran run_dev_census.py and every analysis that uses development floods. Test-flood results and all five verdicts are unchanged. Thresholds stay as locked on 5 Dec; development detector scores were recomputed with the updated census.

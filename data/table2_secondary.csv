@@ -1,6 +1,6 @@
 term,model,floods_used,odds_ratio,ci_low,ci_high,p_clustered,rows,failures,floods
-np.log1p(rise_ft),secondary,all,2.847,1.682,4.818,0.0001,5065,127,24
-max_rise_1h_ft,secondary,all,0.978,0.872,1.098,0.7083,5065,127,24
-log10_area,secondary,all,0.804,0.663,0.974,0.0261,5065,127,24
-above_record,secondary,all,3.495,1.64,7.449,0.0012,5065,127,24
-reached_op_max,secondary,all,20.74,9.788,43.947,0.0,5065,127,24
+np.log1p(rise_ft),secondary,all,2.955,1.76,4.96,0.0,5074,130,24
+max_rise_1h_ft,secondary,all,0.966,0.861,1.084,0.5582,5074,130,24
+log10_area,secondary,all,0.814,0.677,0.98,0.0299,5074,130,24
+above_record,secondary,all,3.557,1.704,7.424,0.0007,5074,130,24
+reached_op_max,secondary,all,18.469,8.461,40.317,0.0,5074,130,24

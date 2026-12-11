@@ -5,6 +5,6 @@ H2 wrong-but-alive share,sensitivity 50%,78/230 = 33.9%,78/230 = 33.9%,0,SILENT 
 live-only outages (gauge-floods),primary 25%,552,421,131,142 of 706 live-only gaps network-wide
 live-only outages (gauge-floods),sensitivity 10%,552,227,325,374 of 706 live-only gaps network-wide
 live-only outages (gauge-floods),sensitivity 50%,552,552,0,0 of 706 live-only gaps network-wide
-dev detector recall (locked),primary 25%,17/35 = 0.49,17/35 = 0.49,0,F1 0.41 -> 0.41
-dev detector recall (locked),sensitivity 10%,17/35 = 0.49,15/32 = 0.47,3,F1 0.41 -> 0.37
-dev detector recall (locked),sensitivity 50%,17/35 = 0.49,17/35 = 0.49,0,F1 0.41 -> 0.41
+dev detector recall (locked),primary 25%,20/39 = 0.51,20/39 = 0.51,0,F1 0.43 -> 0.43
+dev detector recall (locked),sensitivity 10%,20/39 = 0.51,17/35 = 0.49,4,F1 0.43 -> 0.38
+dev detector recall (locked),sensitivity 50%,20/39 = 0.51,20/39 = 0.51,0,F1 0.43 -> 0.43
