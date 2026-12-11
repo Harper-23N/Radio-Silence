@@ -12,7 +12,10 @@
 \usepackage[font=small,labelfont=bf,skip=4pt]{caption}
 \usepackage[round,authoryear]{natbib}
 \usepackage{titlesec}
+\usepackage{placeins}
+\usepackage{wrapfig}
 \usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
 
 \titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
 \titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
@@ -41,7 +44,7 @@
 \begin{abstract}
 \noindent The Hunt gauge on Texas’s Guadalupe River went silent at 29.45 ft at 4:35 am on July 4th, 2025, and Center Point’s feed read about 21 ft while the river crested at 39.61 ft. I analyzed how often USGS gauges fail as rivers rise, if failures show up as silence or wrong values, and if software can flag them and estimate the missing stage.
 I studied 24 floods (7 development, 17 test, pre-registered), 6,775 test gauge-events, and compared the USGS archive with Iowa State’s live NWS feed. I used a flood-clustered logistic model; a 3-rule detector locked before testing and run once; and a virtual gauge from the nearest upstream gauge.
-Gauges on test floods during the rise or crest had a failure rate of 16.8\% (20+ ft rise) vs 1.1\% (<5 ft rise); odds ratio 17.4 (95\% CI 9.4–32.1). The share of archive-dark gauge-events with live data that were “wrong but alive” was 35.9\% (95\% CI 29.9–42.5). The detector’s F1 was 0.06 (0.04–0.10) vs 0.41 on development floods; it didn’t beat silence-only alarms (18\% of resamples), so the detector hypothesis was contradicted. The virtual gauge had a median crest error of 1.51 ft (95\% CI 1.31–2.12) vs 2.75 ft (transfer) and 8.75 ft (hold-last); verdict unresolved.
+Gauges on test floods during the rise or crest had a failure rate of 16.8\% (20+ ft rise) vs 1.1\% (<5 ft rise); odds ratio 17.4 (95\% CI 9.4–32.1). The share of archive-dark gauge-events with live data that were “wrong but alive” was 35.9\% (95\% CI 29.9–42.5). The detector’s F1 was 0.06 (0.04–0.10) vs 0.43 on development floods; it didn’t beat silence-only alarms (18\% of resamples), so the detector hypothesis was contradicted. The virtual gauge had a median crest error of 1.51 ft (95\% CI 1.31–2.12) vs 2.75 ft (transfer) and 8.75 ft (hold-last); verdict unresolved.
 Failures clustered in the biggest floods, and many kept transmitting live. Simple silence-only alarms worked as well as the tuned detector. The detector and virtual gauge can serve as a flag for forecasters, not an automatic warning.
 \end{abstract}
 
@@ -50,9 +53,9 @@ Failures clustered in the biggest floods, and many kept transmitting live. Simpl
 
 At 4:35 am on 07/04/2025 the Hunt gauge in Texas sent its last reading showing 29.45 ft and rising about 7 ft every half hour. Its record then went blank for about 35 hours while the river kept rising. The National Water Model lost live readings that could’ve been used to correct its forecast \citep{baruah_brief_2026}. In contrast, a streamgauge at Center Point didn’t go silent, instead, it kept sending readings, ${\sim}9$ feet too low at the peak of the flood. In either case, these gauge failures left forecasters without crucial live-data on the flood.
 
-Gauge readings can help improve forecasts through data assimilation and “nudging” (\citealp{seo_multi-scale_2021}; Quintero et al., 2026). At least 192 gauges were damaged or destroyed across three hurricanes (USGS, 2018), ${\sim}98$\% of values were recovered in the Texas 2015 floods \citep{east_us_2016}, the rest was lost mainly due to equipment malfunction and damage caused by flooding. Additionally, Kansas gauges suffered from missing data, most notably intake problems (46\%) with the streamgauge (Studley, 2001). To fill missing data, systems have been designed such as SHEM \citep{petty_streamflow_2018} along with simple neighbour based regression (Vlah et al., 2024).
+Gauge readings can help improve forecasts through data assimilation and “nudging” \citep{seo_multi-scale_2021,quintero_evaluation_2026}. At least 192 gauges were damaged or destroyed across three hurricanes \citep{usgs_equipment_2017}, ${\sim}98$\% of values were recovered in the Texas 2015 floods \citep{east_us_2016}, the rest was lost mainly due to equipment malfunction and damage caused by flooding. Additionally, Kansas gauges suffered from missing data, most notably intake problems (46\%) with the streamgauge \citep{studley_evaluation_2001}. To fill missing data, systems have been designed such as SHEM \citep{petty_streamflow_2018} along with simple neighbour based regression \citep{vlah_leveraging_2024}.
 
-However, what predicts the failure of these flood gauges---flood size, a crest above the gauge’s equipment limit---has not been tested. USGS backfills its archive from post-flood surveyed data measuring water lines, and no substantial research has been conducted on what forecasters saw compared to what’s stored. A stormwater model has been used to remove faulty readings in real time \citep{kim_stormwater_2025}, but, frozen, under-read, and implausible readings have not been counted or analyzed for river gauges. Estimators have been designed to estimate discharge (Vlah et al., 2024), along with separate estimators to fill missing rainfall data \citep{piadeh_automated_2026}, but minimal research has been conducted on estimating stage at the crest of a flood, testing on held-out floods against simple baselines.
+However, what predicts the failure of these flood gauges---flood size, a crest above the gauge’s equipment limit---has not been tested. USGS backfills its archive from post-flood surveyed data measuring water lines, and no substantial research has been conducted on what forecasters saw compared to what’s stored. A stormwater model has been used to remove faulty readings in real time \citep{kim_stormwater_2025}, but, frozen, under-read, and implausible readings have not been counted or analyzed for river gauges. Estimators have been designed to estimate discharge \citep{vlah_leveraging_2024}, along with separate estimators to fill missing rainfall data \citep{piadeh_automated_2026}, but minimal research has been conducted on estimating stage at the crest of a flood, testing on held-out floods against simple baselines.
 
 I set out to answer how often USGS stream gauges stop delivering valid real-time stage data (silent, frozen, under-reading or physically implausible) as the river rises; which gauge and flood characteristics predict it; and if a real time detector plus a neighbour-based virtual gauge can flag those failures and estimate the missing stage better than a plain missing-data flag and persistence on held-out floods.
 
@@ -62,7 +65,7 @@ I set out to answer how often USGS stream gauges stop delivering valid real-time
 \subsection{Study design and hypotheses}
 Floods were split into seven development floods, used to build and tune every method, and seventeen test floods chosen by a pre-registered rule. Five hypotheses were tested on the test floods only, each with a decision rule fixed before testing (\Tab{tab:hyp}); later deviations from the plan are listed in Appendix~\ref{app:dev}. The detector and its thresholds were locked on 5 December 2026 (git tag \texttt{thresholds-locked}) and run once on the test floods, and that output was committed before it was scored.
 
-\begin{table}[t]\centering\small
+\begin{table}[tbp]\centering\small
 \caption{Hypotheses and the decision rules fixed before testing. All are judged on the 17 test floods.}\label{tab:hyp}
 \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{0.27\linewidth}L@{}}\toprule
  & Hypothesis & Decision rule \\\midrule
@@ -92,7 +95,7 @@ I compared the two records with two measures: (a) the share of archive-dark gaug
 The planned 80\% simultaneous-silence screen for network outages could not be met in 8 of 17 test floods, so for measure (b) I instead removed shared ingest gaps, defined as clusters of 5 or more gauges in one flood whose live gaps began within 15 minutes of each other (rule set after viewing the gap start times, before computing the result). A second copy of the same NWS feed (NOAA NCEI) for four Ida days in 2021 agreed on 97.7\% of shared readings. It had data during 340 of 349 live-only silences inside ingest clusters (IEM archive gaps) but during none of the 22 outside clusters and 3 of 17 during USGS archive gaps, confirming those silences were real.
 
 \subsection{Statistical analysis}
-The probability that a gauge went archive-dark was modelled by logistic regression on the log of one plus the feet risen, the fastest one-hour rise, the log of drainage area, and whether the crest exceeded the prior record, with standard errors clustered by flood (5,511 gauge-floods, 148 failures, 24 floods). The pre-registered H1 test (K3) instead counted any failure during the rise or crest, in the live feed or the archive, and compared gauges rising 20 ft or more with those rising under 5 ft on test floods, with flood-clustered intervals. Among big-rise gauges, Kaplan–Meier curves of the share still reporting against feet risen were compared by whether the crest exceeded the prior record, with a plain and a flood-stratified log-rank test. Leave-one-flood-out refits, event fixed effects and alternative failure definitions are reported in Appendix~\ref{app:rob}.
+The probability that a gauge went archive-dark was modelled by logistic regression on the log of one plus the feet risen, the fastest one-hour rise, the log of drainage area, and whether the crest exceeded the prior record, with standard errors clustered by flood (5,521 gauge-floods, 152 failures, 24 floods). The pre-registered H1 test (K3) instead counted any failure during the rise or crest, in the live feed or the archive, and compared gauges rising 20 ft or more with those rising under 5 ft on test floods, with flood-clustered intervals. Among big-rise gauges, Kaplan–Meier curves of the share still reporting against feet risen were compared by whether the crest exceeded the prior record, with a plain and a flood-stratified log-rank test. Leave-one-flood-out refits, event fixed effects and alternative failure definitions are reported in Appendix~\ref{app:rob}.
 
 \subsection{Real-time failure detector}
 The detector used only data available at time $t$: the gauge's live-feed readings (Iowa State HADS), its usual reporting interval, its nearest upstream neighbour's readings, and its operational maximum and prior record. Later archive values and survey crests were never used.
@@ -101,12 +104,12 @@ Every 15 minutes, three locked rules checked each gauge (\Fig{fig:flow}, \Tab{ta
 
 Thresholds were tuned on seven development floods only, choosing the setting with the best whole-detector F1 (ties went to the simpler setting). They were written to \texttt{data/thresholds.json} and locked on 5 Dec 2026 (git tag \texttt{thresholds-locked}) before any test flood was replayed. A later bug fix (FROZEN now skips impossible readings) changed no thresholds.
 
-\begin{figure}[t]\centering
-\includegraphics[width=0.82\linewidth]{fig_detector_flowchart.png}
+\begin{figure}[tbp]\centering
+\includegraphics[width=0.74\linewidth]{fig_detector_flowchart.png}
 \caption{The real-time detector locked on 5 December 2026. Every 15 minutes each gauge is checked by three rules that use only readings already received; UNDER\_READ (dashed) is a case study and not part of the locked detector. Alarms of the same rule within 6 h form one episode, and an alarm can optionally be paired with a virtual-gauge estimate (Section~\ref{sec:m-vg}).}\label{fig:flow}
 \end{figure}
 
-\begin{table}[t]\centering\small
+\begin{table}[tbp]\centering\small
 \caption{Locked detector thresholds (5 December 2026, \texttt{data/thresholds.json}). Checks run every 15 min; repeats of one rule within 6 h form one episode.}\label{tab:thr}
 \begin{tabularx}{\linewidth}{@{}lL@{}}\toprule
 Rule & Fires when \\\midrule
@@ -139,20 +142,20 @@ In the hand check, 43 of the 78 sampled dark gauge-events that could be judged (
 
 Across 6,775 gauge-events in the 17 test floods, 273 (4.0\%) were archive-dark. The share rose with the size of the flood’s rise, from 3.1\% (95\% CI [2.6–3.7]) for rises under 5 ft to 18.5\% (95\% CI [12.3–26.9]; 20 of 108) for rises of 20 ft or more (\Tab{tab:prev}, \Fig{fig:prev}). Development floods displayed a similar trend (4.0\% under 5 ft vs 35.0\% at 20 ft or more). The middle bins overlap; the clear distinction is at 20 ft or more.
 
-\begin{figure}[t]\centering
+\begin{figure}[tbp]\centering
 \includegraphics[width=\linewidth]{f_prevalence.png}
 \caption{Share of gauge-events that went dark in the USGS archive for 1 h or more, by how far the river rose, on the 7 development floods (left) and the 17 test floods (right). Labels give $n$ of $N$; whiskers are 95\% confidence intervals.}\label{fig:prev}
 \end{figure}
 
-\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{4.3pt}
+\begin{table}[tbp]\centering\footnotesize\setlength{\tabcolsep}{4.3pt}
 \caption{Archive-dark gauge-events by size of rise, and what the live feed showed during each archive gap. Dark: $n$ (\%, 95\% CI). Wrong but alive: FROZEN, UNDER\_READ or IMPLAUSIBLE. Live failed: SILENT or wrong but alive, among dark gauge-events excluding NO\_LIVE\_DATA.}\label{tab:prev}
 \begin{tabular}{@{}llrrlrrrrrl@{}}\toprule
  & & & & & \multicolumn{5}{c}{Live feed during the archive gap} & \\\cmidrule(lr){6-10}
 Set & Rise & Events & Floods & Archive-dark & Silent & Wrong & Present & No data & Unres. & Live failed (\%, CI)\\\midrule
-Dev. & < 5 ft & 101 & 7 & 4 (4.0, 1.6–9.7) & 0 & 0 & 0 & 1 & 3 & 0/3 (0.0, 0.0–56.1) \\
- & 5–10 ft & 60 & 6 & 6 (10.0, 4.7–20.1) & 0 & 0 & 0 & 2 & 4 & 0/4 (0.0, 0.0–49.0) \\
- & 10–20 ft & 109 & 7 & 11 (10.1, 5.7–17.2) & 0 & 0 & 0 & 2 & 9 & 0/9 (0.0, 0.0–29.9) \\
- & ≥ 20 ft & 117 & 6 & 41 (35.0, 27.0–44.0) & 4 & 9 & 1 & 1 & 26 & 13/40 (32.5, 20.1–48.0) \\\midrule
+Dev. & < 5 ft & 101 & 7 & 4 (4.0, 1.6–9.7) & 0 & 0 & 3 & 1 & 0 & 0/3 (0.0, 0.0–56.1) \\
+ & 5–10 ft & 60 & 6 & 6 (10.0, 4.7–20.1) & 1 & 0 & 2 & 2 & 1 & 1/4 (25.0, 4.6–69.9) \\
+ & 10–20 ft & 109 & 7 & 11 (10.1, 5.7–17.2) & 2 & 4 & 2 & 2 & 1 & 6/9 (66.7, 35.4–87.9) \\
+ & ≥ 20 ft & 117 & 6 & 41 (35.0, 27.0–44.0) & 14 & 14 & 5 & 1 & 7 & 28/40 (70.0, 54.6–81.9) \\\midrule
 Test & < 5 ft & 4,391 & 17 & 137 (3.1, 2.6–3.7) & 25 & 25 & 49 & 29 & 9 & 50/108 (46.3, 37.2–55.7) \\
  & 5–10 ft & 1,518 & 15 & 65 (4.3, 3.4–5.4) & 16 & 27 & 13 & 8 & 1 & 43/57 (75.4, 62.9–84.8) \\
  & 10–20 ft & 758 & 14 & 51 (6.7, 5.2–8.7) & 16 & 19 & 8 & 6 & 2 & 35/45 (77.8, 63.7–87.5) \\
@@ -163,22 +166,22 @@ Test & < 5 ft & 4,391 & 17 & 137 (3.1, 2.6–3.7) & 25 & 25 & 49 & 29 & 9 & 50/1
 \subsection{Big rises break gauges (H1) and what predicts failure (H5)}
 The pre-registered H1 test (K3) counted any failure during the rise or crest, in the live feed or the archive, rather than archive darkness at any time. On test floods, 18 of 107 gauges with rises of 20 ft or more failed (16.8\%, flood-clustered 95\% CI [10.3–26.3]), against 50 of 4,353 with rises under 5 ft (1.1\%, [0.7–1.8]): an odds ratio of 17.4 ([9.4–32.1]). The lower bound is above 2 and 8 test floods had big rises, the minimum the rule allowed, so H1 was supported.
 
-In the primary model (5,511 gauge-floods, 148 failures, 24 floods; errors clustered by flood), larger rises and crests above the prior record were associated with failure (\Fig{fig:model}a). Each e-fold increase in 1 + rise was associated with 3.99 times the odds of going dark (95\% CI [2.23–7.12]), and a crest above the prior record with 4.21 times the odds ([2.22–8.00]). Larger drainage areas were associated with slightly lower odds (0.78, [0.61–0.99]). The fastest 1-hour rise was not associated with failure (0.93, [0.81–1.06]), confirming the pilot finding.
+In the primary model (5,521 gauge-floods, 152 failures, 24 floods; errors clustered by flood), larger rises and crests above the prior record were associated with failure (\Fig{fig:model}a). Each e-fold increase in 1 + rise was associated with 4.09 times the odds of going dark (95\% CI [2.32–7.22]), and a crest above the prior record with 4.28 times the odds ([2.30–7.99]). Larger drainage areas were associated with slightly lower odds (0.79, [0.62–0.99]). The fastest 1-hour rise was not associated with failure (0.92, [0.80–1.05]), confirming the pilot finding.
 
-Among big-rise gauges (185 gauges, 14 floods), those cresting above their prior record stopped reporting sooner as the river climbed (29 of 86 went dark vs.\ 17 of 99; log-rank $p = 0.037$; \Fig{fig:model}b). Compared only within each flood, the difference was weaker (stratified $p = 0.055$). A possible explanation is that gauge equipment is often placed above the highest recorded water, so a new record can submerge it. This occurred on the Blanco River in May 2015, when two gauge shelters installed above previous flood peaks were inundated and destroyed \citep{east_us_2016}.
+Among big-rise gauges (188 gauges, 14 floods), those cresting above their prior record stopped reporting sooner as the river climbed (31 of 89 went dark vs.\ 17 of 99; log-rank $p = 0.029$; \Fig{fig:model}b). Compared only within each flood, the difference was slightly weaker but held (stratified $p = 0.042$). A possible explanation is that gauge equipment is often placed above the highest recorded water, so a new record can submerge it. This occurred on the Blanco River in May 2015, when two gauge shelters installed above previous flood peaks were inundated and destroyed \citep{east_us_2016}.
 
-The rise effect held under every check: flood fixed effects (3.15, [1.77–5.60]); test floods only (3.25, [1.50–7.07]); 3-hour gaps on test floods (5.33, [2.14–13.30]); excluding USGS-inserted values (2.83, [1.25–6.40]). Leave-one-flood-out odds ratios ranged from 3.31 (without Florence) to 5.05 (without Ian), and no confidence interval included 1; without Harvey it was 3.97 (Appendix~\ref{app:rob}).
+The rise effect held under every check: flood fixed effects (3.13, [1.80–5.43]); test floods only (3.25, [1.50–7.07]); 3-hour gaps on test floods (5.33, [2.14–13.30]); excluding USGS-inserted values (2.93, [1.31–6.58]). Leave-one-flood-out odds ratios ranged from 3.44 (without Florence) to 5.15 (without Ian), and no confidence interval included 1; without Harvey it was 4.04 (Appendix~\ref{app:rob}).
 
 Reaching USGS’s operational limit was associated with failure on test floods (16 of 28 vs.\ 112 of 5,860; unadjusted OR 68.4, [28.9–162.3]); however, all 28 limits were changed during the flood, so H5 is unresolved. Most failures (123 of 128) stopped reporting below the gauge’s own limit.
 
-\begin{figure}[t]\centering
+\begin{figure}[tbp]\centering
 \begin{minipage}[b]{0.495\linewidth}\centering
 \includegraphics[width=\linewidth]{fig2_forest.png}\\[-1pt]{\small (a)}
 \end{minipage}\hfill
 \begin{minipage}[b]{0.495\linewidth}\centering
 \includegraphics[width=\linewidth]{fig3_km.png}\\[-1pt]{\small (b)}
 \end{minipage}
-\caption{What predicts a gauge going dark. (a) Odds ratios from the primary logistic model (5,511 gauge-floods, 148 failures, 24 floods), with 95\% CIs clustered by flood; filled dots have CIs that exclude 1. (b) Share of big-rise gauges (rise ≥ 20 ft; 185 gauges, 14 floods) still reporting as the river climbed, by whether the crest exceeded the prior record; ticks are gauges still reporting at the crest, shading is the 95\% CI.}\label{fig:model}
+\caption{What predicts a gauge going dark. (a) Odds ratios from the primary logistic model (5,521 gauge-floods, 152 failures, 24 floods), with 95\% CIs clustered by flood; filled dots have CIs that exclude 1. (b) Share of big-rise gauges (rise ≥ 20 ft; 188 gauges, 14 floods) still reporting as the river climbed, by whether the crest exceeded the prior record; ticks are gauges still reporting at the crest, shading is the 95\% CI.}\label{fig:model}
 \end{figure}
 
 \subsection{Failure is often not silence (H2)}
@@ -189,11 +192,11 @@ Conversely, after removing 16 shared ingest clusters, 66.6\% (95\% CI [61.4–71
 \subsection{The detector on held-out floods (H3)}
 K4 was contradicted. The locked detector did not beat the simple baselines on held-out floods: its F1 was higher than the silence rule alone in only 18.2\% of flood-bootstrap resamples and higher than the range check in 17.4\% (the plan required at least 50\% against both the silence rule and the plain missing-data flag). However, it did beat the plain missing-data flag in 87.6\% of resamples.
 
-The detector (SILENT, FROZEN and IMPLAUSIBLE rules, thresholds locked on 5 December 2026 using 7 development floods) was run once on 17 test floods: 6,775 gauge-floods, 5,339 with live data. These held 213 failure episodes on 130 gauges and 87,372 calm gauge-days. The output was committed before scoring. The detector's F1 was 0.06 (95\% flood-bootstrap CI 0.04–0.10), with precision 0.04 and recall 0.11, against 0.41 on development floods (after a post-lock bug fix to the FROZEN rule that changed no threshold; \texttt{thresholds.json} records 0.40 from before the fix). The plain missing-data flag scored 0.04, the range check 0.07 and the silence rule alone 0.08 (\Tab{tab:test}, \Fig{fig:det}). All F1 differences between the detector and each baseline had 95\% intervals that included zero (\Fig{fig:boot}).
+The detector (SILENT, FROZEN and IMPLAUSIBLE rules, thresholds locked on 5 December 2026 using 7 development floods) was run once on 17 test floods: 6,775 gauge-floods, 5,339 with live data. These held 213 failure episodes on 130 gauges and 87,372 calm gauge-days. The output was committed before scoring. The detector's F1 was 0.06 (95\% flood-bootstrap CI 0.04–0.10), with precision 0.04 and recall 0.11, against 0.43 on development floods (rescored on 10 December 2026 after the post-lock FROZEN bug fix and with the complete development live census; no threshold changed, and \texttt{thresholds.json} records 0.40 from the lock). The plain missing-data flag scored 0.04, the range check 0.07 and the silence rule alone 0.08 (\Tab{tab:test}, \Fig{fig:det}). All F1 differences between the detector and each baseline had 95\% intervals that included zero (\Fig{fig:boot}).
 
 The detector raised fewer false alarms than on development floods (0.99 vs 2.11 per 100 calm gauge-days, against 4.68 for the plain flag), and when it caught a failure, it did so a median 6.6 h before the archive crest. Removing silence alarms that began in shared ingest gaps lowered the detector's F1 to 0.04 and did not change the verdict: it then beat the plain flag in only 33\% of resamples.
 
-\begin{table}[t]\centering\small\setlength{\tabcolsep}{4pt}
+\begin{table}[tbp]\centering\small\setlength{\tabcolsep}{4pt}
 \caption{The locked detector and three baselines on the 17 test floods (213 failure episodes). F1 with 95\% flood-bootstrap interval (1,000 resamples); false alarms per 100 calm gauge-days; lead is the median time from alarm to archive crest for caught failures; wins is the share of resamples in which the detector’s F1 was higher.}\label{tab:test}
 \begin{tabular}{@{}lrrrrlrrr@{}}\toprule
 Method & Alarms & True & Precision & Recall & F1 (95\% CI) & False/100 d & Lead (h) & Wins (\%) \\\midrule
@@ -210,27 +213,31 @@ Plain missing-data flag & 474 & 19 & 0.040 & 0.085 & 0.054 (0.000–0.085) & 0.4
 \end{tabular}
 \end{table}
 
-\begin{figure}[t]\centering
+\begin{figure}[tbp]\centering
 \includegraphics[width=\linewidth]{fig4_detector_test.png}
 \caption{The locked detector and three baselines on 17 held-out test floods (213 failure episodes). Dots: recall, precision, F1 and false alarms per 100 calm gauge-days; lines: 95\% flood-bootstrap intervals (1,000 resamples). Filled dots use the pre-registered scoring; hollow dots remove alarms during shared ingest gaps.}\label{fig:det}
 \end{figure}
 
 The result does not depend on the exact thresholds. Moving each of the seven locked settings 25\% up or down changed F1 by at most 0.007 (best: a 0.375 ft rise threshold, F1 0.062 against 0.055 locked). Leaving out one test flood at a time gave recall from 0.10 to 0.12. On calm October 2026 data the detector raised 0.86 false alarms per 100 gauge-days, mostly from the IMPLAUSIBLE rule, close to its rate during the test floods. Run live on my own DarkWatch log (21 November–6 December 2026, 166 gauges), it raised one alarm, a false one according to the USGS record.
 
-\begin{figure}[t]\centering
-\includegraphics[width=0.86\linewidth]{fig_h3_bootstrap.png}
+\begin{figure}[tbp]\centering
+\includegraphics[width=0.74\linewidth]{fig_h3_bootstrap.png}
 \caption{Paired flood bootstrap on test floods (1,000 resamples of whole floods): the detector’s F1 minus each baseline’s F1 in the same resample; blue, the detector wins. Against the plain flag the detector wins in 87.6\% of resamples (difference 95\% interval −0.03 to +0.05), against the silence rule alone in 18.2\% (−0.06 to +0.04), and against the range check in 17.4\% (−0.04 to +0.01).}\label{fig:boot}
 \end{figure}
 
-\paragraph{Error analysis.} Of 10 randomly drawn missed failures, 4 were changes too small for the locked thresholds (a 6 ft in-flood rise, 15 ft spikes, −0.5 ft), 3 happened outside a rise (calm water or at the crest), 2 had no matching rule (the water fell below the sensor, or the sensor dropped out), and 1 was unclear. Of 10 randomly drawn false alarms, 9 flagged a real error on the live feed. In a post-hoc check after scoring, of the 918 detector alarm episodes checked against the USGS archive (Table~\ref{tab:test} counts 917 false alarms; the two counts were made by separate scripts and differ by one episode), 790 of 913 checkable (87\%) flagged a real live-feed problem that the archive-based definition does not count. These were mostly impossible values that USGS later removed or corrected (719 of 720 IMPLAUSIBLE alarms). Almost all genuinely false alarms came from the FROZEN rule on rivers that really were flat (122 of 123). One repeating glitch at a single gauge produced 91 episodes. This does not change K4: the reference standard was fixed before testing. A version 2 would count live-feed errors as failures, merge a repeating glitch into one episode, scale the thresholds to river size, add a rule for a sudden drop followed by a flat line, bring back an under-read rule (40 test failures were under-reads), and make FROZEN stricter on naturally flat rivers.
+\paragraph{Error analysis.} Of 10 randomly drawn missed failures, 4 were changes too small for the locked thresholds (a 6 ft in-flood rise, 15 ft spikes, −0.5 ft), 3 happened outside a rise (calm water or at the crest), 2 had no matching rule (the water fell below the sensor, or the sensor dropped out), and 1 was unclear. Of 10 randomly drawn false alarms, 9 flagged a real error on the live feed.
+
+In a post-hoc check after scoring, of the 918 detector alarm episodes checked against the USGS archive (Table~\ref{tab:test} counts 917 false alarms; the two counts were made by separate scripts and differ by one episode), 790 of 913 checkable (87\%) flagged a real live-feed problem that the archive-based definition does not count. These were mostly impossible values that USGS later removed or corrected (719 of 720 IMPLAUSIBLE alarms). Almost all genuinely false alarms came from the FROZEN rule on rivers that really were flat (122 of 123). One repeating glitch at a single gauge produced 91 episodes. This does not change K4: the reference standard was fixed before testing.
+
+The errors point to what a version 2 would change. It would count live-feed errors as failures, merge a repeating glitch into one episode, scale the thresholds to river size, add a rule for a sudden drop followed by a flat line, bring back an under-read rule (40 test failures were under-reads), and make FROZEN stricter on naturally flat rivers.
 
 \subsection{The virtual gauge (H4)}
 K5 was unresolved. The fitted model met the crest-error limits (median ≤ 2 ft, CI upper bound ≤ 3 ft) but beat both simple methods in only 66\% of test pairs (80\% required). On 417 pair-floods from 12 held-out floods, the downstream gauge was hidden from rise start to crest and estimated by holding the last value, copying the upstream change, or a lagged linear model fitted on that pair's earlier floods.
 
 Median absolute crest error was 1.51 ft for the fitted model (95\% flood-bootstrap CI 1.31–2.12), 2.75 ft for copying the upstream change and 8.75 ft for holding the last value. It was nearly unbiased (median −0.08 ft) and beat upstream copying in 67\% of pairs. Error grew with the size of the rise: 1.37 ft under 10 ft ($n = 259$), 1.69 ft for 10–20 ft ($n = 133$) and 5.37 ft above 20 ft ($n = 25$). Over the whole rise it was no better than upstream copying (median RMSE 1.80 vs 1.74 ft); its advantage is at the crest (\Fig{fig:vg}). By rise speed it was 1.49 ft under 1 ft/h and 2.90 ft for 1–3 ft/h; no test pair rose faster than 3 ft/h on average. The 90\% prediction intervals held only 64\% of hidden points and 60\% of crests; training errors understated errors on new floods.
 
-\begin{figure}[t]\centering
-\includegraphics[width=0.92\linewidth]{fig5_virtual.png}
+\begin{figure}[tbp]\centering
+\includegraphics[width=0.86\linewidth]{fig5_virtual.png}
 \caption{Virtual-gauge blank-out tests on 417 test pair-floods from 12 held-out floods. (A) Median absolute crest error (whiskers: interquartile range) for holding the last value (orange), copying the upstream change (light blue, hatched) and the fitted stage-to-stage model (blue), by size of rise; dashed line: the 2-ft target. (B) A typical case (fitted-model crest error −1.47 ft, closest to the median of 1.51 ft): truth, the fitted model with its 90\% prediction interval from training residuals, and the two simple methods. Models were fitted on earlier floods only (lag 0.50 h).}\label{fig:vg}
 \end{figure}
 
@@ -239,7 +246,7 @@ Replaying the live feed through the locked detector, using only readings availab
 
 From Kerrville, the virtual gauge estimated 57.92 ft at Center Point at 12:45 UTC against the 39.61 ft survey crest at 12:30: 18.3 ft too high, 15 minutes late. Its 90\% interval (57.0–59.2 ft) missed the survey crest. Kerrville reached 2.3 times its highest training stage, so the model was extrapolating. The live feed peaked at 30.51 ft, then read about 19–21 ft. At Center Point the estimate was far too high, but it still pointed to a much bigger crest than the live feed showed. This is a replay of one flood. It does not show that any warning would have been issued sooner, or that anyone would have acted on it; the silence alarm says a gauge stopped reporting during a fast rise, not how high the water went.
 
-\begin{table}[t]\centering\small
+\begin{table}[tbp]\centering\small
 \caption{The Guadalupe River on 4 July 2025 (CDT) as seen on the live feed, with what the locked detector would have reported. Values are from the live feed unless marked archive; survey crests were added by USGS afterwards.}\label{tab:guad}
 \begin{tabularx}{\linewidth}{@{}llLl@{}}\toprule
 Time & Gauge & What the data showed & Detector \\\midrule
@@ -255,15 +262,15 @@ ${\sim}$5:10 am & Hunt & Estimated crest 37.52 ft (survey, inserted later) & -- 
 \end{tabularx}
 \end{table}
 
-\begin{figure}[t]\centering
-\includegraphics[width=0.84\linewidth]{fig6_guadalupe.png}
+\begin{figure}[tbp]\centering
+\includegraphics[width=0.76\linewidth]{fig6_guadalupe.png}
 \caption{The Guadalupe River on 4 July 2025 as received on the live NWS feed (archived by Iowa State), with the locked detector’s alarms (IMPLAUSIBLE at Kerrville 4:30 am; SILENT at Hunt 5:05 am). Shading: no reports for over 30 min. Open circles: crests USGS added later from surveys; no gauge sent them. Dashed: the virtual gauge for Center Point from Kerrville’s USGS record 1.25 h earlier, fitted on 5 earlier floods (2010–2024); it peaked at 57.9 ft, 18.3 ft too high, because Kerrville rose far beyond its training floods.}\label{fig:guad}
 \end{figure}
 
 \subsection{Summary of verdicts}
 \Tab{tab:verdicts} collects the five verdicts. Gauges fail most in the biggest floods, often by sending wrong numbers rather than going silent; simple rules did not catch those failures reliably, and a neighbour-based estimate works at ordinary crests but not in record floods.
 
-\begin{table}[t]\centering\small
+\begin{table}[tbp]\centering\small
 \caption{Hypothesis verdicts on held-out test floods, with rules fixed before testing.}\label{tab:verdicts}
 \begin{tabularx}{\linewidth}{@{}llL@{}}\toprule
 Hypothesis & Verdict & Key evidence \\\midrule
@@ -276,24 +283,38 @@ H5 Equipment limits explain part & Unresolved & 16 of 28 at the limit failed vs 
 \end{table}
 
 %======================================================================
+\FloatBarrier
 \section{Discussion}
 
-\paragraph{Gauges fail when they matter most (H1, supported).} On 17 held-out floods, gauges whose river rose 20 ft or more failed during the rise or crest 16.8\% of the time, against 1.1\% for rises under 5 ft (flood-clustered odds ratio 17.4, 95\% CI 9.4–32.1). Across 24 floods, a bigger rise and a crest above the prior record were each associated with failure; the fastest one-hour rise was not. Missing data are therefore not random: the gauges most likely to go dark sit on the rivers flooding worst, as Polz et al.\ (2023) found for microwave rain sensors, which lose signal in the heaviest rain.
+\subsection{Gauges fail when they matter most (H1, supported)}
+On 17 held-out floods, gauges whose river rose 20 ft or more failed during the rise or crest 16.8\% of the time, against 1.1\% for rises under 5 ft (flood-clustered odds ratio 17.4, 95\% CI 9.4–32.1). Across 24 floods, a bigger rise and a crest above the prior record were each associated with failure; the fastest one-hour rise was not. Missing data are therefore not random: the gauges most likely to go dark sit on the rivers flooding worst, as \citet{polz_missing_2023} found for microwave rain sensors, which lose signal in the heaviest rain.
 
-\paragraph{Failure is often not silence (H2, supported).} Of 217 archive-dark gauge-events with live data, 78 (35.9\%, CI 29.9–42.5\%) kept sending frozen, too-low or impossible values instead of going quiet. Removing silences shared across the network did not change it: under the source check's main rule, none of these silences was network-wide, and a stricter rule removed only 2. A missing-data flag cannot catch this, because data keep arriving.
+\subsection{Failure is often not silence (H2, supported)}
+Of 217 archive-dark gauge-events with live data, 78 (35.9\%, CI 29.9–42.5\%) kept sending frozen, too-low or impossible values instead of going quiet. Removing silences shared across the network did not change it: under the source check's main rule, none of these silences was network-wide, and a stricter rule removed only 2. A missing-data flag cannot catch this, because data keep arriving.
 
-\paragraph{Answering “USGS already knows.”} USGS does know gauges fail in floods: it reported about 98\% of data recovered during the 2015 Texas floods \citep{east_us_2016} and counted 192 gauges damaged in Harvey, Irma and Maria. What had not been measured is how failure depends on flood size, or what forecasters actually received. A 98\% average hides a 16.8\% failure rate at the biggest rises. And the repaired archive misleads in both directions: 68.7\% of archive-dark gauge-events with usable live data were still transmitting, and 66.6\% of long live gaps left no trace in the archive.
+\subsection{Answering “USGS already knows”}
+USGS does know gauges fail in floods: it reported about 98\% of data recovered during the 2015 Texas floods \citep{east_us_2016} and counted 192 gauges damaged in Harvey, Irma and Maria \citep{usgs_equipment_2017}. What had not been measured is how failure depends on flood size, or what forecasters actually received. A 98\% average hides a 16.8\% failure rate at the biggest rises. And the repaired archive misleads in both directions: 68.7\% of archive-dark gauge-events with usable live data were still transmitting, and 66.6\% of long live gaps left no trace in the archive.
 
-\paragraph{The detector did not beat simple rules (H3, K4 contradicted).} The locked detector's F1 fell from 0.41 on development floods to 0.06 on test floods, and it beat the silence rule alone in only 18\% of resamples. The rules, not their exact settings, were the problem: no threshold moved 25\% either way did better, and 7 of 10 sampled missed failures were too small for the locked limits or happened outside a rise. The scoring was also narrow: it counted only archive gaps, yet 87\% of the “false” alarms flagged a real live-feed problem, mostly values USGS later removed.
+\subsection{The detector did not beat simple rules (H3, contradicted)}
+The locked detector's F1 fell from 0.43 on development floods to 0.06 on test floods, and it beat the silence rule alone in only 18\% of resamples. The rules, not their exact settings, were the problem: no threshold moved 25\% either way did better, and 7 of 10 sampled missed failures were too small for the locked limits or happened outside a rise. The scoring was also narrow: it counted only archive gaps, yet 87\% of the “false” alarms flagged a real live-feed problem, mostly values USGS later removed.
 
-\paragraph{The virtual gauge works at ordinary crests (H4, K5 unresolved).} A lagged regression on one upstream gauge estimated hidden crests within a median 1.51 ft, against 2.75 ft for copying the upstream change and 8.75 ft for holding the last value, but it beat both in only 66\% of pairs (80\% was required). Like Vlah et al.\ (2024), simple regression did well, here tested at flood crests. Unlike SHEM \citep{petty_streamflow_2018}, which estimates discharge from clustered gauges, my contribution is the measurement and the detector; the virtual gauge is a baseline in that tradition. Error rose to 5.37 ft for rises over 20 ft, and at Center Point the estimate was 18.3 ft too high because Kerrville rose far beyond its training floods.
+\subsection{The virtual gauge works at ordinary crests (H4, unresolved)}
+A lagged regression on one upstream gauge estimated hidden crests within a median 1.51 ft, against 2.75 ft for copying the upstream change and 8.75 ft for holding the last value, but it beat both in only 66\% of pairs (80\% was required). Like \citet{vlah_leveraging_2024}, simple regression did well, here tested at flood crests. Unlike SHEM \citep{petty_streamflow_2018}, which estimates discharge from clustered gauges, my contribution is the measurement and the detector; the virtual gauge is a baseline in that tradition. Error rose to 5.37 ft for rises over 20 ft, and at Center Point the estimate was 18.3 ft too high because Kerrville rose far beyond its training floods.
 
-\paragraph{Equipment limits are not a warning (H5, unresolved).} Gauges whose crest reached USGS's operational limit failed far more often (16 of 28 vs 112 of 5,860), but all 28 of those limits were changed during the flood, so the comparison cannot be trusted. Either way, 123 of 128 failures stopped reporting below the gauge's own limit, so the published limit would not have warned of most failures.
+\subsection{Equipment limits are not a warning (H5, unresolved)}
+Gauges whose crest reached USGS's operational limit failed far more often (16 of 28 vs 112 of 5,860), but all 28 of those limits were changed during the flood, so the comparison cannot be trusted. Either way, 123 of 128 failures stopped reporting below the gauge's own limit, so the published limit would not have warned of most failures.
 
-\paragraph{Who could use this.} Forecasting models depend on gauges: Quintero et al.\ (2026) found high flows detected far more often with assimilated gauges than without, and \citet{baruah_brief_2026} describe the model losing its correction when Hunt failed. The detector and virtual gauge fit best as a dashboard flag (“this gauge may be wrong; its neighbour suggests a much higher river”), not an automatic warning.
+\subsection{Who could use this}
+Forecasting models depend on gauges: \citet{quintero_evaluation_2026} found high flows detected far more often with assimilated gauges than without, and \citet{baruah_brief_2026} describe the model losing its correction when Hunt failed. The detector and virtual gauge fit best as a dashboard flag (“this gauge may be wrong; its neighbour suggests a much higher river”), not an automatic warning.
 
-\subsection*{Limitations}
-\textit{Data.} Iowa State's archive stores when a reading was observed, not when it reached forecasters, so delivery delays cannot be measured, and some live-feed oddities come from Iowa State mixing sensors or datums (values near 1310 ft). The repaired USGS archive was the reference standard for failures. \textit{Floods and labels.} Results rest on 24 floods: 7 hand-picked pilot floods used only for development, and 17 test floods chosen by the pre-registered rule (at least 50 surveyed high-water marks, or at least 10 deaths), which favours large, well-surveyed floods; smaller or local floods are not represented. Development floods also used different site filters, so dev and test rates are not directly comparable. Failure labels came from one student; a second rater will check a sample (Cohen's kappa). \textit{Detector.} Thresholds were tuned on only 7 floods and did not carry over, and no setting within 25\% did much better. The under-read rule was documented but not locked, so the detector cannot catch a gauge that keeps sending plausible but wrong numbers, as Center Point did. Scoring counted only archive gaps during the rise or crest, so real live-feed errors on otherwise healthy gauges counted as false alarms. The live evaluation covered 15 calm days and produced one alarm. \textit{Virtual gauge.} It uses one upstream gauge and stage only, ignoring rain and tributaries. It was tested on healthy gauges with archive upstream data, and on one real failure. Its 90\% intervals were too narrow, and it was unreliable when a river rose beyond its training floods (Center Point: 18.3 ft too high). \textit{Impact.} Nothing here shows that any outage changed a warning or cost a life.
+\subsection{Limitations}
+Iowa State's archive stores when a reading was observed, not when it reached forecasters, so delivery delays cannot be measured, and some live-feed oddities come from Iowa State mixing sensors or datums (values near 1310 ft). The repaired USGS archive was the reference standard for failures.
+
+Results rest on 24 floods: 7 hand-picked pilot floods used only for development, and 17 test floods chosen by the pre-registered rule (at least 50 surveyed high-water marks, or at least 10 deaths), which favours large, well-surveyed floods; smaller or local floods are not represented. Development floods also used different site filters, so dev and test rates are not directly comparable. Failure labels came from one student; a second rater will check a sample (Cohen's kappa).
+
+For the detector, thresholds were tuned on only 7 floods and did not carry over, and no setting within 25\% did much better. The under-read rule was documented but not locked, so the detector cannot catch a gauge that keeps sending plausible but wrong numbers, as Center Point did. Scoring counted only archive gaps during the rise or crest, so real live-feed errors on otherwise healthy gauges counted as false alarms. The live evaluation covered 15 calm days and produced one alarm.
+
+The virtual gauge uses one upstream gauge and stage only, ignoring rain and tributaries. It was tested on healthy gauges with archive upstream data, and on one real failure. Its 90\% intervals were too narrow, and it was unreliable when a river rose beyond its training floods (Center Point: 18.3 ft too high). Finally, nothing here shows that any outage changed a warning or cost a life.
 
 %======================================================================
 \section{Conclusion and future work}
@@ -312,63 +333,78 @@ Receipt-time logs from the National Weather Service would show when data actuall
 \setcounter{table}{0}\setcounter{figure}{0}
 This appendix holds the checks behind the model results, the survival comparison, and a list of places where the analysis differs from the research plan or guide. All numbers are copied from the files in the project repository (\texttt{data/} and \texttt{CHANGELOG.md}). Odds ratios are from logistic regressions with standard errors clustered by flood; “test floods” means the 17 test floods only.
 
-\paragraph{Leave-one-flood-out.} The primary model was refit 24 times, each time leaving out one flood. The odds ratio for feet risen ranged from 3.31 (without 2018 Florence) to 5.05 (without 2022 Ian), compared with 3.99 for all floods. Every 95\% interval excluded 1 (the lowest lower bound was 1.75), so no single flood decides the result (\Fig{fig:loeo}). All fits converged.
+\begin{wrapfigure}{r}{0.4\linewidth}\vspace{-10pt}\centering
+\includegraphics[width=\linewidth]{loeo_rise_or.png}
+\caption{Odds ratio for feet risen (log(1 + rise)) with each flood left out in turn (24 refits), with 95\% confidence intervals. Dashed line: all floods (4.09). Estimates range from 3.44 to 5.15.}\label{fig:loeo}
+\vspace{-8pt}\end{wrapfigure}
+\paragraph{Leave-one-flood-out.} The primary model was refit 24 times, each time leaving out one flood. The odds ratio for feet risen ranged from 3.44 (without 2018 Florence) to 5.15 (without 2022 Ian), compared with 4.09 for all floods. Every 95\% interval excluded 1 (the lowest lower bound was 1.83), so no single flood decides the result (\Fig{fig:loeo}). All fits converged.
 
 \paragraph{Alternative model specifications.} Five variants of the primary model were fit (\Tab{tab:a2}). The rise effect and the above-record effect keep their direction, with intervals excluding 1, in every variant.
 
-\begin{figure}[t]\centering
-\includegraphics[width=0.42\linewidth]{loeo_rise_or.png}
-\caption{Odds ratio for feet risen (log(1 + rise)) with each flood left out in turn (24 refits), with 95\% confidence intervals. Dashed line: all floods (3.99). Estimates range from 3.31 to 5.05.}\label{fig:loeo}
-\end{figure}
 
-\begin{table}[t]\centering\small\setlength{\tabcolsep}{4pt}
-\caption{Robustness of the primary model (odds ratios, 95\% CI, flood-clustered $p$). A is the primary model. B refits it on test floods only. C counts a failure only when the archive gap was at least 3 hours (test floods only). D replaces feet risen with rise as a share of the prior record, on a log$_2$ scale (odds ratio per doubling). E drops gauges with any USGS-inserted value, which removes most failures (60 of 148 remain) because inserted crests mostly fall inside failure gaps.}\label{tab:a2}
+\begin{table}[tbp]\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Robustness of the primary model (odds ratios, 95\% CI, flood-clustered $p$). A is the primary model. B refits it on test floods only. C counts a failure only when the archive gap was at least 3 hours (test floods only). D replaces feet risen with rise as a share of the prior record, on a log$_2$ scale (odds ratio per doubling). E drops gauges with any USGS-inserted value, which removes most failures (61 of 152 remain) because inserted crests mostly fall inside failure gaps.}\label{tab:a2}
 \begin{tabular}{@{}llrlrrrr@{}}\toprule
 Variant & Term & OR & 95\% CI & $p$ & Rows & Failures & Floods \\\midrule
-A. Baseline, all 24 floods & Feet risen, log(1 + rise) & 3.99 & 2.23–7.12 & <0.001 & 5,511 & 148 & 24 \\
- & Crest above prior record & 4.21 & 2.22–8.00 & <0.001 & 5,511 & 148 & 24 \\
+A. Baseline, all 24 floods & Feet risen, log(1 + rise) & 4.09 & 2.32–7.22 & <0.001 & 5,521 & 152 & 24 \\
+ & Crest above prior record & 4.28 & 2.30–7.99 & <0.001 & 5,521 & 152 & 24 \\
 B. Test floods only & Feet risen, log(1 + rise) & 3.25 & 1.50–7.07 & 0.003 & 5,183 & 115 & 17 \\
  & Crest above prior record & 5.08 & 2.38–10.87 & <0.001 & 5,183 & 115 & 17 \\
 C. 3-hour gap rule & Feet risen, log(1 + rise) & 5.33 & 2.13–13.29 & <0.001 & 5,196 & 83 & 17 \\
  & Crest above prior record & 6.35 & 2.54–15.87 & <0.001 & 5,196 & 83 & 17 \\
-D. Rise as share of record & Rise share (per doubling) & 1.52 & 1.18–1.96 & 0.001 & 5,506 & 147 & 24 \\
- & Crest above prior record & 4.25 & 2.02–8.90 & <0.001 & 5,506 & 147 & 24 \\
-E. No USGS-inserted values & Feet risen, log(1 + rise) & 2.83 & 1.25–6.39 & 0.013 & 5,288 & 60 & 24 \\
- & Crest above prior record & 2.70 & 1.61–4.53 & <0.001 & 5,288 & 60 & 24 \\\bottomrule
+D. Rise as share of record & Rise share (per doubling) & 1.53 & 1.19–1.97 & <0.001 & 5,516 & 151 & 24 \\
+ & Crest above prior record & 4.31 & 2.06–9.02 & <0.001 & 5,516 & 151 & 24 \\
+E. No USGS-inserted values & Feet risen, log(1 + rise) & 2.93 & 1.31–6.58 & 0.009 & 5,294 & 61 & 24 \\
+ & Crest above prior record & 2.59 & 1.49–4.51 & <0.001 & 5,294 & 61 & 24 \\\bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{Event fixed effects.} Adding a separate intercept for each flood tests whether the model's effects come from differences between floods. Nine floods with no failures cannot be fitted and were dropped, leaving 5,398 rows, 148 failures and 15 floods. The rise odds ratio shrinks modestly (3.99 to 3.15) but stays above 1 with an interval that excludes 1, so part of the effect is between floods and part is within them (\Tab{tab:a3}).
+\paragraph{Event fixed effects.} Adding a separate intercept for each flood tests whether the model's effects come from differences between floods. Nine floods with no failures cannot be fitted and were dropped, leaving 5,405 rows, 152 failures and 15 floods. The rise odds ratio shrinks modestly (4.09 to 3.13) but stays above 1 with an interval that excludes 1, so part of the effect is between floods and part is within them (\Tab{tab:a3}).
 
-\begin{table}[t]\centering\small
-\caption{Primary model with event fixed effects (FE; 5,398 rows, 148 failures, 15 floods), compared with the primary model (5,511 rows, 148 failures, 24 floods). Both use flood-clustered errors.}\label{tab:a3}
+\begin{table}[tbp]\centering\small
+\caption{Primary model with event fixed effects (FE; 5,405 rows, 152 failures, 15 floods), compared with the primary model (5,521 rows, 152 failures, 24 floods). Both use flood-clustered errors.}\label{tab:a3}
 \begin{tabular}{@{}lrlrrl@{}}\toprule
 Term & FE OR & FE 95\% CI & FE $p$ & Primary OR & Primary 95\% CI \\\midrule
-Feet risen, log(1 + rise) & 3.15 & 1.77–5.60 & <0.001 & 3.99 & 2.23–7.12 \\
-Fastest 1-h rise (ft) & 0.99 & 0.84–1.16 & 0.878 & 0.93 & 0.81–1.06 \\
-Drainage area (log$_{10}$ sq mi) & 0.85 & 0.68–1.07 & 0.171 & 0.78 & 0.61–0.99 \\
-Crest above prior record & 3.90 & 2.21–6.88 & <0.001 & 4.22 & 2.22–8.00 \\\bottomrule
+Feet risen, log(1 + rise) & 3.13 & 1.80–5.43 & <0.001 & 4.09 & 2.32–7.22 \\
+Fastest 1-h rise (ft) & 0.97 & 0.83–1.14 & 0.729 & 0.92 & 0.80–1.05 \\
+Drainage area (log$_{10}$ sq mi) & 0.87 & 0.70–1.07 & 0.186 & 0.79 & 0.62–0.99 \\
+Crest above prior record & 3.99 & 2.31–6.90 & <0.001 & 4.28 & 2.30–7.99 \\\bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{Log-rank comparison.} Among gauges with a rise of 20 ft or more, the Kaplan–Meier curves for crest above versus not above the prior record were compared with a log-rank test (\Tab{tab:a4}). The plain test ignores clustering by flood, so its $p$-value is too optimistic; the stratified test compares gauges only within the same flood. The two tests agree in direction, and the flood-aware test is borderline, so this result is suggestive and not conclusive.
+\paragraph{Log-rank comparison.} Among gauges with a rise of 20 ft or more, the Kaplan–Meier curves for crest above versus not above the prior record were compared with a log-rank test (\Tab{tab:a4}). The plain test ignores clustering by flood, so its $p$-value is too optimistic; the stratified test compares gauges only within the same flood. The two tests agree in direction and both fall below 0.05, but the stratified test rests on only 9 floods, so this result is supportive rather than conclusive.
 
-\begin{table}[t]\centering\small
+\begin{table}[tbp]\centering\small
 \caption{Log-rank tests, crest above versus not above the prior record. Obs $-$ exp is the number of failures observed minus expected in the above-record group. In the stratified test, floods with only one group or no failures carry no comparison and are skipped (9 of 14 floods used).}\label{tab:a4}
 \begin{tabular}{@{}lrrrrrr@{}}\toprule
 Test & Gauges & Failures & Floods & Obs $-$ exp & $\chi^2$ & $p$ \\\midrule
-Log-rank (plain) & 185 & 46 & 14 & 7.05 & 4.35 & 0.037 \\
-Log-rank, stratified by flood & 185 & 46 & 9 & 5.80 & 3.68 & 0.055 \\\bottomrule
+Log-rank (plain) & 188 & 48 & 14 & 7.56 & 4.79 & 0.029 \\
+Log-rank, stratified by flood & 188 & 48 & 9 & 6.30 & 4.15 & 0.042 \\\bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{Deviations from the plan, and known limits.}\label{app:dev} Each item is recorded in \texttt{CHANGELOG.md} with its date. \textit{Definition of failure:} a gauge counts as failed if it was archive-dark and its live feed was silent, frozen, under-reading or implausible; live-only outages are not counted. This follows the research plan's real-time wording and differs from the guide (“any live or archive failure”); \texttt{prereg.md} does not define failure, and the definition was recorded on 2 Dec 2026, after test-flood failure counts had been viewed. \textit{Flood stage:} flood stage is blank for most test rows, so it is in a secondary model only, not in the primary model, which differs from the research plan. \textit{H1b:} the survival hypothesis comes from the guide, not the research plan, so it is reported as a secondary analysis. \textit{Survival software:} \texttt{lifelines} could not be installed (it needs pandas below 3, and there was no build for Python 3.15), so Kaplan–Meier and log-rank code are written in the project scripts and were checked against \texttt{lifelines} on the same data. \textit{Equipment-limit bug:} the first feature table blanked every limit that changed during a flood, so no gauge showed as reaching its limit; the rule was changed to keep the value in effect at flood start. This was found while testing on fake outcomes, before any real model results were seen. \textit{Order of commits:} the Hour 71 decisions were written before running the leave-one-flood-out script but committed after it, so results had been seen at commit time. \textit{Clarifications written after results were viewed:} the feature-table choices (2 Dec) and the clarification that a “big rise” of 20 ft or more defines a group and does not exclude gauges were written after test-flood results had been viewed; \texttt{prereg.md} itself was not edited. \textit{Archive peak bias:} peak and rise come from the archive, so a gauge that was dark through the crest, with no inserted crest, has an understated peak, which is more likely for failed gauges; this may bias above-record and rise effects toward no effect. \textit{Few floods for clustering:} with about 24 floods (20 in the flood-stage model), flood-clustered intervals may be slightly too narrow.
+\paragraph{Deviations from the plan, and known limits.}\label{app:dev} Each item in \Tab{tab:a5} is recorded in \texttt{CHANGELOG.md} with its date.
+
+\begin{table}[h]\centering\small
+\caption{Deviations from the research plan and known limits of the analysis.}\label{tab:a5}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth}L@{}}\toprule Item & What happened \\\midrule
+Definition of failure & a gauge counts as failed if it was archive-dark and its live feed was silent, frozen, under-reading or implausible; live-only outages are not counted. This follows the research plan's real-time wording and differs from the guide (“any live or archive failure”); \texttt{prereg.md} does not define failure, and the definition was recorded on 2 Dec 2026, after test-flood failure counts had been viewed. \\[2pt]
+Flood stage & flood stage is blank for most test rows, so it is in a secondary model only, not in the primary model, which differs from the research plan. \\[2pt]
+H1b & the survival hypothesis comes from the guide, not the research plan, so it is reported as a secondary analysis. \\[2pt]
+Survival software & \texttt{lifelines} could not be installed (it needs pandas below 3, and there was no build for Python 3.15), so Kaplan–Meier and log-rank code are written in the project scripts and were checked against \texttt{lifelines} on the same data. \\[2pt]
+Equipment-limit bug & the first feature table blanked every limit that changed during a flood, so no gauge showed as reaching its limit; the rule was changed to keep the value in effect at flood start. This was found while testing on fake outcomes, before any real model results were seen. \\[2pt]
+Order of commits & the Hour 71 decisions were written before running the leave-one-flood-out script but committed after it, so results had been seen at commit time. \\[2pt]
+Clarifications written after results were viewed & the feature-table choices (2 Dec) and the clarification that a “big rise” of 20 ft or more defines a group and does not exclude gauges were written after test-flood results had been viewed; \texttt{prereg.md} itself was not edited. \\[2pt]
+Archive peak bias & peak and rise come from the archive, so a gauge that was dark through the crest, with no inserted crest, has an understated peak, which is more likely for failed gauges; this may bias above-record and rise effects toward no effect. \\[2pt]
+Few floods for clustering & with about 24 floods (20 in the flood-stage model), flood-clustered intervals may be slightly too narrow. \\
+\bottomrule\end{tabularx}
+\end{table}
 
 \section{Data sources}\label{app:data}
 \setcounter{table}{0}
 \Tab{tab:b1} lists every dataset used. Row counts exclude CSV headers; file dates are the saved files' modification dates. The live-feed archive was re-pulled on 28 Nov 2026 after a stage-column mixing problem was found in the first pull; all live-feed results use the re-pulled data. Five gauges were randomly selected from the 4,062 eligible test-event gauges using seed 43; all five gauge-event records fell in the 2021 Ida window. Each saved CSV was compared with the same USGS continuous gage-height series (parameter 00065) over the original pull window (26 August–5 September 2021 UTC). All five matched the USGS series exactly in maximum, time of maximum and number of readings (\Tab{tab:b2}).
 
-\begin{table}[t]\centering\footnotesize
+\begin{table}[tbp]\centering\footnotesize
 \caption{Data sources and pull log.}\label{tab:b1}
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}L@{}}\toprule
 Dataset & Source & Pulled & Rows & Known issues \\\midrule
@@ -381,7 +417,7 @@ Network-wide outage audit & Derived from the above & 28 Nov 2026 & 357,120 event
 \end{tabularx}
 \end{table}
 
-\begin{table}[t]\centering\small
+\begin{table}[tbp]\centering\small
 \caption{Spot-check of saved USGS files against the USGS continuous series (2021 Ida window).}\label{tab:b2}
 \begin{tabular}{@{}lrrrlr@{}}\toprule
 USGS gauge & CSV max (ft) & USGS max (ft) & Difference & First maximum (UTC) & Readings \\\midrule
