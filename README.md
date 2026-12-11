@@ -50,7 +50,7 @@ The detector's thresholds were locked on 5 Dec 2026 (git tag `thresholds-locked`
 
 **Requirements:** Windows PowerShell, Python 3.15.0, packages in `requirements.txt` (`python -m pip install -r requirements.txt`).
 
-**Raw data.** `data/raw`, `data/live`, `data/train`, `data/ncei_hads` and `data/nldi_cache` (about 35,000 files) are not in the repository. Copy them from the original project folder into the same paths, or re-download them (several hours, needs a free USGS API key in `USGS_API_KEY`): `census_pull.py` (gage height), `pull_live_batch1.py` and `pull_live_dev.py` (live feed), `site_meta_batch.py` and `site_meta_dev.py` (metadata), `nldi_neighbours.py` (neighbours), `pull_training.py` (training floods). USGS revises its archive, so re-downloaded data may differ slightly from the copies used here.
+**Raw data.** The raw downloads (`data/raw`, `data/live`, `data/train`, `data/ncei_hads`, `data/nldi_cache`; about 35,000 files) are not in the repository because of their size. They are available from me on request, or can be re-downloaded (several hours; set a free USGS API key in `USGS_API_KEY` first): `census_pull.py --include-dev` (gage height), `pull_live_batch1.py --batch 1` and `--batch 2` plus `pull_live_dev.py` (live feed), `site_meta_batch.py` and `site_meta_dev.py` (metadata), `nldi_neighbours.py` (neighbours), `pull_training.py` (training floods). Each script's docstring gives its options. USGS revises its archive, so re-downloaded data may differ slightly from the copies used here.
 
 **Run everything** from the repository root:
 
@@ -67,7 +67,7 @@ Tested on 10 Dec 2026 in a fresh clone: every test-flood result (H1–H5 inputs,
 
 | Step | Why |
 |---|---|
-| Downloads (above) | Hours of downloading; inputs are copied instead. |
+| Downloads (above) | Hours of downloading; the run uses the saved copies. |
 | `run_test.py --run-once` | The detector is run once only; `score_test.py` re-scores its committed output. |
 | `baselines.py` | Development detector scores (about 20 min): `python code/baselines.py`. |
 | `detector_robustness.py` | ±25% thresholds on test floods (about 68 h, resumable). |
