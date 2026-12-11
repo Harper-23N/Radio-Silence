@@ -1,37 +1,80 @@
-# RadioSilence: (17 Nov 2026)
+# RadioSilence
 
-Pilot work produced by Claude (AI) on 16-17 Nov 2026 for the GaugeDark research guide. **Re-run everything yourself** (Week 2 of the guide, after your forms are signed in Week 1) before using any number. Keep this bundle, and your AI prompt log, for ISEF Form 2A.
+**How often do USGS river gauges fail during floods, and can software catch and fill the gap?**
+Harper Fang, Wayzata High School. ISEF 2027 project (formerly "GaugeDark").
 
-## data/
-| File | What it is |
+On 4 July 2025 the Hunt gauge on Texas's Guadalupe River went silent at 29.45 ft, and Center Point kept reporting about 21 ft while the river crested at 39.61 ft. This project measures how often U.S. stream gauges stop delivering valid real-time stage data as rivers rise, what predicts it, and whether a real-time detector plus a neighbour-based "virtual gauge" can flag failures and estimate the missing stage on held-out floods.
+
+## Results (17 pre-registered test floods)
+
+| Hypothesis | Verdict | Key number |
+|---|---|---|
+| H1 Big rises break gauges | Supported | 16.8% failed at rises ≥ 20 ft vs 1.1% under 5 ft; OR 17.4 (9.4–32.1) |
+| H2 Failure is often "wrong but alive" | Supported | 35.9% (29.9–42.5) of archive-dark gauges kept sending frozen, too-low or impossible values |
+| H3 Detector beats a plain no-data flag | Contradicted | F1 0.06 (0.04–0.10); beat the silence rule alone in only 18.2% of resamples |
+| H4 Virtual gauge estimates a hidden crest | Unresolved | Median crest error 1.51 ft (1.31–2.12) vs 2.75 / 8.75 ft for simple methods |
+| H5 Equipment limits explain part | Unresolved | All 28 gauges that reached their limit had it changed during the flood |
+
+The paper is `paper/RadioSilence_paper.pdf`.
+
+## Repository
+
+| Folder | Contents |
 |---|---|
-| stations_7floods_v3.csv | 387 gauges x 7 pilot floods: rise, crest, interval, inserted values, 1-h max rise, dark flags, longest dark gap, last reading, deficit below crest; v1rule_dark = Round 54's rule on the same data |
-| live_feed_dark_gauges_classified.csv | 36 archive-dark gauges, classified by what the Iowa State live-feed copy showed (SILENT, FROZEN, UNDER_READ, IMPLAUSIBLE, LIVE_PRESENT, NO_LIVE_DATA) |
-| live_feed_only_outages.csv | 7 gauges silent in the live feed but repaired in the archive |
-| usgs_to_nwsli_map.json | USGS site -> NWS ID for 359 of the 387 gauges (NOAA HADS list, 16 Nov 2026) |
-| guadalupe_4jul2025_hydrographs.json | Hunt, N Fork nr Hunt, Kerrville, Center Point on 4 July 2025 (UTC) |
-| pilot_results_round55.json | Every pilot number in the guide |
-| watchlist.csv | 116 big-rise gauges to seed DarkWatch |
-| gauge_thresholds_usgs.csv | P8: USGS operational maximum (equipment limit) and NWS flood stage for 133 pilot gauges (115 with an operational maximum), from the new API's time-series-metadata. Current values; some may post-date the flood |
-| live_detector_pilot.csv | P9: real-time silence, impossible-value and flat-line alarms on the Iowa State live feed for 125 gauges (121 with live data), with confirmation against the later archive crest. first_silent_utc uses a 60-min floor, first_silent_utc_15min_floor a 15-min floor. Hunt's times include Iowa State's later-inserted crest (37.52 ft at 10:10 UTC); without it the alarms are 10:35 and 09:50 UTC |
+| `code/` | All analysis scripts (Python). Each script's docstring says what it reads, writes and how to run it. |
+| `data/` | Flood list (`events.csv`), censuses, features, model tables. Raw downloads are gitignored (see below). |
+| `results/` | Held-out test outputs: detector alarms (`test_alarms.csv`, committed before scoring), Table 3, bootstrap, error analysis, virtual-gauge results. |
+| `figs/` | Figures made by the scripts. |
+| `paper/` | Paper (LaTeX + PDF + Zotero `.bib`), section drafts, hand-check protocol, test analysis plan. |
+| `demo/` | `RadioSilence_demo.html`: offline replay of two floods (open in any browser, no internet needed). |
+| `prereg.md` | Pre-registration: flood-selection rule and hypotheses. |
+| `CHANGELOG.md` | Dated record of every rule change, bug fix and deviation from the plan. |
+| `.github/workflows/`, `code/darkwatch.py` | DarkWatch, a live logger polling ~166 gauges every 15 min since 21 Nov 2026. |
+| `build/` | Scripts that generated the original research guide (not needed for the research). |
 
-## code/
-| File | What it does |
+The detector's thresholds were locked on 5 Dec 2026 (git tag `thresholds-locked`, `data/thresholds.json`) and the detector was run once on the test floods (`code/run_test.py --run-once`).
+
+## Data sources
+
+| Data | Source | Pulled |
+|---|---|---|
+| Flood list | USGS Short-Term Network (high-water marks), NOAA Storm Events | 26 Nov 2026 |
+| Gage height (15-min) | USGS Water Data API, parameter 00065 | 26–27 Nov 2026 |
+| Gauge metadata, equipment limits, peaks | USGS Water Data API | 27 Nov, 3 Dec 2026 |
+| Live NWS feed | Iowa Environmental Mesonet HADS archive | 28 Nov 2026 (test), 4 Dec 2026 (dev) |
+| Second copy of live feed (Ida check) | NOAA NCEI HADS archive | Dec 2026 |
+| River neighbours | USGS NLDI | Dec 2026 |
+| Virtual-gauge training floods | USGS Water Data API | 6 Dec 2026 |
+
+## How to reproduce
+
+**Requirements:** Windows PowerShell, Python 3.15.0, packages in `requirements.txt` (`python -m pip install -r requirements.txt`).
+
+**Raw data.** `data/raw`, `data/live`, `data/train`, `data/ncei_hads` and `data/nldi_cache` (about 35,000 files) are not in the repository. Copy them from the original project folder into the same paths, or re-download them (several hours, needs a free USGS API key in `USGS_API_KEY`): `census_pull.py` (gage height), `pull_live_batch1.py` and `pull_live_dev.py` (live feed), `site_meta_batch.py` and `site_meta_dev.py` (metadata), `nldi_neighbours.py` (neighbours), `pull_training.py` (training floods). USGS revises its archive, so re-downloaded data may differ slightly from the copies used here.
+
+**Run everything** from the repository root:
+
+```powershell
+Set-ExecutionPolicy -Scope Process Bypass
+.\reproduce.ps1            # 30 steps, about 12 minutes
+.\reproduce.ps1 -From 12   # resume at a step after fixing a problem
+git status --short         # compare with the committed results
+```
+
+Tested on 10 Dec 2026 in a fresh clone: every test-flood result (H1–H5 inputs, Table 3, post-hoc check, virtual gauge) reproduced exactly. Regenerated PNG figures are not byte-identical but should look the same. `results/error_cases.csv` will differ only in its hand-filled `cause` column.
+
+**Not run by `reproduce.ps1`:**
+
+| Step | Why |
 |---|---|
-| gd_gaps.py | Gap rule (inserted-crest aware). `python -I code/test_gd_gaps.py` runs tests on the real Hunt record |
-| gd_fetch.py | Downloads from the new USGS Water Data API (set USGS_API_KEY), the Iowa State HADS archive, and the USGS->NWS ID list |
-| gd_alarm.py | Silence alarm vs plain missing-data flag, with scoring |
-| gd_live_rules.py | P9 live-feed rules (silence, impossible value, flat line). `python -I code/gd_live_rules.py` runs a self-test |
-| gd_virtual.py | Blank-out test: hold-last-value, naive transfer, oracle, and a slot for your fitted regression |
-| darkwatch.py, darkwatch.yml | Live logger (every 15 min) and a GitHub Actions workflow for it |
-| make_figures.py | Rebuilds figs/ from data/ |
+| Downloads (above) | Hours of downloading; inputs are copied instead. |
+| `run_test.py --run-once` | The detector is run once only; `score_test.py` re-scores its committed output. |
+| `baselines.py` | Development detector scores (about 20 min): `python code/baselines.py`. |
+| `detector_robustness.py` | ±25% thresholds on test floods (about 68 h, resumable). |
+| `darkwatch_eval.py --verify` | Needs internet and the current DarkWatch log. |
 
-## build/
-Scripts that generated the PDF guide (content, hour plan, renderer). Not needed for the research.
+**Known gap.** `data/census_archive.csv` (committed 28 Nov 2026) was produced by a census run whose script was not committed. `code/check_hour46.py` re-runs the frozen v2 gap rule on every row from the raw data: the failure flags (`dark1h`, `dark3h`) match on all 6,775 gauge-events with enough readings. Its gap-count column differs on 62 rows and is not used by any later step. `reproduce.ps1` runs this check as step 1.
 
-## Important limits
-- The pilots ran through a browser on the user's computer (this workspace cannot reach USGS or Iowa State directly). The Python code was written to match and tested offline on Hunt; run it yourself end to end in Hours 15-20 of the guide.
-- Iowa State's archive stores observation time, not arrival time, and contains some later inserts.
-- The 7 pilot floods were hand-picked; use them as development data only.
-- USGS legacy WaterServices: degraded from Nov 2026, planned outages Jan 2027, shutdown 22 Feb 2027. Use api.waterdata.usgs.gov.
-- P8 and P9 are in-sample: the rules and comparisons were designed after seeing these 7 floods.
+## AI use
+
+Parts of the code, figures and paper assembly were written with Claude (Anthropic). Every prompt is in the AI log for ISEF Form 2A. All runs, research decisions and the abstract are my own.
