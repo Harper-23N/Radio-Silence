@@ -8,7 +8,7 @@ $steps = @(
   "code/archive_vs_reality.py", "code/prevalence_table.py", "code/h2_ci.py", "code/source_check.py",
   "code/make_features.py", "code/k3_h1_test.py",
   "code/fit_main_model.py", "code/fit_main_model.py secondary", "code/fit_main_model.py stage", "code/fit_main_model.py main test",
-  "code/fit_fixed_effects.py", "code/loeo.py", "code/plot_loeo.py",
+  "code/fit_fixed_effects.py", "code/loeo.py", "code/plot_loeo.py", "code/robustness.py",
   "code/survival_km.py", "code/logrank.py", "code/h5_limits.py", "code/make_figs_2_3.py",
   "code/score_test.py", "code/error_analysis.py", "code/posthoc_false_alarms.py",
   "code/make_fig4.py", "code/make_fig_h3.py", "code/make_fig6.py",
@@ -18,6 +18,7 @@ $steps = @(
 $okCodes = @{ "-I code/run_dev_census.py" = @(0, 2) }
 
 $t0 = Get-Date
+if ($From -le 3 -and (Test-Path data\census_live.csv)) { Remove-Item data\census_live.csv }   # run_live_census.py won't overwrite it; git keeps the committed copy for comparison
 for ($i = $From - 1; $i -lt $steps.Count; $i++) {
   $s = $steps[$i]
   $t = Get-Date
