@@ -12,7 +12,7 @@ On 4 July 2025 the Hunt gauge on Texas's Guadalupe River went silent at 29.45 ft
 | H1 Big rises break gauges | Supported | 16.8% failed at rises ≥ 20 ft vs 1.1% under 5 ft; OR 17.4 (9.4–32.1) |
 | H2 Failure is often "wrong but alive" | Supported | 35.9% (29.9–42.5) of archive-dark gauges kept sending frozen, too-low or impossible values |
 | H3 Detector beats a plain no-data flag | Contradicted | F1 0.06 (0.04–0.10); beat the silence rule alone in only 18.2% of resamples |
-| H4 Virtual gauge estimates a hidden crest | Unresolved | Median crest error 1.51 ft (1.31–2.12) vs 2.75 / 8.75 ft for simple methods |
+| H4 Virtual gauge estimates a hidden crest | Unresolved | Median crest error 1.51 ft (1.31–2.12) vs 2.75 / 8.65 ft for simple methods |
 | H5 Equipment limits explain part | Unresolved | All 28 gauges that reached their limit had it changed during the flood |
 
 The paper is `paper/RadioSilence_paper.pdf`.
@@ -27,7 +27,7 @@ The paper is `paper/RadioSilence_paper.pdf`.
 | `figs/` | Figures made by the scripts. |
 | `paper/` | Paper (LaTeX + PDF + Zotero `.bib`), section drafts, hand-check protocol, test analysis plan. |
 | `demo/` | `RadioSilence_demo.html`: offline replay of two floods (open in any browser, no internet needed). |
-| `prereg.md` | Pre-registration: flood-selection rule and hypotheses. |
+| `prereg.md` | Pre-registration: flood-selection rule. |
 | `CHANGELOG.md` | Dated record of every rule change, bug fix and deviation from the plan. |
 | `.github/workflows/`, `code/darkwatch.py` | DarkWatch, a live logger polling ~166 gauges every 15 min since 21 Nov 2026. |
 | `build/` | Scripts that generated the original research guide (not needed for the research). |

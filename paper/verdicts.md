@@ -17,7 +17,7 @@ either baseline in under 50%. Not a threshold problem (±25% changed F1 by at mo
 "false" alarms were real live-feed errors the archive no longer shows.
 
 **H4 · A virtual gauge can estimate a hidden crest: UNRESOLVED (K5).**
-Median crest error 1.51 ft (95% CI 1.31–2.12), against 2.75 ft (copy upstream change) and 8.75 ft (hold last
+Median crest error 1.51 ft (95% CI 1.31–2.12), against 2.75 ft (copy upstream change) and 8.65 ft (hold last
 value). It met the error limits (≤ 2 ft, CI upper ≤ 3 ft) but beat both baselines in only 66% of pairs (80%
 required). Weak in the largest floods: 5.37 ft for rises over 20 ft; Center Point 18.3 ft too high.
 
