@@ -39,6 +39,8 @@ import sys
 
 import pandas as pd
 
+from darkwatch_log import ORIGINAL, read_v2
+
 SWITCH = pd.Timestamp("2026-11-24T00:35", tz="UTC")   # cron-job.org takes over (logbook, Hour 17)
 K = 3.0                     # silent when age > K x usual interval
 FLOOR_MIN = 15.0            # usual interval never below the 15-min poll cadence
@@ -53,7 +55,9 @@ MIN_GAUGES = 5              # shared-gap cluster size (Hour 61)
 def load(paths: list[str]) -> pd.DataFrame:
     frames = []
     for p in paths:
-        f = pd.read_csv(p, dtype={"site": str}, encoding_errors="replace")
+        kw = {"dtype": {"site": str}, "encoding_errors": "replace"}
+        v2 = os.path.abspath(p) == str(ORIGINAL)               # v2 = the original file plus the daily files
+        f = read_v2(**kw) if v2 else pd.read_csv(p, **kw)
         print(f"{p}: {len(f):,} rows, columns {list(f.columns)}")
         f["source_file"] = os.path.basename(p)
         frames.append(f)
@@ -201,7 +205,7 @@ def main():
     d = load(logs)
     cad, polls = cadence(d)
 
-    err = [p + ".errors" for p in logs if os.path.exists(p + ".errors")]
+    err = [p + ".errors" for p in [*logs, "data/darkwatch_log_v2"] if os.path.exists(p + ".errors")]
     for p in err:
         lines = [x for x in open(p, encoding="utf-8", errors="replace") if x.strip()]
         print(f"  {p}: {len(lines)} failed polls" + (f", last: {lines[-1].strip()[:120]}" if lines else ""))

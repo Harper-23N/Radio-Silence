@@ -2,7 +2,7 @@
 
 Run from the project folder:   python code/darkwatch_eval.py            (detect only, no internet)
                                python code/darkwatch_eval.py --verify   (also check each alarm against USGS data)
-Reads   data/darkwatch_log.csv (v1, 21-28 Nov 2026), data/darkwatch_log_v2.csv (v2, from 28 Nov 2026)
+Reads   data/darkwatch_log.csv (v1, 21-28 Nov 2026), data/darkwatch_log_v2.csv and data/darkwatch_log_v2/ (v2, from 28 Nov 2026)
         data/watchlist.csv, data/features.csv (op_max_ft, prior_record_ft), data/neighbours.csv (upstream)
 Writes  results/darkwatch_eval.csv   one row per alarm episode (with the USGS check if --verify)
 
@@ -32,6 +32,7 @@ import pandas as pd
 CODE = Path(__file__).resolve().parent
 sys.path.insert(0, str(CODE))
 import gd_detect as gd  # noqa: E402
+from darkwatch_log import read_v2  # noqa: E402
 from replay import EPISODE_GAP_H, detail  # noqa: E402
 
 ROOT = CODE.parent
@@ -43,7 +44,7 @@ POLL_GAP_MIN = 30
 
 def load_log():
     """All rows as (poll, site, series, obs, value). v1 rows join the site's only v2 series, if it has one."""
-    v2 = pd.read_csv(DATA / "darkwatch_log_v2.csv", dtype={"site": str, "time_series_id": str})
+    v2 = read_v2(dtype={"site": str, "time_series_id": str})
     v1 = pd.read_csv(DATA / "darkwatch_log.csv", dtype={"site": str})
     one = v2.dropna(subset=["time_series_id"]).groupby("site").time_series_id.unique()
     one = {s: ids[0] for s, ids in one.items() if len(ids) == 1}

@@ -16,14 +16,14 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: python -I code/darkwatch.py data/watchlist.csv data/darkwatch_log_v2.csv --once
+      - run: python -I code/darkwatch.py data/watchlist.csv data/darkwatch_log_v2 --once
         env: { USGS_API_KEY: "${{ secrets.USGS_API_KEY }}" }
       - run: |
           git config user.name "darkwatch-bot"
           git config user.email "darkwatch-bot@users.noreply.github.com"
-          git add -- data/darkwatch_log_v2.csv
-          if [ -f data/darkwatch_log_v2.csv.errors ]; then
-            git add -- data/darkwatch_log_v2.csv.errors
+          git add -- data/darkwatch_log_v2
+          if [ -f data/darkwatch_log_v2.errors ]; then
+            git add -- data/darkwatch_log_v2.errors
           fi
           git commit -m "poll $(date -u +%FT%TZ)" || echo "nothing to commit"
           git pull --rebase

@@ -2,10 +2,12 @@
 so you capture REAL-TIME outages (what forecasters actually saw) instead of the repaired archive.
 
 Run it either
-  (a) on your own computer:   python -I code/darkwatch.py data/watchlist.csv data/darkwatch_log_v2.csv
+  (a) on your own computer:   python -I code/darkwatch.py data/watchlist.csv data/darkwatch_log_v2
   (b) in the cloud: .github/workflows/darkwatch.yml, started every 15 min by cron-job.org (workflow_dispatch)
 
 watchlist.csv columns: site,nwsli,name.
+If the log path ends in .csv, every poll goes in that one file. Otherwise it is a folder with one file per UTC day
+(YYYY-MM-DD.csv), which keeps files far below GitHub's 100 MB limit. Read them with code/darkwatch_log.py.
 The log gets one row per gage-height TIME SERIES per poll:
     poll_time_utc, site, time_series_id, latest_obs_time_utc, latest_value_ft, minutes_since_obs
 A gauge whose newest reading is missing gets one row with blank time_series_id and value.
@@ -70,6 +72,9 @@ def poll_once(watchlist: str, log: str):
     sites = [r["site"] for r in csv.DictReader(open(watchlist, encoding="utf-8-sig"))]
     now = datetime.now(timezone.utc)
     vals = latest(sites)
+    if not log.endswith(".csv"):                           # folder: one file per UTC day
+        os.makedirs(log, exist_ok=True)
+        log = os.path.join(log, f"{now:%Y-%m-%d}.csv")
     new = not os.path.exists(log)
     with open(log, "a", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
