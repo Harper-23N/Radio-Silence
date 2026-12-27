@@ -655,3 +655,12 @@ Ian check: 3 of the small-rise failures were 75-min gaps about five days before 
   Limitations section.
 
   10 Dec 2026, Hour 118 reproducibility run: the development live census (census_live_dev.csv, 2 Dec) predated the dev live-feed download (4 Dec, Hour 79), so 314 dev gauge-floods had no live data and 33 dark gauges were UNRESOLVED. Re-ran run_dev_census.py and every analysis that uses development floods. Test-flood results and all five verdicts are unchanged. Thresholds stay as locked on 5 Dec; development detector scores were recomputed with the updated census.
+
+## 27 Dec 2026: paper corrections (no analysis re-run, no verdict changed)
+- Failure definition in Methods and H1 now matches Table A5: archive-dark AND live feed failed; live-only outages not counted.
+- H1 decision rule credited to the project guide (committed 28 Nov 2026), not prereg.md. README prereg.md row corrected.
+- Hold-last-value crest error is now 8.65 ft on the same 417 pairs as the other methods (was 8.75 ft on 421 pairs).
+- H2: removing network-wide silences excluded no cases; 33.9% is 78 of 230, with the 13 UNRESOLVED cases added back.
+- Center Point live feed: peaked at 30.51 ft, then read about 19-21 ft (was "about 21 ft").
+- Table A2, 3-hour rule CI now 2.14-13.30, matching the text. verdicts.md development F1 now 0.43.
+- Table A5: added four rows (H4 regression baseline, H4 decision rule, interval coverage, flood-selection rules added 26 Nov).
