@@ -3,7 +3,7 @@
 **How often do USGS river gauges fail during floods, and can software catch and fill the gap?**
 Harper Fang, Wayzata High School. ISEF 2027 project (formerly "GaugeDark").
 
-On 4 July 2025 the Hunt gauge on Texas's Guadalupe River went silent at 29.45 ft, and Center Point kept reporting about 21 ft while the river crested at 39.61 ft. This project measures how often U.S. stream gauges stop delivering valid real-time stage data as rivers rise, what predicts it, and whether a real-time detector plus a neighbour-based "virtual gauge" can flag failures and estimate the missing stage on held-out floods.
+On 4 July 2025 the Hunt gauge on Texas's Guadalupe River went silent at 29.45 ft, and Center Point's live feed peaked at 30.51 ft, then read about 19-21 ft, while the river crested at 39.61 ft. This project measures how often U.S. stream gauges stop delivering valid real-time stage data as rivers rise, what predicts it, and whether a real-time detector plus a neighbour-based "virtual gauge" can flag failures and estimate the missing stage on held-out floods.
 
 ## Results (17 pre-registered test floods)
 

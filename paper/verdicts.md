@@ -7,11 +7,11 @@ at least 8 test floods with big rises (there were exactly 8).
 
 **H2 · Real-time failure is often "wrong but alive": SUPPORTED.**
 78 of 217 archive-dark gauge-events with live data (35.9%, 95% CI 29.9–42.5%) kept sending frozen, too-low or
-impossible values. Rule: at least 25% with CI lower bound at least 15%. Unchanged (33.9%) after removing
-network-wide silences.
+impossible values. Rule: at least 25% with CI lower bound at least 15%. 33.9% (78 of 230) with the 13 UNRESOLVED cases added back; removing
+network-wide silences excluded no cases.
 
 **H3 · A real-time detector beats a plain "no data" flag: CONTRADICTED (K4).**
-Precision 0.037, recall 0.113, F1 0.055 (95% CI 0.035–0.100), against 0.41 on development floods. It beat the
+Precision 0.037, recall 0.113, F1 0.055 (95% CI 0.035–0.100), against 0.43 on development floods. It beat the
 plain flag in 87.6% of flood resamples but the silence rule alone in only 18.2%. Rule: contradicted if it beats
 either baseline in under 50%. Not a threshold problem (±25% changed F1 by at most 0.007); post hoc, 87% of its
 "false" alarms were real live-feed errors the archive no longer shows.
