@@ -664,3 +664,9 @@ Ian check: 3 of the small-rise failures were 75-min gaps about five days before 
 - Center Point live feed: peaked at 30.51 ft, then read about 19-21 ft (was "about 21 ft").
 - Table A2, 3-hour rule CI now 2.14-13.30, matching the text. verdicts.md development F1 now 0.43.
 - Table A5: added four rows (H4 regression baseline, H4 decision rule, interval coverage, flood-selection rules added 26 Nov).
+
+## 27 Dec 2026: broader H1 failure definition (post hoc, added after mentor feedback, 13 Dec 2026)
+- code/h1_broad_check.py: also counts live-only gaps of 1 h or more; test gauges with live data only.
+- Shared ingest gaps left out: 19/95 vs 117/3421, OR 7.1 (3.3-15.2). Kept in: 24/95 vs 410/3421, OR 2.5 (1.2-5.3).
+- Original definition on the same gauges: 18/95 vs 50/3421, OR 15.8 (7.8-31.9). H1 verdict unchanged.
+- This entry was written after seeing the results. An earlier AI re-check gave 7.2 (3.3-15.7).

@@ -164,7 +164,7 @@ Test & < 5 ft & 4,391 & 17 & 137 (3.1, 2.6–3.7) & 25 & 25 & 49 & 29 & 9 & 50/1
 \end{table}
 
 \subsection{Big rises break gauges (H1) and what predicts failure (H5)}
-The H1 test (K3) counted a gauge as failed only if it was archive-dark during the rise or crest and its live feed also failed, rather than counting archive darkness alone. On test floods, 18 of 107 gauges with rises of 20 ft or more failed (16.8\%, flood-clustered 95\% CI [10.3–26.3]), against 50 of 4,353 with rises under 5 ft (1.1\%, [0.7–1.8]): an odds ratio of 17.4 ([9.4–32.1]). The lower bound is above 2 and 8 test floods had big rises, the minimum the rule allowed, so H1 was supported.
+The H1 test (K3) counted a gauge as failed only if it was archive-dark during the rise or crest and its live feed also failed, rather than counting archive darkness alone. On test floods, 18 of 107 gauges with rises of 20 ft or more failed (16.8\%, flood-clustered 95\% CI [10.3–26.3]), against 50 of 4,353 with rises under 5 ft (1.1\%, [0.7–1.8]): an odds ratio of 17.4 ([9.4–32.1]). The lower bound is above 2 and 8 test floods had big rises, the minimum the rule allowed, so H1 was supported. A broader definition that also counts live-only outages gave a smaller odds ratio (7.1, [3.3--15.2]; post hoc, Appendix~\ref{app:rob}).
 
 In the primary model (5,521 gauge-floods, 152 failures, 24 floods; errors clustered by flood), larger rises and crests above the prior record were associated with failure (\Fig{fig:model}a). Each e-fold increase in 1 + rise was associated with 4.09 times the odds of going dark (95\% CI [2.32–7.22]), and a crest above the prior record with 4.28 times the odds ([2.30–7.99]). Larger drainage areas were associated with slightly lower odds (0.79, [0.62–0.99]). The fastest 1-hour rise was not associated with failure (0.92, [0.80–1.05]), confirming the pilot finding.
 
@@ -358,6 +358,8 @@ E. No USGS-inserted values & Feet risen, log(1 + rise) & 2.93 & 1.31–6.58 & 0.
  & Crest above prior record & 2.59 & 1.49–4.51 & <0.001 & 5,294 & 61 & 24 \\\bottomrule
 \end{tabular}
 \end{table}
+
+\paragraph{Broader failure definition (post hoc).} This check was added after mentor feedback (13 Dec 2026) and does not change the H1 verdict. It also counts live-only gaps of 1 h or more as failures and uses only test gauges with live data. On those gauges the original definition gives an odds ratio of 15.8 ([7.8--31.9]). Leaving out shared ingest gaps, the broader definition gives 19 of 95 big-rise gauges against 117 of 3,421 small-rise gauges, an odds ratio of 7.1 ([3.3--15.2]). Keeping the shared gaps gives 24 of 95 against 410 of 3,421, an odds ratio of 2.5 ([1.2--5.3]), whose lower bound is below the 2 that H1 required. The size of the effect therefore depends on treating shared gaps as feed problems, not gauge failures.
 
 \paragraph{Event fixed effects.} Adding a separate intercept for each flood tests whether the model's effects come from differences between floods. Nine floods with no failures cannot be fitted and were dropped, leaving 5,405 rows, 152 failures and 15 floods. The rise odds ratio shrinks modestly (4.09 to 3.13) but stays above 1 with an interval that excludes 1, so part of the effect is between floods and part is within them (\Tab{tab:a3}).
 
