@@ -670,3 +670,9 @@ Ian check: 3 of the small-rise failures were 75-min gaps about five days before 
 - Shared ingest gaps left out: 19/95 vs 117/3421, OR 7.1 (3.3-15.2). Kept in: 24/95 vs 410/3421, OR 2.5 (1.2-5.3).
 - Original definition on the same gauges: 18/95 vs 50/3421, OR 15.8 (7.8-31.9). H1 verdict unchanged.
 - This entry was written after seeing the results. An earlier AI re-check gave 7.2 (3.3-15.7).
+
+## 27 Dec 2026: second-rater draw (before any second-rater labels were received)
+- Drew 50 of the 150 hand-check cases (dark_ext left out) with pandas sample, random_state=2028. Codes K01-K50 in draw order.
+- Prof. Krajewski gets K01-K10 (limited availability). A second rater will be asked to rate all 50.
+- Raters see plots, gap lists and the labeling guide, not my labels, the rule's answers or the original case numbers.
+- Packet assembled by Claude from my existing plots and gap lists. The key stays private until ratings are back.
