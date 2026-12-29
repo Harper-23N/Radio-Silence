@@ -143,7 +143,7 @@ The analysis plan was written on 5 Dec 2026, before the test run. The primary re
 \subsection{Virtual gauge}\label{sec:m-vg}
 When a gauge fails, the next gauge upstream may still be working. A virtual gauge uses that neighbour to estimate the missing stage. It is a bit like knowing when a train will reach your station from when it left the one before: high water passes the upstream gauge first and arrives later. The delay between the two is the \emph{lag}.
 
-Each downstream gauge D was paired with its nearest upstream neighbour U (USGS NLDI) if the estimated travel time was over 0 and at most 12 h. To test this, I took gauges that worked, hid their readings and compared the estimate with what really happened (a “blank-out” test). These pairs came from test floods in which both gauges stayed healthy and both rose at least 5 ft. One real-failure pair was added: Kerrville → Center Point on 4 July 2025.
+Each downstream gauge D was paired with its nearest upstream neighbour U (USGS NLDI) if the estimated travel time was over 0 and at most 12 h. Most of these travel times came from the straight-line distance between the two gauges, which is shorter than the distance along the river, so they are rough. I used them here only to choose pairs; the model finds its own lag from past floods. To test this, I took gauges that worked, hid their readings and compared the estimate with what really happened (a “blank-out” test). These pairs came from test floods in which both gauges stayed healthy and both rose at least 5 ft. One real-failure pair was added: Kerrville → Center Point on 4 July 2025.
 
 For each pair-flood (one pair of gauges in one flood), training used the five highest annual peaks of D since October 2007 (start of most 15-min records) that ended before the test flood began and, where U's peaks were known, in a water year when U also peaked. Both gauges were pulled for 3 days around each peak. A training flood was usable if both gauges covered at least 36 of the 72 h and D had a reading on its peak day. Pairs with fewer than 3 usable floods were dropped, leaving 451 of 479 pair-floods (355 pairs; 12 test floods plus the Guadalupe).
 
@@ -280,7 +280,14 @@ On the 417 pair-floods where all three methods gave a crest estimate, median abs
 \end{figure}
 
 \subsection{Both tools on the Guadalupe River, 4 July 2025}
-The flood that started this project is also the clearest way to see what the two tools can and cannot do. Replaying the live feed through the locked detector, using only readings available at each moment, shows what it would have reported on the Guadalupe (\Tab{tab:guad}, \Fig{fig:guad}). At 5:05 am it would have sent a message that Hunt, the gauge nearest the camps, had stopped reporting while rising about 12 ft an hour, roughly when Hunt crested. At 4:30 am, it would have flagged that one Kerrville reading was impossible. It would not have flagged Center Point's under-reading with the locked rules.
+The flood that started this project is also the clearest way to see what the two tools can and cannot do. \Fig{fig:mapguad} shows the setting. Three gauges failed within about 17 miles of river: Hunt went silent, Kerrville sent an impossible number, and Center Point read too low. Other gauges close by, on the same river and on its tributaries, did not fail.
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=0.85\linewidth]{map_guadalupe.png}
+\caption{The upper Guadalupe River, Texas, and its gauges on 4 July 2025. Distances are measured along the river. Kerrville is also the upstream gauge the virtual gauge used to estimate Center Point. Thicker light-blue lines are larger tributaries. River lines: USGS NLDI (NHDPlus). State outline: Natural Earth.}\label{fig:mapguad}
+\end{figure}
+
+Replaying the live feed through the locked detector, using only readings available at each moment, shows what it would have reported on the Guadalupe (\Tab{tab:guad}, \Fig{fig:guad}). At 5:05 am it would have sent a message that Hunt, the gauge nearest the camps, had stopped reporting while rising about 12 ft an hour, roughly when Hunt crested. At 4:30 am, it would have flagged that one Kerrville reading was impossible. It would not have flagged Center Point's under-reading with the locked rules.
 
 From Kerrville, the virtual gauge estimated 57.92 ft at Center Point at 12:45 UTC against the 39.61 ft survey crest at 12:30: 18.3 ft too high, 15 minutes late. Its 90\% interval (57.0–59.2 ft) missed the survey crest. Kerrville reached 2.3 times its highest training stage, so the model was extrapolating: it had to guess far beyond any flood it had learned from. The live feed peaked at 30.51 ft, then read about 19–21 ft. At Center Point the estimate was far too high, but it still pointed to a much bigger crest than the live feed showed. This is a replay of one flood. It does not show that any warning would have been issued sooner, or that anyone would have acted on it; the silence alarm says a gauge stopped reporting during a fast rise, not how high the water went.
 
@@ -307,7 +314,7 @@ ${\sim}$5:10 am & Hunt & Estimated crest 37.52 ft (survey, inserted later) & -- 
 
 
 %======================================================================
-\FloatBarrier
+
 \section{Discussion}
 \Tab{tab:verdicts} collects the five verdicts. Two hypotheses were supported, one was contradicted and two were left unresolved, but the results fit together. They follow the order of events on the Guadalupe: a gauge fails as the river climbs, the people relying on it may not be able to tell, and software can help only in part.
 
