@@ -2,7 +2,8 @@
 
 Run from the project folder, after score_test.py:   python code/make_fig4.py
 Reads   results/table3_test.csv   (Hours 102-103: every method's scores with 95% flood-bootstrap intervals)
-Writes  figs/fig4_detector_test.png and .pdf, figs/fig4_detector_test_caption.txt
+28 Dec 2026: label says H3 (the paper name) instead of K4 (project code); title moved to the paper caption.
+Writes  figs/fig4_detector_test.png and .pdf, paper/figs_paper/fig4_detector_test.png, figs/fig4_detector_test_caption.txt
 Four panels, one per score; each method is a dot with its 95% interval. Filled dots: the pre-registered (primary)
 scoring. Hollow dots: the sensitivity check with shared ingest-gap alarms removed. Nothing is recomputed here.
 Colours: detector Okabe-Ito blue, baselines grey (colour-blind safe; the detector also has a larger dot).
@@ -17,7 +18,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent.parent
 BLUE, GREY = "#0072B2", "#8a8986"
 INK, INK2, GRID, SURF = "#0b0b0b", "#52514e", "#e4e3df", "#ffffff"
-plt.rcParams.update({"font.size": 9, "axes.edgecolor": GRID, "axes.labelcolor": INK2,
+plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "axes.edgecolor": GRID, "axes.labelcolor": INK2,
                      "xtick.color": INK2, "ytick.color": INK2, "axes.spines.top": False,
                      "axes.spines.right": False, "axes.spines.left": False, "axes.grid": True,
                      "grid.color": GRID, "grid.linewidth": 0.6, "axes.axisbelow": True,
@@ -26,7 +27,7 @@ METHODS = [("DETECTOR", "Locked detector"), ("SILENCE_ONLY", "Silence rule alone
            ("RANGE_CHECK", "Range check"), ("PLAIN_FLAG", "Plain missing-data flag")]
 PANELS = [("recall", "Recall\n(share of failures caught)", "{:.2f}", lambda r: f"{int(r.hits)}/{int(r.failure_episodes)}"),
           ("precision", "Precision\n(share of alarms that were true)", "{:.2f}", lambda r: f"{int(r.true_alarms)}/{int(r.alarm_episodes)}"),
-          ("f1", "F1\n(decides K4)", "{:.2f}", lambda r: ""),
+          ("f1", "F1\n(decides H3)", "{:.2f}", lambda r: ""),
           ("false_per_100_calm_gauge_days", "False alarms per 100\ncalm gauge-days", "{:.2f}", lambda r: "")]
 
 
@@ -57,14 +58,14 @@ def main():
     axes[0].set_ylim(-0.6, len(METHODS) - 0.4)
     axes[0].get_yticklabels()[-1].set_color(BLUE)
     axes[0].get_yticklabels()[-1].set_fontweight("bold")
-    fig.suptitle("On held-out floods, the locked detector did not beat the simple baselines (K4 contradicted)",
-                 x=0.01, ha="left", fontsize=10, color=INK, fontweight="bold")
     fig.text(0.01, -0.02, "Filled: pre-registered scoring. Hollow: shared ingest-gap alarms removed. "
              "Lines: 95% flood-bootstrap intervals (1,000 resamples).", fontsize=7.5, color=INK2)
-    fig.tight_layout(rect=(0, 0.02, 1, 0.95))
+    fig.tight_layout(rect=(0, 0.02, 1, 1))
     (ROOT / "figs").mkdir(exist_ok=True)
     for ext in ("png", "pdf"):
         fig.savefig(ROOT / "figs" / f"fig4_detector_test.{ext}", dpi=300, bbox_inches="tight")
+    (ROOT / "paper" / "figs_paper").mkdir(parents=True, exist_ok=True)
+    fig.savefig(ROOT / "paper" / "figs_paper" / "fig4_detector_test.png", dpi=300, bbox_inches="tight")
     plt.close(fig)
 
     d, p = t.loc[("primary", "DETECTOR")], t.loc["primary"]
@@ -76,7 +77,7 @@ def main():
            f"range check and {p.loc['PLAIN_FLAG'].f1:.2f} for the plain flag. Its F1 was higher than the silence rule's "
            f"in {p.loc['SILENCE_ONLY'].detector_wins_pct:.1f}% of resamples, the range check's in "
            f"{p.loc['RANGE_CHECK'].detector_wins_pct:.1f}% and the plain flag's in {p.loc['PLAIN_FLAG'].detector_wins_pct:.1f}%, "
-           f"so K4 was contradicted. It raised {d.false_per_100_calm_gauge_days:.2f} false alarms per 100 calm gauge-days "
+           f"so H3 was contradicted. It raised {d.false_per_100_calm_gauge_days:.2f} false alarms per 100 calm gauge-days "
            f"against {p.loc['PLAIN_FLAG'].false_per_100_calm_gauge_days:.2f} for the plain flag.")
     (ROOT / "figs" / "fig4_detector_test_caption.txt").write_text(cap, encoding="utf-8")
     print("wrote figs/fig4_detector_test.png and .pdf, figs/fig4_detector_test_caption.txt\n\n" + cap)

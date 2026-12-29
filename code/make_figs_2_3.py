@@ -5,7 +5,9 @@ Run from the project folder, after fit_main_model.py, survival_km.py and logrank
 Reads   data/table2_main.csv        (fit_main_model.py: odds ratios, clustered 95% CIs)
         data/survival_big_rise.csv  (survival_km.py: feet risen, failed, above_record)
         data/logrank_results.csv    (logrank.py: plain and flood-stratified p)
-Writes  figs/fig2_forest.png, figs/fig3_km.png (300 dpi, plus .pdf for print)
+Writes  figs/fig2_forest.png, figs/fig3_km.png (300 dpi, plus .pdf), and copies the PNGs to paper/figs_paper/
+28 Dec 2026: labels say "failing", not "going dark" (the model predicts failure, 152 cases). Titles moved to the paper caption.
+No number changed.
 Nothing is refitted here, so the figures always match Table 2 and the Hour 69-70 results.
 No lifelines needed (it does not install on Python 3.15); the Kaplan-Meier function is the
 same product-limit + Greenwood log-log CI used in survival_km.py.
@@ -23,23 +25,26 @@ from matplotlib.ticker import FixedLocator, NullFormatter
 
 BLUE, VERM = "#0072B2", "#D55E00"
 INK, INK2, GRID, SURF = "#0b0b0b", "#52514e", "#e4e3df", "#ffffff"
-plt.rcParams.update({"font.size": 9, "axes.edgecolor": GRID, "axes.labelcolor": INK2,
+plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "axes.edgecolor": GRID, "axes.labelcolor": INK2,
                      "xtick.color": INK2, "ytick.color": INK2, "axes.spines.top": False,
                      "axes.spines.right": False, "axes.grid": True, "grid.color": GRID,
                      "grid.linewidth": 0.6, "axes.axisbelow": True, "figure.facecolor": SURF,
                      "axes.facecolor": SURF, "savefig.facecolor": SURF})
+PAPER = Path("paper/figs_paper")
 Path("figs").mkdir(exist_ok=True)
+PAPER.mkdir(parents=True, exist_ok=True)
 
 
 def save(fig, name):
     for ext in ("png", "pdf"):
         fig.savefig(f"figs/{name}.{ext}", dpi=300)
+    fig.savefig(PAPER / f"{name}.png", dpi=300)
     plt.close(fig)
-    print(f"wrote figs/{name}.png and .pdf")
+    print(f"wrote figs/{name}.png, .pdf and paper/figs_paper/{name}.png")
 
 
 # ---------------- Figure 2: forest plot ----------------
-LABELS = {"np.log1p(rise_ft)": "Size of rise\n(per e-fold of 1 + rise)",
+LABELS = {"np.log1p(rise_ft)": "Size of rise\n(each time 1 + rise\ngrows 2.7 times)",
           "max_rise_1h_ft": "Fastest 1-hour rise\n(per extra foot)",
           "log10_area": "Drainage area\n(per 10x larger)",
           "above_record": "Crest above prior record\n(yes vs no)"}
@@ -47,7 +52,7 @@ t = pd.read_csv("data/table2_main.csv")
 t = t[t.term.isin(LABELS)].reset_index(drop=True)
 rows, fails, floods = int(t.rows[0]), int(t.failures[0]), int(t.floods[0])
 
-fig, (ax, tx) = plt.subplots(1, 2, figsize=(7.0, 0.62 * len(t) + 1.5), sharey=True,
+fig, (ax, tx) = plt.subplots(1, 2, figsize=(7.0, 0.62 * len(t) + 1.35), sharey=True,
                              gridspec_kw={"width_ratios": [2.2, 1.3], "wspace": 0.02})
 y = np.arange(len(t))[::-1]
 sig = (t.ci_low > 1) | (t.ci_high < 1)
@@ -70,14 +75,12 @@ ax.set_xlim(lo, hi)
 ax.xaxis.set_major_locator(FixedLocator(ticks)); ax.set_xticklabels([f"{v:g}" for v in ticks])
 ax.xaxis.set_minor_formatter(NullFormatter())
 ax.set_yticks(y); ax.set_yticklabels(t.term.map(LABELS), fontsize=8.5); ax.grid(axis="y", visible=False)
-ax.set_xlabel("odds ratio for going dark (log scale)")
+ax.set_xlabel("odds ratio for failing (log scale)")
 ax.tick_params(axis="y", length=0)
-fig.suptitle("Figure 2. What predicts a gauge going dark", x=0.01, ha="left",
-             fontsize=10.5, color=INK, fontweight="bold")
-fig.text(0.01, 0.015, f"Logistic regression, {rows:,} gauge-floods, {fails} failures, {floods} floods; "
+fig.text(0.01, 0.015, f"Logistic regression, {rows:,} gauge-events, {fails} failures, {floods} floods; "
          "95% CIs clustered by flood.\nFilled dot = CI excludes 1. Right of the dashed line = higher odds "
-         "of going dark.", fontsize=7, color=INK2)
-fig.subplots_adjust(left=0.27, right=0.98, top=0.86, bottom=0.27)
+         "of failing.", fontsize=7, color=INK2)
+fig.subplots_adjust(left=0.27, right=0.98, top=0.97, bottom=0.27)
 save(fig, "fig2_forest")
 
 
@@ -102,14 +105,14 @@ def kaplan_meier(time, event):
 
 sv = pd.read_csv("data/survival_big_rise.csv", dtype={"site": str})
 lr = pd.read_csv("data/logrank_results.csv").set_index("test")
-fig, ax = plt.subplots(figsize=(6.0, 3.8))
+fig, ax = plt.subplots(figsize=(6.0, 3.4))
 for grp, label, col, ls in [(0, "Crest within prior record", BLUE, "-"),
                             (1, "Crest above prior record", VERM, (0, (5, 2)))]:
     g = sv[sv.above_record == grp]
     t_, s_, l_, h_ = kaplan_meier(g.feet_risen, g.failed)
     ax.fill_between(t_, l_, h_, step="post", color=col, alpha=0.13, lw=0)
     ax.step(t_, s_, where="post", color=col, lw=2, ls=ls,
-            label=f"{label} (n={len(g)}, {int(g.failed.sum())} went dark)")
+            label=f"{label} (n={len(g)}, {int(g.failed.sum())} failed)")
     c = g[g.failed == 0]   # censored: still working at the crest
     ax.plot(c.feet_risen, [s_[np.searchsorted(t_, x, side="right") - 1] for x in c.feet_risen],
             ls="none", marker="|", ms=5, color=col, alpha=0.7)
@@ -120,9 +123,7 @@ ax.set_ylim(0, 1.02); ax.set_xlim(left=0)
 ax.set_xlabel("feet the river had risen above its pre-flood level")
 ax.set_ylabel("share of gauges still reporting")
 ax.legend(frameon=False, fontsize=7.5, loc="lower left")
-fig.suptitle(f"Figure 3. Big-rise gauges dropping out as the river climbs ({sv.event.nunique()} floods)",
-             x=0.01, ha="left", fontsize=10.5, color=INK, fontweight="bold")
 fig.text(0.01, 0.015, "Gauges that rose 20 ft or more. Ticks = still reporting at the crest (censored). "
          "Shading = 95% CI.", fontsize=7, color=INK2)
-fig.tight_layout(rect=(0, 0.05, 1, 0.95))
+fig.tight_layout(rect=(0, 0.05, 1, 1))
 save(fig, "fig3_km")
