@@ -716,3 +716,12 @@ Prompted by a 4-gauge check on the Texas development flood only (Hunt, Kerrville
 - "No regulated peaks" check leaves out REGULATED and dam-failure flags; UNKNOWNREGULATION is kept.
 - Hunt: USGS now gives 234,000 ft3/s (REVISED, DAYUNKNOWN), so q is about 813. The project guide's 315,000 is not used.
 - Everything else in the plan is unchanged.
+
+## 28 Dec 2026: unit flow plan, amendment 2 (after a data check, before seeing any result)
+The check did not show which gauges failed. Found while re-checking code/unit_flow.py.
+- Some USGS annual peaks are flagged MAXDAILYMEAN (a daily average, not a peak). The 15-minute flow is used when it is higher.
+- For any other annual peak, the 15-minute flow is used if it is more than 10% higher. Together these change 60 gauge-floods.
+- Annual peaks must be dated from the day before the flood's start to its end date (was one day after the end).
+  This matches the census window in U.S. local time.
+- Hand check: where the annual and 15-minute peaks agree within 10%, that counts as the flow check. The others are checked by hand.
+- Everything else is unchanged.
