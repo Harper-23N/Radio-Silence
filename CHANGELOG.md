@@ -682,3 +682,25 @@ Ian check: 3 of the small-rise failures were 75-min gaps about five days before 
 - No river flood warning, watch or advisory found. High Wind Warning (PQR #6) 24 Dec 03:00-18:00 UTC covered the first gap.
 - Coastal Flood Advisory (PQR #11) 24 Dec 17:00 to 25 Dec 00:00 UTC overlapped the second gap; it is not a river alert.
 - Classed as a live-feed outage on a rising river, no flood warning. Cause unknown; wind is possible but not confirmed.
+
+## 28 Dec 2026: unit flow plan, final version (post hoc, after mentor feedback 13 Dec 2026)
+Written before pulling any flow data. Replaces any earlier draft. Checked with simulated flows on my real gauge rows (by Claude). H1 verdict unchanged.
+- q = peak flow (ft3/s, USGS 00060) / drainage area (sq mi). Same rules for failed and healthy gauges.
+- Peak: annual peak dated inside the flood window (+/- 1 day), otherwise the highest 15-minute flow in the window. Source recorded.
+- Annual peak with month but no day: used if the flood window touches that month, flagged, checked by hand.
+- WEAK flag: peak is from 15-minute flow AND the gauge was archive-dark or its flow record is missing at the stage crest.
+- ESTIMATED kept. Regulated or dam-failure peaks kept, left out in a check. Zero or negative flow excluded. 20 largest q values checked by hand.
+- Missing q counted separately for failed and healthy gauges.
+- Table (test floods): failure rate in 5 separate groups: lowest quarter, 2nd, 3rd, top quarter without the top 5%, top 5%.
+  Repeated for small, medium and large basins (thirds by area), with groups set within each third. Small cells are descriptive only.
+- Models, all floods, exactly the same rows, errors clustered by flood:
+  A: fail ~ log1p(rise_ft) + max_rise_1h_ft + log10_area + above_record
+  B: fail ~ log(q) + max_rise_1h_ft + log10_area + above_record
+  Odds ratios per 1 standard deviation (to compare A and B) and per doubling of q.
+- HOLDS if the odds ratio for log(q) is above 1 and BOTH 95% intervals exclude 1: flood-clustered, and flood bootstrap (1,000 resamples, seed 2026).
+  If only one does: "suggestive". If neither: "not shown". An interval fully below 1: "opposite direction". Reported either way.
+- Checks (none can change the verdict): WEAK rows left out; WEAK rows set to that water year's annual peak (upper limit);
+  annual-peak rows only; test floods only; no regulated peaks; without max_rise_1h_ft; flood fixed effects;
+  flood ratio (peak / median annual peak from at least 10 earlier water years) in place of q.
+- Known limits: with area in the model, q and raw peak flow give the same odds ratio. Flow is computed from stage, so it is not independent of rise.
+- Prof. Krajewski has not yet confirmed these exact choices.
