@@ -676,3 +676,9 @@ Ian check: 3 of the small-rise failures were 75-min gaps about five days before 
 - Prof. Krajewski gets K01-K10 (limited availability). A second rater will be asked to rate all 50.
 - Raters see plots, gap lists and the labeling guide, not my labels, the rule's answers or the original case numbers.
 - Packet assembled by Claude from my existing plots and gap lists. The key stays private until ratings are back.
+
+## 28 Dec 2026: Naselle (12010000 / NASW1) flood-warning check
+- Source: Iowa State VTEC archive, by county (WAC049) and by point (46.37, -123.74), 18-28 Dec 2026. 
+- No river flood warning, watch or advisory found. High Wind Warning (PQR #6) 24 Dec 03:00-18:00 UTC covered the first gap.
+- Coastal Flood Advisory (PQR #11) 24 Dec 17:00 to 25 Dec 00:00 UTC overlapped the second gap; it is not a river alert.
+- Classed as a live-feed outage on a rising river, no flood warning. Cause unknown; wind is possible but not confirmed.
