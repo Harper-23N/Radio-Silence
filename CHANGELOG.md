@@ -725,3 +725,14 @@ The check did not show which gauges failed. Found while re-checking code/unit_fl
   This matches the census window in U.S. local time.
 - Hand check: where the annual and 15-minute peaks agree within 10%, that counts as the flow check. The others are checked by hand.
 - Everything else is unchanged.
+
+## 28 Dec 2026: unit flow result (post hoc; plan and amendments 1-2 were pushed before this run)
+- VERDICT: HOLDS. Odds ratio for log(q) per 1 SD: 3.20 (flood-clustered 1.93-5.30; flood bootstrap 2.00-6.02).
+  Same rows, feet of rise: 3.09 (1.88-5.10; bootstrap 1.88-6.38). 4,989 gauge-floods, 134 failures, 24 floods.
+- Each doubling of q multiplies the odds of failure by 1.49.
+- Test floods: 0.9% failed in the lowest quarter of q (12 of 1,288), 7.0% in the top 5% (18 of 258).
+- 45 of 184 failures could not be used (39 with no q, 6 WEAK).
+- All 8 checks point the same way (odds ratios 2.53 to 3.34, every interval above 1). Test floods only: 2.74 (1.32-5.72).
+- Small basins level off at the top (4.4%, then 4.7% with 4 failures).
+- 5 unusual peaks were checked by Claude against nearby gauges and past peaks, not on the USGS site. None were changed.
+- H1 verdict unchanged.
