@@ -704,3 +704,15 @@ Written before pulling any flow data. Replaces any earlier draft. Checked with s
   flood ratio (peak / median annual peak from at least 10 earlier water years) in place of q.
 - Known limits: with area in the model, q and raw peak flow give the same odds ratio. Flow is computed from stage, so it is not independent of rise.
 - Prof. Krajewski has not yet confirmed these exact choices.
+
+## 28 Dec 2026: unit flow plan, amendment 1 (before pulling any test-flood flow data)
+Prompted by a 4-gauge check on the Texas development flood only (Hunt, Kerrville, Center Point, Comfort).
+- Center Point's flow record stops at 539 ft3/s before the crest and it has no annual peaks, so its q would be far too low.
+- WEAK is now defined from the flow record alone, same rule for every gauge: peak comes from 15-minute flow and the record goes silent
+  right before or after its highest value for more than max(60 min, 3.5 x usual interval). A USGS-inserted crest (DAYUNKNOWN) is not WEAK.
+- MAIN MODEL CHANGE: WEAK rows are left out of models A and B and the table. All rows, WEAK included, is now a check.
+  Reason: in simulations with large losses, keeping them missed a true odds ratio of 1.5 every time and often reversed it.
+- If more than half of the failures are WEAK or have no q, the result is "cannot tell", whatever the odds ratio.
+- "No regulated peaks" check leaves out REGULATED and dam-failure flags; UNKNOWNREGULATION is kept.
+- Hunt: USGS now gives 234,000 ft3/s (REVISED, DAYUNKNOWN), so q is about 813. The project guide's 315,000 is not used.
+- Everything else in the plan is unchanged.
