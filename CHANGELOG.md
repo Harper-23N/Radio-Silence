@@ -736,3 +736,20 @@ The check did not show which gauges failed. Found while re-checking code/unit_fl
 - Small basins level off at the top (4.4%, then 4.7% with 4 failures).
 - 5 unusual peaks were checked by Claude against nearby gauges and past peaks, not on the USGS site. None were changed.
 - H1 verdict unchanged.
+
+## 29 Dec 2026: DarkWatch final run, plan and cut-off (written before the final run)
+- CUT-OFF: the paper uses polls up to 15 January 2027, 23:59 UTC. The final run is on or after 16 January. My earlier plan said 9 January,
+  but that was never logged here; I moved it later to collect 6 more days, not because of any result. Later polls are not used.
+- One final run of the locked detector. Thresholds and rules stay as locked on 5 Dec 2026. They will not be changed to catch any outage.
+- ALREADY SEEN: detector results for 21 Nov-6 Dec (1 alarm, false). Outage review up to 24 Dec (5 candidates: 3 at 12010000,
+  1 at 12200500, 1 at 12061500), and preliminary delay and reliability numbers up to 24 Dec. Detector alarms after 6 Dec have not been looked at.
+- Outage review (code/darkwatch_review.py, rules unchanged since Hour 63): every candidate is checked by hand. KEEP = the live feed had nothing
+  new for over 3 times the gauge's usual interval while the river rose, and neither my logger nor a shared gap explains it.
+  Otherwise DROP, with the reason. For each I note any river flood warning and whether the USGS record was later filled in.
+- Detector (code/darkwatch_eval.py --verify): I report the number of alarms, how many the USGS record confirms, and how many kept outages it caught.
+- Delay: share of gauge checks where the newest reading was over 30 minutes old, and the median age for a typical gauge.
+  This covers the USGS live service only, not when the Weather Service received the data.
+- Reliability: share of 15-minute slots with a poll, given separately for 21-28 Nov and from 28 Nov on. Goal: 95%.
+- The result is reported whatever it is, including zero confirmed alarms. No H1-H5 verdict changes.
+- Code: added the cut-off to darkwatch_log.py, and an --until option to darkwatch_review.py and darkwatch_eval.py (changes by Claude).
+  Check: with --until 24 Dec the review gives the same 5 candidates as before.

@@ -17,6 +17,7 @@ from pathlib import Path
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 ORIGINAL, DAILY = DATA / "darkwatch_log_v2.csv", DATA / "darkwatch_log_v2"
+CUTOFF = "2027-01-15T23:59:59Z"      # last poll used in the paper; fixed in CHANGELOG 29 Dec 2026, before the final run
 HEADER = b"poll_time_utc,site,time_series_id,latest_obs_time_utc,latest_value_ft,minutes_since_obs"
 
 

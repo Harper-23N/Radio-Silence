@@ -32,7 +32,7 @@ import pandas as pd
 CODE = Path(__file__).resolve().parent
 sys.path.insert(0, str(CODE))
 import gd_detect as gd  # noqa: E402
-from darkwatch_log import read_v2  # noqa: E402
+from darkwatch_log import CUTOFF, read_v2  # noqa: E402
 from replay import EPISODE_GAP_H, detail  # noqa: E402
 
 ROOT = CODE.parent
@@ -42,7 +42,7 @@ HISTORY_H = 72                                                # readings kept be
 POLL_GAP_MIN = 30
 
 
-def load_log():
+def load_log(until=CUTOFF):
     """All rows as (poll, site, series, obs, value). v1 rows join the site's only v2 series, if it has one."""
     v2 = read_v2(dtype={"site": str, "time_series_id": str})
     v1 = pd.read_csv(DATA / "darkwatch_log.csv", dtype={"site": str})
@@ -53,6 +53,7 @@ def load_log():
     d["poll"] = pd.to_datetime(d.poll_time_utc, utc=True, format="ISO8601")
     d["obs"] = pd.to_datetime(d.latest_obs_time_utc, utc=True, format="ISO8601", errors="coerce")
     d["value"] = pd.to_numeric(d.latest_value_ft, errors="coerce")
+    d = d[d.poll <= pd.Timestamp(until)]
     return d[["poll", "site", "time_series_id", "obs", "value"]]
 
 
@@ -167,9 +168,11 @@ def verify(r):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--verify", action="store_true", help="check each alarm against the USGS record (internet)")
+    ap.add_argument("--until", default=CUTOFF, help="last poll to use, UTC (default: the paper's cut-off)")
     a = ap.parse_args()
 
-    d = load_log()
+    d = load_log(a.until)
+    print(f"cut-off {a.until}")
     lim, ids, flood = limits()
     nb = pd.read_csv(DATA / "neighbours.csv", dtype={"site": str, "neighbour": str})
     nb = nb[nb.direction == "upstream"].sort_values(["site", "rank"])

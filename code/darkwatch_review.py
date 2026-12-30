@@ -39,7 +39,7 @@ import sys
 
 import pandas as pd
 
-from darkwatch_log import ORIGINAL, read_v2
+from darkwatch_log import CUTOFF, ORIGINAL, read_v2
 
 SWITCH = pd.Timestamp("2026-11-24T00:35", tz="UTC")   # cron-job.org takes over (logbook, Hour 17)
 K = 3.0                     # silent when age > K x usual interval
@@ -52,7 +52,7 @@ WINDOW_MIN = 15.0           # shared-gap clustering window (Hour 61)
 MIN_GAUGES = 5              # shared-gap cluster size (Hour 61)
 
 
-def load(paths: list[str]) -> pd.DataFrame:
+def load(paths: list[str], until: str = CUTOFF) -> pd.DataFrame:
     frames = []
     for p in paths:
         kw = {"dtype": {"site": str}, "encoding_errors": "replace"}
@@ -80,6 +80,9 @@ def load(paths: list[str]) -> pd.DataFrame:
     if bad:
         print(f"dropped {bad} rows with an unreadable poll time")
     d = d[d.poll.notna()]
+    late = d.poll > pd.Timestamp(until)
+    print(f"cut-off {until}: left out {int(late.sum()):,} later rows")
+    d = d[~late]
     n0 = len(d)
     # v2 logs one row per time series, so a gauge can have 2-3 rows in one poll. Keep the NEWEST reading:
     # if any series at the gauge was still sending, the gauge was not dark. Report where series disagree.
@@ -198,11 +201,12 @@ def main():
     ap.add_argument("--log", nargs="+", default=None)
     ap.add_argument("--watchlist", default="data/watchlist.csv")
     ap.add_argument("--force", action="store_true", help="overwrite data/darkwatch_events.csv")
+    ap.add_argument("--until", default=CUTOFF, help="last poll to use, UTC (default: the paper's cut-off)")
     a = ap.parse_args()
     logs = a.log or [p for p in ("data/darkwatch_log.csv", "data/darkwatch_log_v2.csv") if os.path.exists(p)]
     if not logs:
         sys.exit("no log found; pass --log path/to/log.csv")
-    d = load(logs)
+    d = load(logs, a.until)
     cad, polls = cadence(d)
 
     err = [p + ".errors" for p in [*logs, "data/darkwatch_log_v2"] if os.path.exists(p + ".errors")]
