@@ -764,3 +764,16 @@ Not planned in advance: I had already seen approximate answers in my 24 Dec guid
 - Basin size: median crest error 6.51 ft when the upstream gauge drains under 20% of the downstream area (16 pairs), 1.17 ft at 80-100% (132 pairs).
   Under 60% minus 60% or more: +0.60 ft (flood bootstrap -0.43 to +0.97), so the split at 60% is not clear. 410 of 417 pairs used.
 - The guide's pair counts (14 and 116) were lower because its script dropped a leading zero from longer gauge numbers. These counts replace them.
+
+## 29 Dec 2026: plan for hand-checking 25 small-rise healthy gauges (post hoc, written before drawing or plotting them)
+Why: the 50 healthy gauges in my first hand check all rose 20 ft or more, so they cannot show how often the archive rule
+misses failures on small rises. Most gauges in the test floods rose under 5 ft.
+- Script: code/small_rise_check.py (written by Claude, tested on made-up data only). Seed 20261229.
+- Pool: test-flood gauges that are not archive-dark (no gap of 60 min or more during the rise), rose under 5 ft and have at least 10 live readings: 3,322 gauge-events.
+  The other 932 small-rise gauges have no usable live data, so I could only call them unclear. They are left out, and the result does not cover them.
+- 25 drawn at random, split across floods by their share of the pool, as in the first check. Case names s001-s025.
+- Same protocol (paper/hand_check_protocol.md) and same plots. I do not look at the classifier's answer before labelling.
+- A miss is any real_failure label. I report misses with a 95% Wilson range, and unclear cases three ways, as before.
+- Limits known now: UNDER_READ needs the live peak to be over 2 ft too low and FROZEN needs it to be 0.5 ft below the crest,
+  so both are harder to reach on a small rise. 25 cases give a wide range (even 0 misses would allow up to about 13%).
+- The result is reported whatever it is. No H1-H5 verdict changes.
