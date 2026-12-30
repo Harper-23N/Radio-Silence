@@ -518,7 +518,7 @@ USGS gage-height observations & USGS Continuous Data, Monitoring Locations & 26â
 USGS flow for the unit flow analysis & USGS Peaks, Continuous Data (parameter 00060) & 28 Dec 2026 & 182,704 annual peaks; 5,744 flood maximums & 3,534 gauges have annual peaks and 3,404 have 15-minute flow; some annual peaks are daily averages. \\
 USGS station metadata (\texttt{site\_meta.csv}) & USGS Monitoring Locations, Time-Series Metadata, Peaks & 27 Nov 2026 & 6,783 gauge-events, 4,062 gauges & Flood stage blank in 4,374 rows; HTTP 429 rate limits delayed the pull. \\
 USGS-to-NWS crosswalk (\texttt{census\_nwsli.csv}) & NOAA HADS USGS station list & 27 Nov 2026 & 4,062 gauges & 3,438 mapped (84.6\%), 613 unmapped, 11 ambiguous. \\
-Live-feed stage (\texttt{data/live}) & Iowa Environmental Mesonet HADS archive & 28 Nov 2026 (re-pull) & 9,805,325 rows in 5,569 CSVs & First pull mixed stage columns (376 of 2,780 batch-1 stations); 70 stations had no live record; live series usable for 5,302 of 6,783 gauge-events. \\
+Live-feed stage (\texttt{data/live}) & Iowa Environmental Mesonet HADS archive & 28 Nov 2026 (re-pull) & 9,805,325 rows in 5,569 CSVs & First pull mixed stage columns (376 of 2,780 batch-1 stations); 70 stations had no live record; live series with at least 10 readings for 5,339 of 6,775 gauge-events. \\
 Network-wide outage audit & Derived from the above & 28 Nov 2026 & 357,120 event-minutes; 17 events & The 80\% rule flagged no outage periods; unknown coverage left 135 event-minutes unresolved. \\\bottomrule
 \end{tabularx}
 \end{table}
