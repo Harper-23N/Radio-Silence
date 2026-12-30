@@ -777,3 +777,15 @@ misses failures on small rises. Most gauges in the test floods rose under 5 ft.
 - Limits known now: UNDER_READ needs the live peak to be over 2 ft too low and FROZEN needs it to be 0.5 ft below the crest,
   so both are harder to reach on a small rise. 25 cases give a wide range (even 0 misses would allow up to about 13%).
 - The result is reported whatever it is. No H1-H5 verdict changes.
+
+## 12/29 s001 (small-rise check, noted after viewing): "below pre-flood level" in IMPLAUSIBLE
+doesn't say which feed's level. I compare live with its own pre-flood level for s001-s025.
+s001 has a steady live-archive offset (about 3.7-4 ft), like c054. Labeled UNDER_READ ? under
+the written rules. Rule wording unchanged. Offset misses will also be counted separately.
+doesn't change the miss count for s001.
+
+## 30 Dec 2026: second-rater packet (before any second-rater labels were received)
+- Built RadioSilence_50_cases.pdf (made by Claude): cases K01-K50 from the 27 Dec draw, same rules as my protocol in plainer words.
+- It adds four worked examples from outside the 50, showing my labels (c107, c008, c042, c036). Prof. Krajewski's packet did not have these four.
+- K11 reports hourly, so normal 60-minute spacing is not listed as a gap. K25 reports at uneven times, so the page says its coverage figures are unreliable. I treated both the same way when I labeled them.
+- 9 of the 50 have no live record, so the rules lead straight to "unclear". I will report agreement and kappa with and without them.
