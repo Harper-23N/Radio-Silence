@@ -753,3 +753,14 @@ The check did not show which gauges failed. Found while re-checking code/unit_fl
 - The result is reported whatever it is, including zero confirmed alarms. No H1-H5 verdict changes.
 - Code: added the cut-off to darkwatch_log.py, and an --until option to darkwatch_review.py and darkwatch_eval.py (changes by Claude).
   Check: with --until 24 Dec the review gives the same 5 candidates as before.
+
+## 29 Dec 2026: three quick checks (post hoc, no verdict changed)
+Not planned in advance: I had already seen approximate answers in my 24 Dec guide, and Claude ran the script to test it before I did.
+- Script: code/quick_checks.py (written by Claude). Output: results/quick_checks.txt. Flood bootstrap 1,000 resamples, seed 2026.
+- H2 with my own hand labels (100 random dark cases, 78 judged): 21 of 78 wrong but alive = 26.9% (95% CI 18.3-37.7),
+  against 35.9% (78 of 217) from the classifier. On the same 78 cases the classifier finds 29, and we agree on 64. H2 still passes, narrowly.
+- Virtual gauge range from the other floods' errors: about +/-6.3 ft holds 378 of 417 crests (90.6%; flood bootstrap 81.6-93.6),
+  against 60.2% for the range in the paper. It fails on rises of 20 ft or more (14 of 25) and at Center Point (18.3 ft miss).
+- Basin size: median crest error 6.51 ft when the upstream gauge drains under 20% of the downstream area (16 pairs), 1.17 ft at 80-100% (132 pairs).
+  Under 60% minus 60% or more: +0.60 ft (flood bootstrap -0.43 to +0.97), so the split at 60% is not clear. 410 of 417 pairs used.
+- The guide's pair counts (14 and 116) were lower because its script dropped a leading zero from longer gauge numbers. These counts replace them.

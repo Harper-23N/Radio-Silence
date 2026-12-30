@@ -1,0 +1,30 @@
+1. H2 WITH MY OWN HAND LABELS
+  100 random dark cases, 22 unclear, 78 judged
+  wrong but alive, my labels:   21 of 78 = 26.9% (95% CI 18.3%-37.7%); flood bootstrap 20.5%-33.3%
+  classifier, all test floods:  78 of 217 = 35.9% (95% CI 29.9%-42.5%)
+  same 78 cases, classifier:    29 wrong but alive; both agree on 64 of 78 (classifier only 11, me only 3)
+  H2 rule (at least 25%, lower bound at least 15%): met with my labels
+  my labels: {'real_failure:SILENT': 22, 'no_failure': 19, 'data_removed_other': 16, 'real_failure:FROZEN': 15, 'real_failure:UNDER_READ': 3, 'real_failure:IMPLAUSIBLE': 3}
+
+2. HOW WIDE SHOULD THE VIRTUAL GAUGE'S RANGE BE?
+  range used in the paper: 251 of 417 = 60.2% (95% CI 55.4%-64.8%) of crests inside (goal 85-95%)
+  new range, from the other floods: +/-6.3 ft (from 5.7 to 6.3 by flood)
+  crests inside: 378 of 417 = 90.6% (95% CI 87.5%-93.1%); flood bootstrap 81.6%-93.6%
+  by size of rise:
+    under 10 ft    242 of 259 = 93.4% (95% CI 89.7%-95.9%)
+    10-20 ft       122 of 133 = 91.7% (95% CI 85.8%-95.3%)
+    20 ft or more  14 of 25 = 56.0% (95% CI 37.1%-73.3%)
+  lowest flood with 10 or more pairs: 2025_june_tx_flash_flood_noaa_part_b, 69% inside
+  Center Point, 4 July 2025: missed by 18.3 ft, so outside this range too
+
+3. DOES THE ERROR GROW WHEN THE UPSTREAM BASIN IS MUCH SMALLER?
+  417 pairs; 3 with no drainage area and 4 with a ratio over 100% left out; 410 used
+  upstream share   pairs  floods   median error (ft)   median rise (ft)  copying (ft)
+  under 20%           16       7                6.51               12.5         10.68
+  20-40%              52       8                1.64               10.4          3.73
+  40-60%              92      10                2.03                7.8          3.08
+  60-80%             118       9                1.69                8.4          2.24
+  80-100%            132      11                1.17                8.6          2.29
+  under 60% minus 60% or more: +0.60 ft (flood bootstrap -0.43 to +0.97)
+  rank correlation, ratio vs error: -0.21 (flood bootstrap -0.28 to -0.00); below 0 = error grows as the share falls
+  rank correlation, ratio vs size of rise: -0.08 (near 0 = the pattern is not just bigger floods)
