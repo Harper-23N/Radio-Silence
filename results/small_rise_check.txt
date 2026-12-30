@@ -1,0 +1,8 @@
+Healthy gauges with rises under 5 ft (seed 20261229): failures the archive rule missed
+  leaving out 0 unclear:        2 of 25 = 8.0% (95% CI 2.2%-25.0%)
+  unclear counted as missed:     2 of 25 = 8.0% (95% CI 2.2%-25.0%)
+  unclear counted as no failure: 2 of 25 = 8.0% (95% CI 2.2%-25.0%)
+  first check, rises of 20 ft or more, unclear left out: 8 of 44 = 18.2% (95% CI 9.5%-32.0%)
+  labels: {'real_failure:UNDER_READ': 1, 'no_failure': 23, 'real_failure:IMPLAUSIBLE': 1}; marked unsure: 4
+  missed: s001 2021_ida 01589440 real_failure:UNDER_READ: No gaps. Live peaked at 5.44 ft (9/1 19:45 UTC), 3.70 ft below the 9.14 ft crest. Steady offset of about 3.7-4 ft all window, so likely a height reference difference; no protocol rule for offsets.
+  missed: s010 2022_ian 02237293 real_failure:IMPLAUSIBLE: No gaps. Live read 141.43-141.89 ft all window, about 70.7 ft above the archive (71.21 ft crest, 10/9 21:45 UTC), meeting the 10 ft above crest rule. Steady offset, so likely a height reference difference; no protocol rule for offsets.

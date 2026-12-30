@@ -789,3 +789,15 @@ doesn't change the miss count for s001.
 - It adds four worked examples from outside the 50, showing my labels (c107, c008, c042, c036). Prof. Krajewski's packet did not have these four.
 - K11 reports hourly, so normal 60-minute spacing is not listed as a gap. K25 reports at uneven times, so the page says its coverage figures are unreliable. I treated both the same way when I labeled them.
 - 9 of the 50 have no live record, so the rules lead straight to "unclear". I will report agreement and kappa with and without them.
+
+12/30 s009 (small-rise check, noted after viewing): rise_ft is highest minus lowest reading, so a river that only falls can enter the small-rise pool. The protocol has no rule for a case with no climb. Labeled no_failure ? and will treat similar cases the same way. Rule wording unchanged. 
+
+12/30 s010 (small-rise check, noted after viewing): steady live-archive offset of about 70.7 ft, like c054 and s001. Labeled IMPLAUSIBLE ? under the written rules. Rule unchanged. Both misses in this check (s001, s010) are steady offsets; reported as labeled, with the offset count given separately.
+
+12/30 Result: hand check of 25 small-rise healthy gauges (post hoc, plan logged 12/29 before plotting)
+- Missed: 2 of 25 = 8.0% (95% Wilson CI 2.2-25.0%). No unclear cases; 4 marked ?.
+- Both misses (s001 UNDER_READ, s010 IMPLAUSIBLE) are steady live-archive height offsets, likely a height reference difference. No case showed a clear flood-caused failure.
+- s009 only fell during the window, so it could not test the rule on a climb.
+- First check (rises of 20 ft or more): 8 of 44 = 18.2% (9.5-32.0%). Ranges overlap; no claim that the rates differ.
+- Covers only small-rise gauges with usable live data (3,322 of 4,254).
+- I chose the labels from the plots. Claude drafted the reasons. No rule or verdict changes.

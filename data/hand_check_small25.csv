@@ -1,26 +1,26 @@
 case,group,event,site,nwsli,label,unsure,reason
-s001,healthy_small,2021_ida,01589440,SRTM2,,,
-s002,healthy_small,2021_ida,0158175320,ABGM2,,,
-s003,healthy_small,2021_ida,03232000,GLDO1,,,
-s004,healthy_small,2021_ida,02395120,KTRG1,,,
-s005,healthy_small,2017_irma,02231342,FTCF1,,,
-s006,healthy_small,2021_ida,02164110,SIMS1,,,
-s007,healthy_small,2022_ian,02236500,BCNF1,,,
-s008,healthy_small,2024_debby,04212100,PNVO1,,,
-s009,healthy_small,2021_ida,02314495,FARG1,,,
-s010,healthy_small,2022_ian,02237293,PRFF1,,,
-s011,healthy_small,2018_florence,02169672,CCKS1,,,
-s012,healthy_small,2024_debby,03177120,ERVW2,,,
-s013,healthy_small,2025_june_tx_flash_flood_noaa_part_b,08166140,GRHT2,,,
-s014,healthy_small,2021_ida,02326900,NEPF1,,,
-s015,healthy_small,2021_ida,03170000,GRYV2,,,
-s016,healthy_small,2021_ida,02346310,POTG1,,,
-s017,healthy_small,2021_ida,03333700,OKKI3,,,
-s018,healthy_small,2022_ian,02301990,ZPRF1,,,
-s019,healthy_small,2022_ian,02310286,FVJF1,,,
-s020,healthy_small,2021_ida,02211375,GFNG1,,,
-s021,healthy_small,2021_ida,03289200,YNTK2,,,
-s022,healthy_small,2022_ian,02011500,BKCV2,,,
-s023,healthy_small,2022_ian,01674500,BLHV2,,,
-s024,healthy_small,2024_debby,02041000,DECV2,,,
-s025,healthy_small,2021_ida,05524500,FSMI3,,,
+s001,healthy_small,2021_ida,01589440,SRTM2,real_failure:UNDER_READ,?,"No gaps. Live peaked at 5.44 ft (9/1 19:45 UTC), 3.70 ft below the 9.14 ft crest. Steady offset of about 3.7-4 ft all window, so likely a height reference difference; no protocol rule for offsets."
+s002,healthy_small,2021_ida,0158175320,ABGM2,no_failure,,"Two 65-min live gaps (9/1 02:50-03:55 and 10:50-11:55 UTC), both before the climb, not counted. Feeds match on the rise; live peaked at 3.54 ft vs the 3.64 ft crest (9/2 00:07 UTC)."
+s003,healthy_small,2021_ida,03232000,GLDO1,no_failure,,"One 75-min live gap (8/27 01:00-02:15 UTC), days before the climb, not counted. Feeds match on the rise; both peaked at 2.44 ft (8/31 21:45 UTC)."
+s004,healthy_small,2021_ida,02395120,KTRG1,no_failure,,"One 75-min live gap (8/27 01:00-02:15 UTC), days before the climb, not counted. Feeds match on the rise; both peaked at 5.63 ft (9/1 05:15 UTC)."
+s005,healthy_small,2017_irma,02231342,FTCF1,no_failure,,"No gaps. Feeds match on the rise; live peaked at 40.57 ft vs the 40.51 ft crest (both 9/11 11:00 UTC). Live runs slightly high, far under the 3 ft WRONG_HIGH cutoff."
+s006,healthy_small,2021_ida,02164110,SIMS1,no_failure,,"One 75-min live gap (8/27 01:00-02:15 UTC), after a smaller 8/26 peak and days before the main climb, not counted. Feeds match on the rise; both peaked at 7.02 ft (9/1 17:00 UTC)."
+s007,healthy_small,2022_ian,02236500,BCNF1,no_failure,,No gaps. Feeds match through the slow rise; both peaked at 5.56 ft (10/3 12:15 UTC).
+s008,healthy_small,2024_debby,04212100,PNVO1,no_failure,,"Two 75-min live gaps and brief live drops to 0-1 ft, none on the climb, not counted. Feeds match on the rise; both peaked at 4.98 ft (8/18 03:45 UTC)."
+s009,healthy_small,2021_ida,02314495,FARG1,no_failure,?,"River falls all window, so no climb to judge; the 13.95 ft crest is 1 h after the window opens (8/26 01:00 UTC). Live matched there (13.96 ft). One 75-min live gap and three brief bad readings (first -10.00 ft), all after the crest, not counted."
+s010,healthy_small,2022_ian,02237293,PRFF1,real_failure:IMPLAUSIBLE,?,"No gaps. Live read 141.43-141.89 ft all window, about 70.7 ft above the archive (71.21 ft crest, 10/9 21:45 UTC), meeting the 10 ft above crest rule. Steady offset, so likely a height reference difference; no protocol rule for offsets."
+s011,healthy_small,2018_florence,02169672,CCKS1,no_failure,,"One 75-min live gap (9/20 16:00-17:15), after the crest, not counted. Feeds match on the rise; both peaked at 7.14 ft (9/17 08:30)."
+s012,healthy_small,2024_debby,03177120,ERVW2,no_failure,,"One 75-min live gap (8/2 15:15-16:30), before the climb, not counted. Feeds match on the rise; both peaked at 3.51 ft (9/1 01:30)."
+s013,healthy_small,2025_june_tx_flash_flood_noaa_part_b,08166140,GRHT2,no_failure,,"No gaps. Feeds match on the rise; both peaked at 2.87 ft (6/11, about 16:45)."
+s014,healthy_small,2021_ida,02326900,NEPF1,no_failure,,No gaps. Feeds match through a very small 0.20 ft rise; both peaked at 6.63 ft (9/1 13:45).
+s015,healthy_small,2021_ida,03170000,GRYV2,no_failure,,No gaps. Feeds match on the rise; both peaked at 1.97 ft (8/30 01:30).
+s016,healthy_small,2021_ida,02346310,POTG1,no_failure,,"One 75-min live gap (8/27 01:15-02:30), before the climb, not counted. Feeds match on the rise; both peaked at 6.39 ft (9/1 03:30)."
+s017,healthy_small,2021_ida,03333700,OKKI3,no_failure,,No gaps. Feeds match on the steep rise; both peaked at 5.69 ft (8/27 00:30).
+s018,healthy_small,2022_ian,02301990,ZPRF1,no_failure,?,"Feeds match on the rise to the 54.97 ft crest (10/3 13:30). Archive stopped for good at 14:30, after the crest; live continued and reached 55.02 ft on 10/4. A 75-min archive break on 9/25 was before the climb."
+s019,healthy_small,2022_ian,02310286,FVJF1,no_failure,,No gaps. Feeds match on the rise; both peaked at 48.09 ft (9/29 08:30).
+s020,healthy_small,2021_ida,02211375,GFNG1,no_failure,,"Live gap (8/27 01:00-02:15) before the climb and archive gap (8/31 11:45-13:00) after the crest, not counted. Live peaked at 4.25 ft, 0.08 ft below the 4.33 ft crest (8/31 00:30)."
+s021,healthy_small,2021_ida,03289200,YNTK2,no_failure,,No gaps. Feeds match on the rise; live peaked at 4.04 ft vs the 4.09 ft crest (8/30 20:55).
+s022,healthy_small,2022_ian,02011500,BKCV2,no_failure,,No gaps. Feeds match through a very small 0.11 ft rise; live peaked at 2.70 ft vs the 2.71 ft crest (10/2 13:00 UTC).
+s023,healthy_small,2022_ian,01674500,BLHV2,no_failure,,No gaps. Feeds match on the rise; both peaked at 4.19 ft (10/6 16:30).
+s024,healthy_small,2024_debby,02041000,DECV2,no_failure,,"Two 75-min live gaps (8/23 18:30-19:45, 8/27 15:30-16:45), after the crest, not counted. Feeds match on the rise; both peaked at 3.30 ft (8/10 01:45)."
+s025,healthy_small,2021_ida,05524500,FSMI3,no_failure,,No gaps. Climb began before the window opened; feeds match on the visible part and both peaked at 6.16 ft (8/26 13:15).
