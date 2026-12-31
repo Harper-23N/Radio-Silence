@@ -801,3 +801,5 @@ doesn't change the miss count for s001.
 - First check (rises of 20 ft or more): 8 of 44 = 18.2% (9.5-32.0%). Ranges overlap; no claim that the rates differ.
 - Covers only small-rise gauges with usable live data (3,322 of 4,254).
 - I chose the labels from the plots. Claude drafted the reasons. No rule or verdict changes.
+
+12/31 Correction to the 12/29 small-rise plan: the heading says it was written before drawing. The sample was committed at 19:04 and this plan at 19:13 on 29 Dec, so the plan was committed after the draw, but before any case was plotted or labeled.
