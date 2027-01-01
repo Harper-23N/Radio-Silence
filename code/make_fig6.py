@@ -23,13 +23,16 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA, FIGS = ROOT / "data", ROOT / "figs"
 BLUE, VERM, GREEN, RED = "#0072B2", "#D55E00", "#009E73", "#B2182B"
 INK, INK2, GRID, SURF = "#0b0b0b", "#52514e", "#e4e3df", "#ffffff"
-plt.rcParams.update({"font.size": 9, "axes.edgecolor": GRID, "axes.labelcolor": INK2,
+plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "axes.edgecolor": GRID, "axes.labelcolor": INK2,
                      "xtick.color": INK2, "ytick.color": INK2, "axes.spines.top": False,
                      "axes.spines.right": False, "axes.grid": True, "grid.color": GRID,
                      "grid.linewidth": 0.6, "axes.axisbelow": True, "figure.facecolor": SURF,
                      "axes.facecolor": SURF, "savefig.facecolor": SURF})
 T0, T1 = pd.Timestamp("2025-07-04 06:00", tz="UTC"), pd.Timestamp("2025-07-04 15:00", tz="UTC")
 YMAX = 45
+# marker shape as well as colour, so the lines can be told apart without colour
+MARK = {"Hunt": "o", "Kerrville": "s", "Center Point": "^"}
+DIRECT = {"Hunt": (2.95, 13.2, "right"), "Kerrville": (6.12, 31.5, "right"), "Center Point": (9.6, 16.0, "right")}
 GAUGES = [("08165500", "HNTT2", "Hunt", BLUE), ("08166200", "KRRT2", "Kerrville", VERM),
           ("08166250", "GCTT2", "Center Point", GREEN)]
 CP_KEY = "08166200_08166250|texas"
@@ -90,7 +93,10 @@ def main():
     last = {}
     for site, nws, name, col in GAUGES:
         s = live(nws)
-        ax.plot(h(s.index), s.to_numpy(), color=col, lw=1.8, zorder=3, label=f"{name} (live feed)")
+        ax.plot(h(s.index), s.to_numpy(), color=col, lw=1.6, zorder=3, label=f"{name} (live feed)",
+                marker=MARK[name], ms=3.6, mec=SURF, mew=0.4)
+        dx, dy, ha = DIRECT[name]
+        ax.text(dx, dy, name, fontsize=8.5, color=col, fontweight="bold", ha=ha, va="center", bbox=BOX, zorder=7)
         for t, v in s[s > YMAX].items():
             ax.plot(h([t])[0], YMAX, marker="^", color=col, ms=6, clip_on=False, zorder=4)
             ax.text(h([t])[0] - 0.1, YMAX + 0.8, f"{name} sent {v:.1f} ft", fontsize=7.5, color=col, ha="right",
@@ -127,12 +133,12 @@ def main():
     ax.set_xticks(ticks, [f"{int(t) % 12 or 12} am" for t in ticks])
     ax.set_xlabel("4 July 2025, Central Daylight Time")
     ax.set_ylabel("Gage height (ft)")
-    ax.set_title("The Guadalupe as the forecaster saw it, with the locked detector's alarms",
-                 loc="left", fontsize=10, color=INK, fontweight="bold", pad=18)
     ax.legend(frameon=False, fontsize=7.5, loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=2)
     FIGS.mkdir(exist_ok=True)
     for ext in ("png", "pdf"):
         fig.savefig(FIGS / f"fig6_guadalupe.{ext}", dpi=300, bbox_inches="tight")
+    (ROOT / "paper" / "figs_paper").mkdir(parents=True, exist_ok=True)
+    fig.savefig(ROOT / "paper" / "figs_paper" / "fig6_guadalupe.png", dpi=300, bbox_inches="tight")
     plt.close(fig)
 
     rows = [f"{a.rule} at {name_of(a.site)} {clock(a.t)}" for a in alarms.itertuples()]

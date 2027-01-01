@@ -8,12 +8,13 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 
-BLUE, ORANGE, GREY, INK = "#2a78d6", "#eb6834", "#8a8a8a", "#222222"
+BLUE, ORANGE, GREY, INK = "#0072B2", "#D55E00", "#8a8a8a", "#222222"
 OUT = Path("figs") / "fig_detector_flowchart.png"
 
-fig, ax = plt.subplots(figsize=(12, 7.4), dpi=200)
+plt.rcParams["font.family"] = "DejaVu Sans"
+fig, ax = plt.subplots(figsize=(12, 6.4), dpi=200)
 ax.set_xlim(0, 120)
-ax.set_ylim(0, 74)
+ax.set_ylim(0, 64)
 ax.axis("off")
 
 
@@ -43,7 +44,7 @@ rules = [
 for y, t, b in rules:
     box(rx, y, rw, rh, t, b, edge=BLUE, title_color=BLUE)
     arrow((18.6, 39), (rx - 0.6, y + rh / 2))
-box(rx, 2, rw, 11, "UNDER_READ", "case study only (not locked):\nrises < 0.3x its upstream neighbour", edge=GREY,
+box(rx, 2, rw, 11, "UNDER_READ", "case study only (not locked):\nrises < 0.3x its upstream neighbor", edge=GREY,
     dashed=True, title_color=GREY)
 arrow((18.6, 39), (rx - 0.6, 7.5), dashed=True, color=GREY)
 
@@ -59,18 +60,18 @@ box(89, 52, 14, 9, "OK", "keep watching", edge=INK)
 arrow((dx + 3, dy + 5), (89 - 0.6, 56.5))
 ax.text(79.5, 49, "no", fontsize=9, color=INK)
 box(89, 18, 16, 14, "ALARM", "rule + reason + time\n(same rule within 6 h\n= one episode)", edge=ORANGE,
-    fill="#fdeee7", title_color=ORANGE)
+    fill="#fbebe0", title_color=ORANGE)
 arrow((dx + 3, dy - 5), (89 - 0.6, 25))
 ax.text(79.5, 27.5, "yes", fontsize=9, color=INK)
 
 # optional virtual gauge
-box(108, 18, 11, 14, "Optional", "virtual-gauge\nestimate\n(Part C)", edge=GREY, dashed=True, title_color=GREY)
+box(108, 18, 11, 14, "Optional", "virtual-gauge\nestimate\n(Section 2.8)", edge=GREY, dashed=True, title_color=GREY)
 arrow((105.6, 25), (108 - 0.6, 25), dashed=True, color=GREY)
 
-ax.text(1, 71, "RadioSilence real-time detector (locked 5 Dec 2026)", fontsize=12.5, weight="bold", color=INK)
-ax.text(1, 67.3, "Each rule uses only readings available at that moment. Blue = locked rules; grey dashed = not part "
-        "of the locked detector.", fontsize=8.8, color="#555555")
 
 OUT.parent.mkdir(exist_ok=True)
+PAPER = Path("paper") / "figs_paper" / OUT.name
+PAPER.parent.mkdir(parents=True, exist_ok=True)
 fig.savefig(OUT, bbox_inches="tight", facecolor="white")
+fig.savefig(PAPER, bbox_inches="tight", facecolor="white")
 print(f"wrote {OUT}")

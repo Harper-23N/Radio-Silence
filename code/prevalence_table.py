@@ -33,9 +33,9 @@ from statsmodels.stats.proportion import proportion_confint
 BINS = [-1e9, 5, 10, 20, 1e9]
 LABELS = ["under 5 ft", "5-10 ft", "10-20 ft", "20 ft or more"]
 WRONG = ["FROZEN", "UNDER_READ", "IMPLAUSIBLE"]
-BLUE, ORANGE = "#2a78d6", "#eb6834"
-INK, INK2, GRID, SURF = "#0b0b0b", "#52514e", "#e4e3df", "#fcfcfb"
-plt.rcParams.update({"font.family": ["Inter", "DejaVu Sans"], "font.size": 9, "axes.edgecolor": GRID,
+BLUE, ORANGE = "#0072B2", "#D55E00"  # same palette as the other paper figures (Okabe-Ito)
+INK, INK2, GRID, SURF = "#0b0b0b", "#52514e", "#e4e3df", "#ffffff"
+plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "axes.edgecolor": GRID,
                      "axes.labelcolor": INK2, "xtick.color": INK2, "ytick.color": INK2,
                      "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True, "grid.color": GRID,
                      "grid.linewidth": 0.6, "axes.axisbelow": True, "figure.facecolor": SURF, "axes.facecolor": SURF,
@@ -148,4 +148,6 @@ axes[0].set_ylabel("gauges dark 1 h+ in the archive (%)")
 axes[0].set_ylim(0, max(40, float(t1.dark_ci_hi.max()) + 8))
 fig.tight_layout()
 fig.savefig("figs/f_prevalence.png", dpi=220)
+os.makedirs("paper/figs_paper", exist_ok=True)
+fig.savefig("paper/figs_paper/f_prevalence.png", dpi=220)
 print("\nwrote figs/f_prevalence.png and data/table1_prevalence.csv")

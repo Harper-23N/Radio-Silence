@@ -22,7 +22,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent.parent
 BLUE, VERM = "#0072B2", "#D55E00"
 INK, INK2, GRID, SURF = "#0b0b0b", "#52514e", "#e4e3df", "#ffffff"
-plt.rcParams.update({"font.size": 9, "axes.edgecolor": GRID, "axes.labelcolor": INK2,
+plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "axes.edgecolor": GRID, "axes.labelcolor": INK2,
                      "xtick.color": INK2, "ytick.color": INK2, "axes.spines.top": False,
                      "axes.spines.right": False, "axes.grid": True, "grid.color": GRID,
                      "grid.linewidth": 0.6, "axes.axisbelow": True, "figure.facecolor": SURF,
@@ -47,8 +47,8 @@ def main():
         lo, hi = np.percentile(diff, [2.5, 97.5]) if len(diff) else (np.nan, np.nan)
         span = max(abs(diff.min()), abs(diff.max()), 0.05) if len(diff) else 0.1
         bins = np.linspace(-span, span, 41)
-        ax.hist(diff[diff <= 0], bins=bins, color=VERM, alpha=0.85, label="baseline wins or ties")
-        ax.hist(diff[diff > 0], bins=bins, color=BLUE, alpha=0.85, label="detector wins")
+        ax.hist(diff[diff <= 0], bins=bins, color=VERM, label="baseline wins or ties")
+        ax.hist(diff[diff > 0], bins=bins, color=BLUE, label="detector wins")
         ax.axvline(0, color=INK, lw=0.9)
         ax.set_title(f"{name[3:].capitalize()}\ndetector wins {wins:.1%}", fontsize=8.5, color=INK, loc="left")
         lines.append(f"Detector {name}: wins in {wins:.1%} of resamples; difference 95% interval {lo:+.2f} to {hi:+.2f}")
@@ -59,6 +59,8 @@ def main():
     (ROOT / "figs").mkdir(exist_ok=True)
     for ext in ("png", "pdf"):
         fig.savefig(ROOT / "figs" / f"fig_h3_bootstrap.{ext}", dpi=300, bbox_inches="tight")
+    (ROOT / "paper" / "figs_paper").mkdir(parents=True, exist_ok=True)
+    fig.savefig(ROOT / "paper" / "figs_paper" / "fig_h3_bootstrap.png", dpi=300, bbox_inches="tight")
     plt.close(fig)
     n = len(det)
     cap = (f"Paired flood bootstrap on test floods ({n} resamples of whole floods). Each panel shows the detector's F1 "
